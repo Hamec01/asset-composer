@@ -6,6 +6,15 @@ import type { EvaluatedVisual } from "../src/domain/types";
 
 afterEach(() => vi.restoreAllMocks());
 
+it("isolates image and mask IDs across simultaneous inline previews", () => {
+  const main = createSvgAssetRegistry(), dialog = createSvgAssetRegistry();
+  expect(main.reference("forestry.png")).not.toBe(dialog.reference("anatomy.png"));
+  expect(main.uniqueId("mask")).not.toBe(dialog.uniqueId("mask"));
+  expect(main.reference("forestry.png")).toBe(main.reference("forestry.png"));
+  const a = createSvgAssetRegistry("review"), b = createSvgAssetRegistry("review");
+  expect(a.reference("a.png")).not.toBe(b.reference("b.png"));
+});
+
 it("clips atlas windows identically in standalone and shared-resource SVG exports", () => {
   const png = new Resvg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"><path d="M0 0H10V10H0Z" fill="red"/><path d="M10 0H20V10H10Z" fill="blue"/></svg>').render().asPng();
   const assets = { atlas: { id: "atlas", name: "atlas", width: 20, height: 10, mimeType: "image/png" as const, dataUri: "data:image/png;base64," + png.toString("base64") } };

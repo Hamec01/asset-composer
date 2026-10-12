@@ -39,6 +39,7 @@ desktop.ini
 tmp/
 temp/
 .cache/
+.playwright-cli/
 *.tmp
 
 # Old Git repository backup

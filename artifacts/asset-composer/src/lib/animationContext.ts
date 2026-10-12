@@ -32,6 +32,7 @@ export function boneAttachmentAt(part:BonePart,context:AnimationContext|undefine
   const attachment=name ? part.attachments?.[name] : undefined;
   if(!attachment || !name)return part;
   const content=typeof attachment==="string"?{kind:"vector" as const,svgData:attachment}:attachment;
+  if(part.attachmentFrameMode==='preserve')return {...part,content,svgData:content.kind==='vector'?content.svgData:undefined};
   if(content.kind!=="vector") {
     const resources=getVisualResources(),asset=content.kind==="raster"?resources.assets[content.assetId]:content.kind==="document"?resources.documents.find(d=>d.id===content.documentId):content;
     if(!asset)throw new Error("Missing attachment artwork");

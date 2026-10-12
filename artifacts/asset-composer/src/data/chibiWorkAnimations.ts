@@ -51,6 +51,37 @@ export const TOKEN_WORK_ACTIONS: TokenAction[] = [
   action('log_carry', 'Дровосек · несёт брёвна', 'building', 'carry', 1400, true, ['work_stations_12']),
   action('carry_logs', 'Несёт брёвна на плече', 'building', 'carry', 1600, true, ['work_stations_12']),
   action('axe_walk', 'Дровосек · идёт с топором', 'building', 'carry', 1000, true, ['weapons_4']),
+  action('inspect_tree', 'Лесничий · осматривает дерево', 'building', 'wait', 2400, true),
+  action('inspect_ground', 'Лесничий · осматривает почву', 'building', 'bend', 2200, true),
+  action('mark_tree', 'Лесничий · отмечает дерево', 'building', 'offer', 1800, false),
+  action('plant_sapling', 'Питомник · сажает саженец', 'building', 'bend', 2200, false, ['work_stations_13']),
+  action('water_sapling', 'Питомник · поливает', 'building', 'offer', 2200, true, ['work_tools_11']),
+  action('carry_saplings', 'Питомник · несёт саженцы', 'building', 'carry', 1500, true, ['work_stations_13']),
+  action('prune_sapling', 'Питомник · обрезает веточки', 'building', 'sew', 1800, true, ['work_tools_2']),
+  action('mark_forest_map', 'Лесничий · делает отметки на карте', 'building', 'sew', 2000, true, ['work_stations_16']),
+  action('point_forest_direction', 'Лесничий · указывает направление', 'building', 'offer', 1800, false),
+  action('sharpen_axe', 'Лесоруб · точит топор', 'building', 'sew', 1600, true, ['weapons_4']),
+  action('strip_bark', 'Лесоруб · снимает кору', 'building', 'sweep', 1800, true, ['work_tools_14']),
+  action('place_wedge', 'Лесоруб · устанавливает клин', 'building', 'bend', 1500, false),
+  action('pull_rope', 'Лесоруб · тянет верёвку', 'building', 'pull', 2000, true),
+  action('lift_log', 'Лесоруб · поднимает бревно', 'building', 'bend', 1800, false, ['work_stations_12']),
+  action('carry_branches', 'Лесоруб · несёт хворост', 'building', 'carry', 1500, true, ['work_stations_21']),
+  action('drag_log', 'Лесоруб · волочит бревно', 'building', 'carry', 1900, true),
+  action('push_cart', 'Возчик · толкает тележку', 'building', 'carry', 1800, true),
+  action('pull_sled', 'Возчик · тянет волокушу', 'building', 'carry', 1900, true),
+  action('load_cart', 'Возчик · загружает телегу', 'building', 'offer', 1800, false, ['work_stations_12']),
+  action('unload_cart', 'Возчик · снимает груз', 'building', 'bend', 1800, false),
+  action('stack_logs', 'Склад · укладывает брёвна', 'building', 'offer', 1800, false, ['work_stations_12']),
+  action('saw_wood', 'Пильщик · пилит вручную', 'building', 'sew', 1400, true),
+  action('push_log', 'Пильщик · подаёт бревно', 'building', 'pump', 2000, true),
+  action('lift_plank', 'Пильщик · поднимает доску', 'building', 'bend', 1600, false, ['work_stations_11']),
+  action('stack_planks', 'Пильщик · складывает доски', 'building', 'offer', 1700, false, ['work_stations_11']),
+  action('inspect_cut', 'Пильщик · проверяет распил', 'building', 'read', 2200, true),
+  action('cover_charcoal', 'Углежог · засыпает землёй', 'building', 'sweep', 1800, true, ['work_tools_23']),
+  action('open_charcoal_vent', 'Углежог · открывает продух', 'building', 'bend', 1600, false),
+  action('inspect_smoke', 'Углежог · следит за дымом', 'building', 'wait', 2600, true),
+  action('rake_charcoal', 'Углежог · выгребает уголь', 'building', 'sweep', 1900, true, ['work_tools_23']),
+  action('douse_charcoal', 'Углежог · поливает уголь', 'building', 'offer', 1800, false, ['work_tools_11']),
   action('pickaxe_swing', 'Рудокоп · удар киркой', 'building', 'strike', 1600, true, ['work_tools_0']),
   action('chisel_stone', 'Каменотёс · тесает камень', 'building', 'strike', 900, true, ['work_tools_3', 'work_extra_1'], 'work_stations_14'),
   action('carry_ore_bucket', 'Рудокоп · несёт руду', 'building', 'carry', 1600, true, ['work_stations_10']),
@@ -119,8 +150,10 @@ function poses(m: Motion, name: string): Record<string, Pose[]> {
   }
   if (m === 'carry') {
     root.splice(0, 6, {}, { ty: -3, rotation: 2 }, { ty: -1 }, { ty: -3, rotation: -2 }, { ty: -1 }, {});
-    const high = /log|planks|carcass|axe_walk/.test(name);
+    const high = /log|planks|carcass/.test(name);
     tool = Array.from({ length: 6 }, (_, i) => ({ tx: high ? -15 : -35, ty: high ? -62 : -12 + (i % 2 ? -2 : 0), rotation: high ? 65 : 0 }));
+    // Carry the axe beside the body, not in the face-level cargo pose.
+    if (name === 'axe_walk') tool = [0,1,2,3,4,0].map(i => ({ tx: 25, ty: 30 + (i % 2 ? -2 : 0), rotation: i % 2 ? 4 : 0 }));
     if (name === 'walk_with_staff') tool = [{ tx: -5, ty: 25 }, { tx: -12, ty: 25, rotation: -7 }, { tx: -12, ty: 25, rotation: -7 }, { tx: 5, ty: 18, rotation: 5 }, { tx: 5, ty: 25 }, { tx: -5, ty: 25 }];
   }
   if (m === 'offer') tool = [{ tx: -25 }, { tx: -20, ty: -18 }, { tx: 5, ty: -20 }, { tx: 28, ty: -15, rotation: 12 }, { tx: 12, ty: -8 }, { tx: -25 }];
@@ -132,6 +165,15 @@ function poses(m: Motion, name: string): Record<string, Pose[]> {
   if (m === 'turn') tool = [{ tx: -25 }, { tx: -10, ty: -10, rotation: 15 }, { tx: 5, rotation: 30 }, { tx: -10, ty: 10, rotation: 15 }, { tx: -25, rotation: -5 }, { tx: -25 }];
   if (m === 'pump') { tool = [{ ty: 0 }, { ty: 18, scaleY: .85 }, { ty: 25, scaleY: .75 }, { ty: 18, scaleY: .85 }, {}, {}]; chest.splice(0, 6, {}, { ty: 4, rotation: 3 }, { ty: 8, rotation: 6 }, { ty: 4, rotation: 3 }, {}, {}); }
   if (m === 'sew') tool = [{ tx: -25 }, { tx: -40, ty: -8, rotation: -10 }, { tx: -20, ty: 3 }, { tx: -40, ty: -8, rotation: -10 }, { tx: -20, ty: 3 }, { tx: -25 }];
+  if (name === 'saw_wood') {
+    tool = [0,18,32,0,-12,0].map(tx=>({tx,ty:16,rotation:-10}));
+    chest.splice(0,6,...[0,2,4,0,-2,0].map(rotation=>({rotation})));
+  }
+  if (name === 'sharpen_axe') tool = [0,10,18,0,-8,0].map(tx=>({tx,ty:22,rotation:80}));
+  if (name === 'push_cart' || name === 'push_log') {
+    tool = [0,1,0,1,0,0].map(ty=>({tx:16,ty:ty+8,rotation:0}));
+    off.splice(0,6,...tool.map(p=>({...p,tx:12})));
+  }
   if (m === 'read') { const mouth = /eat|drink|horn/.test(name); tool = [{ tx: -15 }, { tx: -38, ty: mouth ? -45 : -20 }, { tx: -48, ty: mouth ? -65 : -30, rotation: mouth ? -25 : -8 }, { tx: -48, ty: mouth ? -65 : -30, rotation: mouth ? -35 : 8 }, { tx: -38, ty: -20 }, { tx: -15 }]; }
   if (m === 'sit') { root.forEach(p => { p.ty = 14; p.scaleY = .9; }); chest.forEach((p, i) => { p.rotation = i % 2 ? 3 : -2; }); tool = Array(6).fill({ tx: -35, ty: -10 }); }
   if (m === 'talk') { tool = [{}, { tx: -25, ty: -30, rotation: -15 }, { tx: 5, ty: -10, rotation: 15 }, { tx: -25, ty: -35, rotation: -25 }, { tx: 10, ty: -10 }, {}]; off.splice(0, 6, {}, { ty: -15 }, {}, { tx: -8, ty: -25 }, {}, {}); }

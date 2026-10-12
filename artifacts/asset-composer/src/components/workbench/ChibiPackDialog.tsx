@@ -33,6 +33,9 @@ function VariantPicker({ label, value, options, onChange }: {
 }
 
 export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const projectItems = useStore(s => s.project.items);
+  const projectAssets = useStore(s => s.project.assets);
+  const customItems = useMemo(() => projectItems.filter(i => !i.id.startsWith('token_item_') && i.compatibility.skeletonFamilies.includes('chibi_token_v1')), [projectItems]);
   const [skin, setSkin] = useState(0), [selected, setSelected] = useState<Record<string, string>>({});
   const [name, setName] = useState("Чиби"), [clipName, setClipName] = useState("idle");
   const [time, setTime] = useState(0), [playing, setPlaying] = useState(true), [left, setLeft] = useState(false);
@@ -62,13 +65,23 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       setClipName(TOKEN_ANIMATIONS.some(c => c.name === currentName) ? currentName! : "idle");
     }
   }, [open]);
-  const items = useMemo(() => tokenItems(), []), assets = useMemo(() => tokenPreviewAssets(), []);
+  const items = useMemo(() => [...tokenItems(), ...customItems], [customItems]);
+  const assets = useMemo(() => ({ ...tokenPreviewAssets(), ...projectAssets }), [projectAssets]);
   const template = useMemo(() => tokenTemplate(skin), [skin]), clips = useMemo(() => tokenClips(template.id), [template.id]);
   const entity = useMemo(() => {
     const next = tokenEntity(name, skin, selected, clipName, fits, sex, age);
+    // Custom equipment remains a separate optional attachment, including when
+    // editing an existing NPC. Never silently drop it on save or auto-equip it.
+    for (const slot of next.slots) {
+      const item = customItems.find(i => i.id === selected[slot.slotId] && i.allowedSlots.includes(slot.slotId));
+      if (item) {
+        slot.itemId = item.id;
+        slot.attachmentOverride = editing?.slots.find(s => s.slotId === slot.slotId && s.itemId === item.id)?.attachmentOverride ?? {};
+      }
+    }
     next.appearance!.tokenFace = face;
     return next;
-  }, [name, skin, selected, clipName, fits, face, sex, age]);
+  }, [name, skin, selected, clipName, fits, face, sex, age, customItems, editing]);
   const clip = clips.find(c => c.name === clipName)!;
   useEffect(() => {
     if (!open || !playing) return;
@@ -160,7 +173,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       <input aria-label="Время анимации" type="range" min={0} max={clip.durationMs} value={time} onChange={e => { setPlaying(false); setTime(Number(e.target.value)); }} />
       <p className="context-note">Анимация двигает только выбранные детали. Оружие, стрелу, переносимый предмет и укрытие выбирайте справа. Движение — на месте; перекат содержит смещение.</p>
       <div className="token-fit-panel"><h3>Подгонка детали</h3><label className="field-label">Что подгоняем<select value={fitSlot} onChange={e => setFitSlot(e.target.value)}>{availableSlots.map(s => <option key={s.id} value={s.id}>{s.name}{selected[s.id] ? "" : " · не выбрано"}</option>)}</select></label>
-      {!selected[fitSlot] ? <p className="context-note">Сначала выберите деталь справа, затем настройте её размер и положение.</p> : <>
+      {!selected[fitSlot] ? <p className="context-note">Сначала выберите деталь справа, затем настройте её размер и положение.</p> : customItems.some(i => i.id === selected[fitSlot]) ? <p className="context-note">Это отдельный предмет проекта. Его привязка сохранена; подгоняйте его в редакторе экипировки.</p> : <>
         {([{ key: "scaleX", label: "Ширина", min: .3, max: 2, step: .01, factor: 100 }, { key: "scaleY", label: "Высота", min: .3, max: 2, step: .01, factor: 100 }, { key: "x", label: "Сдвиг по горизонтали", min: -100, max: 100, step: 1, factor: 1 }, { key: "y", label: "Сдвиг по вертикали", min: -140, max: 140, step: 1, factor: 1 }, { key: "rotation", label: "Поворот", min: -180, max: 180, step: 1, factor: 1 }] as const).map(c => <label className="token-fit-field" key={c.key}><span>{c.label}{c.factor === 100 ? ", %" : c.key === "rotation" ? ", °" : ""}</span><input aria-label={c.label} type="range" min={c.min} max={c.max} step={c.step} value={fitting[c.key]} onChange={e => fit(c.key, Number(e.target.value))} /><input aria-label={`${c.label} точно`} type="number" min={c.min * c.factor} max={c.max * c.factor} step={c.step * c.factor} value={Math.round(fitting[c.key] * c.factor)} onChange={e => fit(c.key, Math.max(c.min, Math.min(c.max, Number(e.target.value) / c.factor)))} /></label>)}
         <button className="action-secondary" onClick={() => setFits(old => ({ ...old, [fitSlot]: { ...DEFAULT_TOKEN_FIT } }))}>Сбросить подгонку детали</button><p className="context-note">Размер меняется вокруг центра детали. Подгонка сохраняется кнопкой «{editing ? "Применить изменения" : "Добавить персонажа"}».</p>
       </>}</div>
@@ -172,7 +185,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       <p className="context-note">Ребёнок — меньше корпус и крупнее голова; подросток — промежуточные пропорции. Все клипы доступны каждому возрасту. Детям и подросткам бороды не предлагаются.</p>
       <div className="token-options-wide token-random"><button type="button" className="action-primary" onClick={randomizeAppearance}><Shuffle size={18} />Случайная внешность</button><p className="context-note">Кожа, форма головы, глаза, брови, волосы и черты лица. Без одежды, головных уборов и предметов. Результат сохраняется после применения.</p></div>
       <VariantPicker label="Основа" value={String(skin)} onChange={value => chooseSkin(Number(value))} options={TOKEN_SKINS.map((label, i) => ({ value: String(i), label }))} />
-      {availableSlots.map(s => <VariantPicker key={s.id} label={s.name} value={selected[s.id] ?? ""} onChange={value => chooseModule(s.id, value)} options={[{ value: "", label: "Без элемента" }, ...TOKEN_MODULES.filter(m => m.slot === s.id && tokenModuleAllowed(m.slot, m.id, sex) && (!m.id.startsWith("heads_") || Math.floor(m.index / 4) === skin)).map(m => ({ value: m.id, label: m.name }))]} />)}
+      {availableSlots.map(s => <VariantPicker key={s.id} label={s.name} value={selected[s.id] ?? ""} onChange={value => chooseModule(s.id, value)} options={[{ value: "", label: "Без элемента" }, ...TOKEN_MODULES.filter(m => m.slot === s.id && tokenModuleAllowed(m.slot, m.id, sex) && (!m.id.startsWith("heads_") || Math.floor(m.index / 4) === skin)).map(m => ({ value: m.id, label: m.name })), ...customItems.filter(i => i.allowedSlots.includes(s.id)).map(i => ({ value: i.id, label: i.name }))]} />)}
       {sex === "female" && <p className="context-note token-options-wide">Бороды и усы доступны только мужским персонажам. Случайная внешность учитывает выбранный пол.</p>}
       {selected.token_headgear && selected.token_hair && <p className="context-note">Волосы скрыты под головным убором. Снимите его — причёска вернётся.</p>}
       <button className="action-secondary" onClick={() => { setSelected({}); setFits({}); setClipName("idle"); }}>Чистая основа</button>

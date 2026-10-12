@@ -10,6 +10,7 @@ import {
 } from "@/lib/evaluationPipeline";
 import { drawVisual, loadImage } from "@/lib/visualRenderer";
 import { DEPTH_COLORS } from "@/lib/limbDepth";
+import { fitPreviewBounds, visiblePreviewBounds } from "@/lib/previewFit";
 import {
   anatomyColor,
   shadeForDepth,
@@ -131,7 +132,11 @@ export function StudioPreview({
         buffer.height = Math.ceil(doc.height * resolution);
         const ctx = buffer.getContext("2d")!;
         ctx.scale(resolution, resolution);
-        if (!doc.studioEntityId) {
+        if (!humanoid) {
+          const fit=fitPreviewBounds(visiblePreviewBounds(scene.visuals),doc.width,doc.height);
+          ctx.translate(fit.x,fit.y);
+          ctx.scale(fit.scale,fit.scale);
+        } else if (!doc.studioEntityId) {
           const scale = Math.min(
             doc.width / template.previewWidth,
             doc.height / template.previewHeight,

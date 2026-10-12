@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лесные постройки — сверка рисунков</title>
+<style>
+body{margin:0;background:#202623;color:#eee8db;font:16px system-ui}main{max-width:1200px;margin:auto;padding:24px}h1{font-size:26px}p{color:#c4c4b8;line-height:1.5}a{color:#ebc276}section{background:#2a322c;padding:20px;border-radius:12px;margin:20px 0}.workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:24px}.stage{aspect-ratio:1;position:relative;overflow:hidden;background:repeating-conic-gradient(#303a32 0% 25%,#364039 0% 50%) 0/32px 32px}.stage img{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}.stage #roof{transform-origin:0 0}label{display:block;margin:15px 0}input[type=range]{display:block;width:100%}output{font-variant-numeric:tabular-nums}button{background:#d7ae69;color:#222;border:0;border-radius:6px;padding:10px;cursor:pointer}figure{margin:24px 0}figure img{width:100%;height:auto;background:#29322b;border-radius:8px}figcaption{padding:10px 0;font-weight:600}pre{white-space:pre-wrap;font-size:12px}@media(max-width:700px){.workspace{grid-template-columns:1fr}}
+</style>
+<main><h1>Лесные постройки · проверка рисунков</h1>
+<p>Постройки, улучшения, одежда, инструменты, транспорт и жизненные стадии деревьев. Это просмотр исходников. Масштаб листов ниже не является сравнением игровых размеров. <a href="interaction.html">Проверить вход чиби, дверь и крышу →</a></p>
+<section><h2>Лагерь лесорубов: основание и крыша</h2>
+<p>Ручная сверка исходных слоёв v2. Настроенное совмещение, дверь и перекрытие персонажа показаны в отдельной сцене входа. В Godot это пока не подключено.</p>
+<div class="workspace"><div class="stage"><img src="woodcutter-base-v2.png" alt="Основание лагеря с открытым проходом"><img id="roof" src="woodcutter-roof-v2-draft.png" alt="Отдельная крыша"></div>
+<div><label><input id="show" type="checkbox" checked> Показать крышу</label>
+<label>Прозрачность <output id="alphaValue"></output><input id="alpha" type="range" min="0" max="100" value="65"></label>
+<label>X, % холста <output id="xValue"></output><input id="x" type="range" min="-50" max="50" step="0.5" value="0"></label>
+<label>Y, % холста <output id="yValue"></output><input id="y" type="range" min="-50" max="50" step="0.5" value="0"></label>
+<label>Масштаб, % <output id="scaleValue"></output><input id="scale" type="range" min="40" max="140" value="100"></label>
+<button id="reset">Сбросить совмещение</button><pre id="values"></pre>
+<p>Настройки локальны для этой страницы и не меняют исходные PNG или проект. Простое перемещение не исправляет различие перспективы.</p></div></div></section>
+<div id="gallery"></div><p><a href="README.md">Статус интеграции</a> · <a href="PROMPTS.md">Промпты генерации</a></p>
+</main><script>
+const $=id=>document.getElementById(id);
+function update(){const p={};for(const k of ['alpha','x','y','scale']){p[k]=Number($(k).value);$(k+'Value').textContent=p[k];}$('roof').style.opacity=p.alpha/100;$('roof').style.visibility=$('show').checked?'visible':'hidden';$('roof').style.transform=`translate(${p.x}%, ${p.y}%) scale(${p.scale/100})`;$('values').textContent=JSON.stringify(p,null,2);}
+for(const id of ['alpha','x','y','scale','show'])$(id).addEventListener('input',update);
+$('reset').onclick=()=>{for(const [k,v] of Object.entries({alpha:65,x:0,y:0,scale:100}))$(k).value=v;$('show').checked=true;update();};update();
+const sheets=[['woodcutter_camp','Лагерь лесорубов'],['forester_house','Дом лесника'],['log_yard','Склад брёвен'],['tree_nursery','Лесной питомник'],['wood_processing_yard','Площадка обработки древесины'],['saw_pit','Ручная пильная яма'],['charcoal_pit','Углежогная куча'],['sawmill','Водяная лесопилка'],['camp_upgrades','12 улучшений лагеря'],['expansion','Лесничество, питомник и подъёмные механизмы'],['clothing','Шесть комплектов рабочей одежды'],['tools','Топоры, клинья, верёвка и пилы'],['materials','Древесина и уголь'],['transport-v2','Четыре транспорта · без груза'],['progress','Стадии грядки и запасов'],['smoke','Восемь кадров дыма'],['oak-lifecycle','Дуб · жизненные стадии'],['pine-lifecycle','Сосна · жизненные стадии'],['birch-lifecycle','Берёза · жизненные стадии'],['machinery','Пилорама · раздельные анимируемые детали'],['door-frames-draft','Исходные положения двери']];
+for(const [file,name] of sheets){const f=document.createElement('figure'),c=document.createElement('figcaption'),i=document.createElement('img');c.textContent=name;i.src=file+'.png';i.alt=name;i.loading='lazy';f.append(c,i);$('gallery').append(f);}
+</script></html>

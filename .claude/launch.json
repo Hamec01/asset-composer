@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "asset-composer",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "artifacts/asset-composer", "exec", "vite", "--config", "vite.config.ts", "--port", "5173"],
+      "port": 5173
+    }
+  ]
+}

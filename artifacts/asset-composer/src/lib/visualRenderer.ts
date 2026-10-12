@@ -307,8 +307,10 @@ export async function drawVisual(
 }
 const esc = (s: string) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
-/** Share bitmap bytes across body parts, alpha masks and review cells. */
+let registrySerial = 0;
+/** Share bitmap bytes within one SVG, never IDs between inline previews. */
 export function createSvgAssetRegistry(prefix = "artwork") {
+  prefix = `${prefix.replace(/[^a-zA-Z0-9_]/g, "_")}_${registrySerial++}`;
   const ids = new Map<string, string>();
   let serial = 0;
   return {
@@ -331,6 +333,23 @@ export function contentSvg(
   assets = getVisualResources().assets,
   registry?: SvgAssetRegistry,
 ): string {
+  // Collapse an axis-aligned crop + placement into ONE SVG viewport. Nested
+  // viewport clips can incorrectly cut the translated tail of a wide atlas in
+  // resvg. The outer clip is redundant only when the whole window fits inside.
+  if(content.kind==='composite'&&content.children.length===1){
+    const placed=content.children[0],inner=placed.content;
+    if(inner.kind==='composite'&&inner.children.length===1){
+      const cropped=inner.children[0],raster=cropped.content;
+      const [a,b,c,d,x,y]=placed.matrix,[ia,ib,ic,id,ix,iy]=cropped.matrix;
+      const asset=raster.kind==='raster'?assets[raster.assetId]:undefined;
+      if(asset&&b===0&&c===0&&ib===0&&ic===0&&a>0&&d>0&&ia>0&&id>0&&x>=0&&y>=0&&x+a*content.width<=content.width+1e-7&&y+d*content.height<=content.height+1e-7){
+        const sx=width/content.width,sy=height/content.height;
+        const viewport=[-ix/ia*asset.width/inner.width,-iy/id*asset.height/inner.height,asset.width/ia,asset.height/id].map(n=>Number(n.toFixed(8))).join(' ');
+        const art=registry?`<use href="#${registry.reference(asset.dataUri)}" transform="scale(${asset.width} ${asset.height})"/>`:`<image width="${asset.width}" height="${asset.height}" href="${esc(asset.dataUri)}"/>`;
+        return `<svg x="${x*sx}" y="${y*sy}" width="${width*a}" height="${height*d}" viewBox="${viewport}" preserveAspectRatio="none" overflow="hidden" opacity="${placed.opacity*cropped.opacity}">${art}</svg>`;
+      }
+    }
+  }
   if (content.kind === "composite")
     return (
       '<svg width="' + width + '" height="' + height +

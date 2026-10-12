@@ -310,6 +310,7 @@ const BonePartSchema = z.object({
   localY:        z.number(),
   zOffset:       z.number(),
   attachments:   z.record(z.string(), z.union([z.string(), VisualContentSchema])).optional(),
+  attachmentFrameMode: z.literal('preserve').optional(),
   attachmentGrips: z.record(z.string(), z.object({x:z.number().finite(),y:z.number().finite(),rotation:z.number().finite().optional()})).optional(),
   grip:          z.object({ x: z.number().finite(), y: z.number().finite() }).optional(),
   gripSocket: z.object({x:z.number().finite(),y:z.number().finite(),rotation:z.number().finite().optional()}).optional(),

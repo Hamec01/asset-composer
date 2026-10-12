@@ -605,6 +605,8 @@ export interface BonePart {
   zOffset:       number;
   /** Named alternative drawings for this bone's slot, selected by AnimationClip.attachments. */
   attachments?:  Record<string, string | VisualContent>;
+  /** Atlas variants share the authored frame/pivot rather than adopting image origin. */
+  attachmentFrameMode?: 'preserve';
   /** Each replacement hand drawing can have its own bone-local palm socket. */
   attachmentGrips?: Record<string, { x: number; y: number; rotation?: number }>;
   /** Point attachment in bone coordinates where held items and strings are gripped (palm centre). */
