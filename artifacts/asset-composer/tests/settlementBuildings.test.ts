@@ -9,7 +9,7 @@ import {tokenTemplate,tokenEntity,tokenPreviewAssets,tokenItems} from '../src/da
 import {evaluateExportScene,composeFrameSvg} from '../src/lib/exportFrames';
 import {createSvgAssetRegistry} from '../src/lib/visualRenderer';
 
-it('registers ten states without duplicate objects or overwriting user edits',()=>{
+it('registers all building states without duplicate objects or overwriting user edits',()=>{
   useStore.getState().newProject();const p=structuredClone(useStore.getState().project);
   const images=Object.fromEntries(SETTLEMENT_BUILDINGS.map(b=>[b.id,'data:image/png;base64,AA==']));
   addSettlementBuildings(p,images);
@@ -54,6 +54,7 @@ it.skipIf(!process.env.SETTLEMENT_REVIEW)('renders each state with adult scale r
     });
   }
   mkdirSync(process.env.SETTLEMENT_REVIEW!,{recursive:true});
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="780">${reg.definitions()}<rect width="1750" height="780" fill="#30383b"/>${cells.join('')}</svg>`;
+  const reviewHeight=SETTLEMENT_BUILDINGS.length*390;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="${reviewHeight}">${reg.definitions()}<rect width="1750" height="${reviewHeight}" fill="#30383b"/>${cells.join('')}</svg>`;
   writeFileSync(process.env.SETTLEMENT_REVIEW+'/buildings-review.png',new Resvg(svg).render().asPng());
 },60000);

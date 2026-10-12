@@ -20,6 +20,8 @@ import { loadPaintedResourcePack } from "@/data/paintedResourcePack";
 import { loadForestryBuildings } from "@/data/forestryBuildings";
 import { loadForestryPeople } from "@/data/forestryPeople";
 import { loadSettlementBuildings } from "@/data/settlementBuildings";
+import { loadSettlementUpgrades } from "@/data/settlementUpgrades";
+import { loadSettlementLayers } from "@/data/settlementLayers";
 import { studioCommit } from "@/lib/studioActions";
 
 export function WorkbenchShell({ children, dashboard = false }: { children: ReactNode; dashboard?: boolean }) {
@@ -34,6 +36,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   const [buildingReview,setBuildingReview]=useState(false);
   const [forestryPeopleBusy,setForestryPeopleBusy]=useState(false);
   const [settlementBusy,setSettlementBusy]=useState(false);
+  const [settlementUpgradesBusy,setSettlementUpgradesBusy]=useState(false);
   const target = exportEntityFor(project, ui.activeAsset);
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -54,7 +57,9 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     <aside className="global-nav" aria-label="Основная навигация">
       <div className="brand"><Layers size={24} /><span>Asset<span>Composer</span></span></div>
         <nav>
-          <button disabled={settlementBusy} title="Добавить кожевню и амбар семян — пять состояний каждого" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementBuildings();studioCommit('Добавить здания поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить здания');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>{settlementBusy?'Загрузка зданий…':'Здания поселения'}</span></button>
+          <button disabled={settlementUpgradesBusy} title="Добавить улучшения и шесть экипируемых орудий чиби" onClick={async()=>{setSettlementUpgradesBusy(true);try{const edit=await loadSettlementUpgrades();studioCommit('Добавить улучшения поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить улучшения');}finally{setSettlementUpgradesBusy(false);}}}><Home size={18}/><span>{settlementUpgradesBusy?'Загрузка улучшений…':'Улучшения и предметы'}</span></button>
+          <button disabled={settlementBusy} title="Семь послойных зданий: снятие крыши, передние стены; отдельные жернов и печь" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementLayers();studioCommit('Добавить слои и механизмы поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить слои');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>Слои и механизмы</span></button>
+          <button disabled={settlementBusy} title="Добавить здания поселения, дом жерновов и пекарню — пять состояний каждого" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementBuildings();studioCommit('Добавить здания поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить здания');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>{settlementBusy?'Загрузка зданий…':'Здания поселения'}</span></button>
         <button disabled={forestryPeopleBusy} title="Добавить шесть профессий, одежду и лесные инструменты" onClick={async()=>{setForestryPeopleBusy(true);try{const edit=await loadForestryPeople();studioCommit('Добавить работников лесного хозяйства',edit);showLibrary('character');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить работников');}finally{setForestryPeopleBusy(false);}}}><UserRound size={18}/><span>{forestryPeopleBusy?'Загрузка работников…':'Лесные профессии'}</span></button>
         <button onClick={()=>setBuildingReview(true)} title="Проверить дверь, масштаб и перекрытие персонажа"><Home size={18}/><span>Вход в здание</span></button>
         <button disabled={buildingsBusy} title="Здания в масштабе взрослого чиби" onClick={async()=>{setBuildingsBusy(true);try{const edit=await loadForestryBuildings();studioCommit('Добавить лесные здания в масштабе чиби',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить здания');}finally{setBuildingsBusy(false);}}}><Home size={18}/><span>{buildingsBusy?'Загрузка зданий…':'Лесные здания'}</span></button>

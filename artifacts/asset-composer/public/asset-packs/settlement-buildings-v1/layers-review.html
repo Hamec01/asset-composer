@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Поселение — слои и механизмы</title>
+<style>body{margin:0;background:#30383b;color:#f0e6d6;font:16px system-ui}header{position:sticky;top:0;background:#20272bed;padding:20px;z-index:1}h1{font-size:23px;margin:0 0 12px}label,a{margin-right:24px}a{color:#e4c084}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;padding:20px}article{background:#252c30;border:1px solid #576058;border-radius:12px;overflow:hidden}canvas{width:100%;display:block}h2,p{margin:14px 20px}h2{font-size:18px}p{font-size:13px;color:#c3cabf}.light{background:#e7e1ce}.light article{background:#ded8c5}</style>
+<header><h1>Настоящие слои зданий и отдельные механизмы</h1><label><input id="open" type="checkbox"> Снять крышу</label><label><input id="working" type="checkbox" checked> Работа механизмов</label><label><input id="light" type="checkbox"> Светлый фон</label><a href="review.html">Все состояния и улучшения</a><p>Это просмотр арта. В игре огонь и вращение включаются по реальному рабочему состоянию, а не по переключателю.</p></header>
+<main id="cards"></main>
+<script type="module">
+const [catalog,m,manifest]=await Promise.all(['layers.json','mechanisms.json','manifest.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw Error(f);return r.json()})));
+const images={};
+await Promise.all([...new Set([...catalog.buildings.map(b=>b.file),m.file])].map(async file=>{const i=new Image();i.src=file;await i.decode();images[file]=i}));
+const cards=[];
+for(const b of catalog.buildings){const article=document.createElement('article');const title=document.createElement('h2');title.textContent=manifest.buildings.find(x=>x.id===b.id)?.name??b.id;article.append(title);const canvas=document.createElement('canvas');canvas.width=600;canvas.height=550;article.append(canvas);const p=document.createElement('p');p.textContent='Задний слой · передняя стена · съёмная крыша. Послойный вариант готового здания.';article.append(p);document.querySelector('main').append(article);cards.push({b,c:canvas.getContext('2d')});}
+function region(c,r,x,y,w,h){c.drawImage(images[m.file],...r,x,y,w,h)}
+function mechanism(c,id,x,y,t){const running=document.querySelector('#working').checked;
+ if(id==='quern_house'){const q=m.quern,r=q.baseRect,w=q.worldWidth,h=r[3]*w/r[2];region(c,r,x-w/2,y-h,w,h);c.save();c.translate(x+q.rotorOffset[0],y+q.rotorOffset[1]);c.scale(1,q.planeScaleY);c.rotate(running?t*Math.PI*2/(q.durationMs/1000):0);region(c,q.rotorRect,-q.rotorWidth/2,-q.rotorWidth/2,q.rotorWidth,q.rotorWidth);c.restore();}
+ if(id==='bakery'){const o=m.oven,r=o.sourceRect,w=o.worldWidth;region(c,r,x-w/2,y-r[3]*w/r[2],w,r[3]*w/r[2]);if(running){const r=o.flameRects[Math.floor((t%(o.durationMs/1000))/(o.durationMs/1000)*o.flameRects.length)];region(c,r,x+o.fireOffset[0]-o.fireWidth/2,y+o.fireOffset[1]-r[3]*o.fireWidth/r[2],o.fireWidth,r[3]*o.fireWidth/r[2]);}}
+}
+const start=performance.now();
+function render(now){const open=document.querySelector('#open').checked;
+ for(const {b,c} of cards){c.clearRect(0,0,600,550);const minX=Math.min(...b.layers.map(l=>l.position[0])),maxX=Math.max(...b.layers.map(l=>l.position[0]+l.sourceRect[2]*l.scale));const minY=Math.min(...b.layers.map(l=>l.position[1]));const k=Math.min(510/(maxX-minX),460/-minY);c.save();c.translate(300-(minX+maxX)/2*k,500);c.scale(k,k);
+ const draw=l=>{c.globalAlpha=open&&l.id==='front'?.22:1;c.drawImage(images[b.file],...l.sourceRect,...l.position,l.sourceRect[2]*l.scale,l.sourceRect[3]*l.scale);c.globalAlpha=1;};
+ draw(b.layers.find(l=>l.id==='back'));mechanism(c,b.id,b.id==='bakery'?250:0,b.id==='bakery'?-420:-450,(now-start)/1000);draw(b.layers.find(l=>l.id==='front'));if(!open)draw(b.layers.find(l=>l.id==='roof'));c.restore();}
+ requestAnimationFrame(render);
+}
+document.querySelector('#light').onchange=e=>document.body.classList.toggle('light',e.target.checked);
+requestAnimationFrame(render);
+</script></html>
