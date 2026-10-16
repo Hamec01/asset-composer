@@ -1,6 +1,7 @@
 import { contentOf, getVisualResources, type VisualResources } from "./visualContent";
 import { tokenSlotVisible } from "./chibiEquipment";
 import { applyTokenFace } from "./chibiFace";
+import { automaticTokenBeardOverride } from "@/data/chibiBeardFits";
 import { evaluateArtDocument } from "./artDocument";
 import { vectorSource } from "@/lib/visualContent";
 /**
@@ -932,12 +933,15 @@ export function evaluateScene(
     visuals.push(faceVisual);
   }
 
-  for (const slotAssign of entity.slots) {
+  for (const originalSlotAssign of entity.slots) {
+    let slotAssign = originalSlotAssign;
     if (!slotAssign.itemId) continue;
     if (!tokenSlotVisible(entity, slotAssign.slotId) && !(options.includeCoveredBody && slotAssign.slotId === "token_headshape")) continue;
     const item    = effectiveItems.find(i => i.id === slotAssign.itemId);
     const slotDef = template.slots.find(s => s.id === slotAssign.slotId);
     if (!item || !slotDef || !appearanceItemAllowed(item, entity.appearance?.sex)) continue;
+    if(template.skeletonFamily==="chibi_token_v1" && slotAssign.slotId==="token_beard")
+      slotAssign={...slotAssign,attachmentOverride:automaticTokenBeardOverride(entity,item,slotAssign.attachmentOverride)};
 
     const effectivePalette: PaletteTokens = { ...entity.palette, ...slotAssign.paletteOverride };
 

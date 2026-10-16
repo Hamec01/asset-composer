@@ -1,0 +1,42 @@
+{
+  "references": {
+    "jawWide": {
+      "x": 0,
+      "y": 0,
+      "scaleX": 1.26,
+      "scaleY": 1.32,
+      "rotation": 0
+    },
+    "jawOffset": {
+      "x": 8,
+      "y": 9,
+      "scaleX": 0.99,
+      "scaleY": 1.19,
+      "rotation": 0
+    },
+    "shortRound": {
+      "x": 0,
+      "y": 4,
+      "scaleX": 1.07,
+      "scaleY": 1.23,
+      "rotation": 0
+    }
+  },
+  "headFits": {
+    "extras_0": {
+      "0": {
+        "x": 0,
+        "y": 4,
+        "scaleX": 1.07,
+        "scaleY": 1.23,
+        "rotation": 0
+      }
+    }
+  },
+  "shapeOrder": [
+    "round",
+    "oval",
+    "square",
+    "pointed"
+  ]
+}

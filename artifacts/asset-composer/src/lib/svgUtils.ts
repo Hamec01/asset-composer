@@ -67,11 +67,13 @@ export function scaleSvgToFit(
   return svgString.replace(
     /<svg([^>]*)>/,
     (_match, attrs: string) => {
+      const selfClosing = /\/\s*$/.test(attrs);
       const clean = attrs
+        .replace(/\/\s*$/, "")
         .replace(/\s*width="[^"]*"/, "")
         .replace(/\s*height="[^"]*"/, "")
         .replace(/\s*preserveAspectRatio="[^"]*"/, "");
-      return `<svg${clean} width="${targetWidth}" height="${targetHeight}" preserveAspectRatio="${preserveAspectRatio}">`;
+      return `<svg${clean} width="${targetWidth}" height="${targetHeight}" preserveAspectRatio="${preserveAspectRatio}"${selfClosing ? "/" : ""}>`;
     }
   );
 }

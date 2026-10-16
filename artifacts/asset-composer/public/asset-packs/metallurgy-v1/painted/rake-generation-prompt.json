@@ -1,0 +1,6 @@
+{
+  "tool": "built-in image_gen",
+  "prompt": "Create ONE missing medieval charcoal worker's RAKE tool for an existing hand-painted chibi game, matching the supplied existing pickaxe's ink contour, warm wood grain and iron material. A long straight honey-brown wooden shaft held vertically, ending at its upper end in a securely socketed horizontal dark forged-iron crossbar with FIVE thick evenly spaced curved blunt iron tines, clearly recognizable as a robust charcoal rake, not a pitchfork, hoe, pickaxe or shovel. Head should be small relative to the long handle, head occupies the top third; simple leather binding and iron ferrule at the socket. Tiny soot and ash scuffs, restrained metal highlights, clean brown-black outline. Full isolated tool completely within a portrait canvas with ample transparent margin on every side. Transparent background with NO brown glow, no vignette, no ground or shadow, no text, people or other tools. Warm hand-painted fantasy texture matching the existing reference; not photorealistic, not 3D, not flat vector. Keep shaft perfectly straight and head/tines mechanically coherent. No weapon spikes or ornaments.",
+  "reference": "iron_pickaxe-reused.png",
+  "output": "charcoal-rake-source.png"
+}

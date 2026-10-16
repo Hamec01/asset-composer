@@ -1,0 +1,13 @@
+{
+  "pngChecks": 38,
+  "torchFrames": 4,
+  "handleStable": true,
+  "forgeChangeBounds": [
+    58,
+    49,
+    71,
+    60
+  ],
+  "juvenileMirrors": 4,
+  "gameIntegration": false
+}

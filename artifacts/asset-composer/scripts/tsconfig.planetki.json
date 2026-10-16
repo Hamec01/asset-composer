@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["planetki-export.ts"],
+  "compilerOptions": { "incremental": false }
+}

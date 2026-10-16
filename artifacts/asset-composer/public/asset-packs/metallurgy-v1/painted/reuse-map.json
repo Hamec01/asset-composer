@@ -1,0 +1,68 @@
+{
+  "iron_pickaxe": {
+    "pack": "chibi-tokens-v1",
+    "atlas": "work_tools",
+    "index": 0,
+    "sourceRect": [
+      33,
+      21,
+      218,
+      227
+    ]
+  },
+  "short_sword": {
+    "pack": "chibi-tokens-v1",
+    "atlas": "swords_fantasy",
+    "index": 0,
+    "sourceRect": [
+      161,
+      94,
+      131,
+      338
+    ]
+  },
+  "reinforced_spear": {
+    "pack": "chibi-tokens-v1",
+    "atlas": "weapons",
+    "index": 1,
+    "sourceRect": [
+      636,
+      2,
+      63,
+      449
+    ]
+  },
+  "reinforced_shield": {
+    "pack": "chibi-tokens-v1",
+    "atlas": "weapons",
+    "index": 6,
+    "sourceRect": [
+      928,
+      491,
+      357,
+      359
+    ]
+  },
+  "bellows": {
+    "pack": "chibi-tokens-v1",
+    "atlas": "work_tools",
+    "index": 10,
+    "sourceRect": [
+      1028,
+      280,
+      244,
+      232
+    ]
+  },
+  "charcoal": {
+    "pack": "forestry-buildings-v1",
+    "atlas": "materials",
+    "index": 12,
+    "sourceRect": [
+      26,
+      819,
+      313,
+      247
+    ]
+  }
+}

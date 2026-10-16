@@ -1,4 +1,5 @@
 import type { AnimationClip, BoneTransform } from '@/domain/types';
+import { tokenNockedArrowPose } from './chibiWeaponArt';
 
 type Pose = Partial<BoneTransform>;
 type Motion = 'strike' | 'bend' | 'carry' | 'offer' | 'cast' | 'wait' | 'pull' | 'sweep' | 'turn' | 'pump' | 'sew' | 'read' | 'sit' | 'talk' | 'raise' | 'recoil' | 'play' | 'cower' | 'rock' | 'throw' | 'combo' | 'guard' | 'kick';
@@ -185,7 +186,7 @@ function poses(m: Motion, name: string): Record<string, Pose[]> {
   if (m === 'kick') root.splice(0, 6, {}, { tx: -8, rotation: -5 }, { tx: 18, rotation: 12 }, { tx: 25, rotation: 14 }, { tx: 8, rotation: 4 }, {});
   if (m === 'throw') tool = [{ rotation: 10 }, { tx: -25, ty: -80, rotation: -45 }, { tx: -35, ty: -115, rotation: -65 }, { tx: 95, ty: -50, rotation: 65 }, { tx: 240, ty: -40, rotation: 80 }, { tx: 360, ty: -30, rotation: 90, scaleX: 0, scaleY: 0 }];
   if (name === 'anvil_hammer') off.forEach(p => Object.assign(p, { tx: 110, ty: 20, rotation: 65 }));
-  if (name === 'draw_quiver') return { root, chest, head, token_weapon: Array(6).fill({}), token_arrow: [{}, { tx: -120, ty: -95, rotation: -30 }, { tx: -110, ty: -115, rotation: 30 }, { tx: -35, ty: -65, rotation: 65 }, { ty: -35, rotation: 90 }, { ty: -35, rotation: 90 }] };
+  if (name === 'draw_quiver') return { root, chest, head, token_weapon: Array(6).fill({}), token_arrow: [{}, { tx: -120, ty: -95, rotation: -30 }, { tx: -110, ty: -115, rotation: 30 }, { tx: -35, ty: -65, rotation: 65 }, tokenNockedArrowPose({tx:0,ty:0,scaleX:1}), tokenNockedArrowPose({tx:0,ty:0,scaleX:1})] };
   return { root, chest, head, token_weapon: tool, token_offhand: off, token_support: off };
 }
 export function createTokenWorkAnimations(factory: Factory, existing: AnimationClip[]): AnimationClip[] {

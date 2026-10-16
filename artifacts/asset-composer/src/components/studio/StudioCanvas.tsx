@@ -722,11 +722,12 @@ export function StudioCanvas(props: StudioCanvasProps) {
     <div
       className="relative flex-1 min-h-0 overflow-auto bg-[#20232a] p-3"
       data-testid="studio-art-canvas"
+      style={{containerType:'size'}}
     >
       <div
-        className="relative mx-auto max-h-full"
+        className="relative mx-auto"
         style={{
-          width: "min(100%, 700px)",
+          width: `min(100%, 700px, calc((100cqh - 24px) * ${doc.width/doc.height}))`,
           aspectRatio: doc.width + " / " + doc.height,
           backgroundImage:
             "conic-gradient(#30343b 25%,#292c32 0 50%,#30343b 0 75%,#292c32 0)",

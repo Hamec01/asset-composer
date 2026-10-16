@@ -22,6 +22,7 @@ import { loadForestryPeople } from "@/data/forestryPeople";
 import { loadSettlementBuildings } from "@/data/settlementBuildings";
 import { loadSettlementUpgrades } from "@/data/settlementUpgrades";
 import { loadSettlementLayers } from "@/data/settlementLayers";
+import { loadMetallurgyPack } from "@/data/metallurgyPack";
 import { studioCommit } from "@/lib/studioActions";
 
 export function WorkbenchShell({ children, dashboard = false }: { children: ReactNode; dashboard?: boolean }) {
@@ -32,6 +33,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   const [clearBusy, setClearBusy] = useState(false);
   const [treesBusy, setTreesBusy] = useState(false);
   const [resourcesBusy,setResourcesBusy]=useState(false);
+  const [metallurgyBusy,setMetallurgyBusy]=useState(false);
   const [buildingsBusy,setBuildingsBusy]=useState(false);
   const [buildingReview,setBuildingReview]=useState(false);
   const [forestryPeopleBusy,setForestryPeopleBusy]=useState(false);
@@ -57,6 +59,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     <aside className="global-nav" aria-label="Основная навигация">
       <div className="brand"><Layers size={24} /><span>Asset<span>Composer</span></span></div>
         <nav>
+          <button disabled={metallurgyBusy} title="Кузница, угольная яма, факелы и предметы — 16 октября" onClick={async()=>{setMetallurgyBusy(true);try{const edit=await loadMetallurgyPack();studioCommit('Добавить металлургию и факелы',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить металлургию');}finally{setMetallurgyBusy(false);}}}><Paintbrush size={18}/><span>{metallurgyBusy?'Загрузка…':'Кузница и факелы'}</span></button>
           <button disabled={settlementUpgradesBusy} title="Добавить улучшения и шесть экипируемых орудий чиби" onClick={async()=>{setSettlementUpgradesBusy(true);try{const edit=await loadSettlementUpgrades();studioCommit('Добавить улучшения поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить улучшения');}finally{setSettlementUpgradesBusy(false);}}}><Home size={18}/><span>{settlementUpgradesBusy?'Загрузка улучшений…':'Улучшения и предметы'}</span></button>
           <button disabled={settlementBusy} title="Семь послойных зданий: снятие крыши, передние стены; отдельные жернов и печь" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementLayers();studioCommit('Добавить слои и механизмы поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить слои');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>Слои и механизмы</span></button>
           <button disabled={settlementBusy} title="Добавить здания поселения, дом жерновов и пекарню — пять состояний каждого" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementBuildings();studioCommit('Добавить здания поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить здания');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>{settlementBusy?'Загрузка зданий…':'Здания поселения'}</span></button>

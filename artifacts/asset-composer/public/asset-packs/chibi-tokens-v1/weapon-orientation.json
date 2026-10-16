@@ -1,0 +1,332 @@
+{
+  "weapons_0": {
+    "kind": "bow",
+    "grip": [
+      0.15,
+      0.5
+    ],
+    "string": [
+      0.94,
+      0.5
+    ]
+  },
+  "weapons_1": {
+    "kind": "point",
+    "grip": [
+      0.5,
+      0.8
+    ]
+  },
+  "weapons_2": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.82
+    ]
+  },
+  "weapons_3": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.85
+    ]
+  },
+  "weapons_4": {
+    "kind": "axe",
+    "grip": [
+      0.23,
+      0.78
+    ],
+    "edge": [
+      0.9,
+      0.19
+    ]
+  },
+  "weapons_5": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.8
+    ]
+  },
+  "weapons_6": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.5
+    ]
+  },
+  "weapons_7": {
+    "kind": "point",
+    "grip": [
+      0.5,
+      0.8
+    ]
+  },
+  "swords_fantasy_0": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.84
+    ]
+  },
+  "swords_fantasy_1": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.84
+    ]
+  },
+  "swords_fantasy_2": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.84
+    ]
+  },
+  "swords_fantasy_3": {
+    "kind": "blade",
+    "grip": [
+      0.35,
+      0.85
+    ],
+    "edge": [
+      0.76,
+      0.3
+    ]
+  },
+  "swords_fantasy_4": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.86
+    ]
+  },
+  "swords_fantasy_5": {
+    "kind": "blade",
+    "grip": [
+      0.3,
+      0.83
+    ],
+    "edge": [
+      0.8,
+      0.3
+    ]
+  },
+  "swords_fantasy_6": {
+    "kind": "blade",
+    "grip": [
+      0.35,
+      0.85
+    ],
+    "edge": [
+      0.65,
+      0.3
+    ]
+  },
+  "swords_fantasy_7": {
+    "kind": "balanced",
+    "grip": [
+      0.5,
+      0.84
+    ]
+  },
+  "axes_fantasy_0": {
+    "kind": "axe",
+    "grip": [
+      0.1749,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.25
+    ]
+  },
+  "axes_fantasy_1": {
+    "kind": "axe",
+    "grip": [
+      0.2937,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.3
+    ]
+  },
+  "axes_fantasy_2": {
+    "kind": "axe",
+    "grip": [
+      0.5195,
+      0.78
+    ],
+    "edge": [
+      0.12,
+      0.3
+    ]
+  },
+  "axes_fantasy_3": {
+    "kind": "axe",
+    "grip": [
+      0.5,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.3
+    ]
+  },
+  "axes_fantasy_4": {
+    "kind": "axe",
+    "grip": [
+      0.4219,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.33
+    ]
+  },
+  "axes_fantasy_5": {
+    "kind": "axe",
+    "grip": [
+      0.2353,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.31
+    ]
+  },
+  "axes_fantasy_6": {
+    "kind": "axe",
+    "grip": [
+      0.1653,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.31
+    ]
+  },
+  "axes_fantasy_7": {
+    "kind": "axe",
+    "grip": [
+      0.5016,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.3
+    ]
+  },
+  "axes_more_fantasy_0": {
+    "kind": "axe",
+    "grip": [
+      0.2139,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.26
+    ]
+  },
+  "axes_more_fantasy_1": {
+    "kind": "axe",
+    "grip": [
+      0.5142,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.34
+    ]
+  },
+  "axes_more_fantasy_2": {
+    "kind": "axe",
+    "grip": [
+      0.4582,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.3
+    ]
+  },
+  "axes_more_fantasy_3": {
+    "kind": "axe",
+    "grip": [
+      0.4982,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.27
+    ]
+  },
+  "axes_more_fantasy_4": {
+    "kind": "axe",
+    "grip": [
+      0.3857,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.35
+    ]
+  },
+  "axes_more_fantasy_5": {
+    "kind": "axe",
+    "grip": [
+      0.4583,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.28
+    ]
+  },
+  "axes_more_fantasy_6": {
+    "kind": "axe",
+    "grip": [
+      0.3594,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.3
+    ]
+  },
+  "axes_more_fantasy_7": {
+    "kind": "axe",
+    "grip": [
+      0.4965,
+      0.78
+    ],
+    "edge": [
+      0.86,
+      0.3
+    ]
+  },
+  "work_tools_2": {
+    "kind": "blade",
+    "grip": [
+      0.25,
+      0.8
+    ],
+    "edge": [
+      0.82,
+      0.3
+    ]
+  },
+  "work_tools_14": {
+    "kind": "blade",
+    "grip": [
+      0.4,
+      0.8
+    ],
+    "edge": [
+      0.8,
+      0.2
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 import type { Entity, Matrix2D, Template } from '@/domain/types';
 import { TOKEN_MODULES, tokenEntity, tokenItems, tokenTemplate, tokenClips, tokenPreviewAssets } from '@/data/chibiTokenPack';
+import { TOKEN_ANIMATION_ALIASES } from '@/data/chibiTokenAnimations';
+import { TOKEN_BEARD_HEAD_FITS, TOKEN_BEARD_FIT_REFERENCES } from '@/data/chibiBeardFits';
 import atlasData from '../../public/asset-packs/chibi-tokens-v1/atlases.json';
 import { randomTokenAppearance } from './chibiAppearance';
 import { evaluateSkeleton } from './evaluationPipeline';
@@ -54,6 +56,8 @@ export async function buildGodotPack(people: Entity[], resources: VisualResource
     }
   }
   json('animations.json',animations);
+  json('animation-aliases.json',TOKEN_ANIMATION_ALIASES);
+  json('beard-head-fits.json',{headFits:TOKEN_BEARD_HEAD_FITS,references:TOKEN_BEARD_FIT_REFERENCES,shapeOrder:['round','oval','square','pointed']});
   const modules = TOKEN_MODULES.map(m => ({...m, rect:atlasData[m.atlas].rects[m.index], z:t.slots.find(s=>s.id===m.slot)!.zIndex}));
   const looks: unknown[] = [];
   for (const [index, original] of people.entries()) {

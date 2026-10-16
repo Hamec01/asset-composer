@@ -1,0 +1,623 @@
+{
+  "original": 167,
+  "unique": 83,
+  "removed": 84,
+  "groups": [
+    {
+      "name": "plough",
+      "label": "Вспахивает поле",
+      "durationMs": 1500,
+      "removed": [
+        {
+          "name": "hoe_till",
+          "label": "Фермер · рыхлит грядку",
+          "durationMs": 1500
+        }
+      ]
+    },
+    {
+      "name": "axe_block",
+      "label": "Оружие · боковой блок",
+      "durationMs": 950,
+      "removed": [
+        {
+          "name": "sword_block",
+          "label": "Меч · блок",
+          "durationMs": 950
+        },
+        {
+          "name": "greatsword_block",
+          "label": "Двуручный меч · блок",
+          "durationMs": 950
+        },
+        {
+          "name": "spear_block",
+          "label": "Копьё · блок",
+          "durationMs": 950
+        },
+        {
+          "name": "mace_block",
+          "label": "Булава · блок",
+          "durationMs": 950
+        }
+      ]
+    },
+    {
+      "name": "sword_attack",
+      "label": "Меч · удар стоя",
+      "durationMs": 850,
+      "removed": [
+        {
+          "name": "attack",
+          "label": "Удар мечом",
+          "durationMs": 850
+        }
+      ]
+    },
+    {
+      "name": "spear_attack",
+      "label": "Копьё · удар стоя",
+      "durationMs": 1000,
+      "removed": [
+        {
+          "name": "spear_thrust",
+          "label": "Копейщик · выпад",
+          "durationMs": 1000
+        }
+      ]
+    },
+    {
+      "name": "axe_chop",
+      "label": "Топор · рубит дерево стоя",
+      "durationMs": 1350,
+      "removed": [
+        {
+          "name": "chop",
+          "label": "Рубит дерево",
+          "durationMs": 1350
+        }
+      ]
+    },
+    {
+      "name": "bow_attack",
+      "label": "Лук · выстрел",
+      "durationMs": 1400,
+      "removed": [
+        {
+          "name": "bow_aim_shoot",
+          "label": "Охотник · целится и стреляет",
+          "durationMs": 1600
+        },
+        {
+          "name": "full_draw_shot",
+          "label": "Лучник · полный натяг и выстрел",
+          "durationMs": 1900
+        }
+      ]
+    },
+    {
+      "name": "mine",
+      "label": "Работа инструментом · удары",
+      "durationMs": 1500,
+      "removed": [
+        {
+          "name": "butcher",
+          "label": "Разделывает добычу",
+          "durationMs": 1400
+        },
+        {
+          "name": "build",
+          "label": "Строит",
+          "durationMs": 1100
+        },
+        {
+          "name": "butcher_knife",
+          "label": "Охотник · разделывает ножом",
+          "durationMs": 1000
+        },
+        {
+          "name": "pickaxe_swing",
+          "label": "Рудокоп · удар киркой",
+          "durationMs": 1600
+        },
+        {
+          "name": "chisel_stone",
+          "label": "Каменотёс · тесает камень",
+          "durationMs": 900
+        },
+        {
+          "name": "hammer_strike",
+          "label": "Строитель · стучит молотком",
+          "durationMs": 950
+        }
+      ]
+    },
+    {
+      "name": "gather",
+      "label": "Наклоняется и собирает",
+      "durationMs": 1600,
+      "removed": [
+        {
+          "name": "forage_pick",
+          "label": "Собиратель · собирает",
+          "durationMs": 1700
+        },
+        {
+          "name": "inspect_ground",
+          "label": "Лесничий · осматривает почву",
+          "durationMs": 2200
+        },
+        {
+          "name": "lay_bricks",
+          "label": "Строитель · укладывает кирпичи",
+          "durationMs": 1900
+        },
+        {
+          "name": "quench_water",
+          "label": "Кузнец · закаляет в воде",
+          "durationMs": 1800
+        }
+      ]
+    },
+    {
+      "name": "pick_flowers",
+      "label": "Наклоняется и поднимает",
+      "durationMs": 1800,
+      "removed": [
+        {
+          "name": "plant_sapling",
+          "label": "Питомник · сажает саженец",
+          "durationMs": 2200
+        },
+        {
+          "name": "place_wedge",
+          "label": "Лесоруб · устанавливает клин",
+          "durationMs": 1500
+        },
+        {
+          "name": "lift_log",
+          "label": "Лесоруб · поднимает бревно",
+          "durationMs": 1800
+        },
+        {
+          "name": "unload_cart",
+          "label": "Возчик · снимает груз",
+          "durationMs": 1800
+        },
+        {
+          "name": "lift_plank",
+          "label": "Пильщик · поднимает доску",
+          "durationMs": 1600
+        },
+        {
+          "name": "open_charcoal_vent",
+          "label": "Углежог · открывает продух",
+          "durationMs": 1600
+        }
+      ]
+    },
+    {
+      "name": "eat",
+      "label": "Подносит предмет к лицу",
+      "durationMs": 1800,
+      "removed": [
+        {
+          "name": "drink",
+          "label": "Пьёт",
+          "durationMs": 2100
+        },
+        {
+          "name": "alarm_horn",
+          "label": "Стражник · трубит тревогу",
+          "durationMs": 2200
+        }
+      ]
+    },
+    {
+      "name": "rest",
+      "label": "Сидит · покой",
+      "durationMs": 2600,
+      "removed": [
+        {
+          "name": "council_talk",
+          "label": "Старейшина · говорит на совете",
+          "durationMs": 2700
+        },
+        {
+          "name": "eat_at_hearth",
+          "label": "Житель · ест у очага",
+          "durationMs": 2400
+        },
+        {
+          "name": "tell_stories",
+          "label": "Пожилой · рассказывает истории",
+          "durationMs": 2800
+        }
+      ]
+    },
+    {
+      "name": "talk",
+      "label": "Разговаривает",
+      "durationMs": 2100,
+      "removed": [
+        {
+          "name": "teach_youth",
+          "label": "Наставник · объясняет",
+          "durationMs": 2400
+        },
+        {
+          "name": "arbitrate_dispute",
+          "label": "Старейшина · примиряет",
+          "durationMs": 2400
+        }
+      ]
+    },
+    {
+      "name": "give",
+      "label": "Передаёт предмет",
+      "durationMs": 1700,
+      "removed": [
+        {
+          "name": "mark_tree",
+          "label": "Лесничий · отмечает дерево",
+          "durationMs": 1800
+        },
+        {
+          "name": "point_forest_direction",
+          "label": "Лесничий · указывает направление",
+          "durationMs": 1800
+        },
+        {
+          "name": "load_cart",
+          "label": "Возчик · загружает телегу",
+          "durationMs": 1800
+        },
+        {
+          "name": "stack_logs",
+          "label": "Склад · укладывает брёвна",
+          "durationMs": 1800
+        },
+        {
+          "name": "stack_planks",
+          "label": "Пильщик · складывает доски",
+          "durationMs": 1700
+        },
+        {
+          "name": "douse_charcoal",
+          "label": "Углежог · поливает уголь",
+          "durationMs": 1800
+        }
+      ]
+    },
+    {
+      "name": "idle_hunter",
+      "label": "Настороженный покой",
+      "durationMs": 2200,
+      "removed": [
+        {
+          "name": "wait_fish",
+          "label": "Рыбак · ждёт поклёвки",
+          "durationMs": 2800
+        },
+        {
+          "name": "inspect_tree",
+          "label": "Лесничий · осматривает дерево",
+          "durationMs": 2400
+        },
+        {
+          "name": "inspect_smoke",
+          "label": "Углежог · следит за дымом",
+          "durationMs": 2600
+        }
+      ]
+    },
+    {
+      "name": "walk_hunter",
+      "label": "Идёт с предметом",
+      "durationMs": 1300,
+      "removed": [
+        {
+          "name": "forage_search",
+          "label": "Собиратель · ищет",
+          "durationMs": 1700
+        },
+        {
+          "name": "carry_fish_basket",
+          "label": "Рыбак · несёт улов",
+          "durationMs": 1200
+        },
+        {
+          "name": "carry_sheaves",
+          "label": "Фермер · несёт снопы",
+          "durationMs": 1300
+        },
+        {
+          "name": "carry_saplings",
+          "label": "Питомник · несёт саженцы",
+          "durationMs": 1500
+        },
+        {
+          "name": "carry_branches",
+          "label": "Лесоруб · несёт хворост",
+          "durationMs": 1500
+        },
+        {
+          "name": "pull_sled",
+          "label": "Возчик · тянет волокушу",
+          "durationMs": 1900
+        },
+        {
+          "name": "carry_ore_bucket",
+          "label": "Рудокоп · несёт руду",
+          "durationMs": 1600
+        },
+        {
+          "name": "guard_patrol",
+          "label": "Стражник · патрулирует",
+          "durationMs": 1400
+        },
+        {
+          "name": "carry_sack",
+          "label": "Житель · несёт мешок",
+          "durationMs": 1300
+        },
+        {
+          "name": "carry_box",
+          "label": "Житель · несёт ящик",
+          "durationMs": 1500
+        },
+        {
+          "name": "child_help_light",
+          "label": "Ребёнок · несёт лёгкий груз",
+          "durationMs": 1100
+        },
+        {
+          "name": "carry_stretcher",
+          "label": "Несёт носилки",
+          "durationMs": 1700
+        }
+      ]
+    },
+    {
+      "name": "carcass_carry",
+      "label": "Несёт тяжёлый груз",
+      "durationMs": 1400,
+      "removed": [
+        {
+          "name": "log_carry",
+          "label": "Дровосек · несёт брёвна",
+          "durationMs": 1400
+        },
+        {
+          "name": "carry_logs",
+          "label": "Несёт брёвна на плече",
+          "durationMs": 1600
+        },
+        {
+          "name": "drag_log",
+          "label": "Лесоруб · волочит бревно",
+          "durationMs": 1900
+        },
+        {
+          "name": "carry_planks",
+          "label": "Строитель · несёт доски",
+          "durationMs": 1400
+        }
+      ]
+    },
+    {
+      "name": "sow_seeds",
+      "label": "Подаёт предмет · повтор",
+      "durationMs": 1600,
+      "removed": [
+        {
+          "name": "oven_paddle",
+          "label": "Пекарь · сажает хлеб в печь",
+          "durationMs": 1900
+        },
+        {
+          "name": "water_sapling",
+          "label": "Питомник · поливает",
+          "durationMs": 2200
+        },
+        {
+          "name": "kiln_load",
+          "label": "Гончар · загружает печь",
+          "durationMs": 1900
+        },
+        {
+          "name": "incense_offering",
+          "label": "Жрец · подносит благовония",
+          "durationMs": 2300
+        },
+        {
+          "name": "teen_apprentice",
+          "label": "Подросток · подаёт инструмент",
+          "durationMs": 1800
+        },
+        {
+          "name": "care_gathering",
+          "label": "Опекун · зовёт детей и угощает",
+          "durationMs": 2400
+        }
+      ]
+    },
+    {
+      "name": "scythe_harvest",
+      "label": "Размашистая работа инструментом",
+      "durationMs": 1500,
+      "removed": [
+        {
+          "name": "strip_bark",
+          "label": "Лесоруб · снимает кору",
+          "durationMs": 1800
+        },
+        {
+          "name": "cover_charcoal",
+          "label": "Углежог · засыпает землёй",
+          "durationMs": 1800
+        },
+        {
+          "name": "rake_charcoal",
+          "label": "Углежог · выгребает уголь",
+          "durationMs": 1900
+        },
+        {
+          "name": "scrape_hide",
+          "label": "Кожевник · скоблит шкуру",
+          "durationMs": 1400
+        },
+        {
+          "name": "sweep_clean",
+          "label": "Житель · подметает",
+          "durationMs": 1400
+        },
+        {
+          "name": "dig_grave",
+          "label": "Могильщик · копает",
+          "durationMs": 1800
+        }
+      ]
+    },
+    {
+      "name": "quern_grind",
+      "label": "Вращает инструмент",
+      "durationMs": 1600,
+      "removed": [
+        {
+          "name": "pottery_wheel",
+          "label": "Гончар · формует кувшин",
+          "durationMs": 2200
+        },
+        {
+          "name": "brew_medicine",
+          "label": "Знахарь · растирает травы",
+          "durationMs": 1700
+        }
+      ]
+    },
+    {
+      "name": "knead_dough",
+      "label": "Давит и нажимает",
+      "durationMs": 1500,
+      "removed": [
+        {
+          "name": "bellows_pump",
+          "label": "Кузнец · качает меха",
+          "durationMs": 1400
+        }
+      ]
+    },
+    {
+      "name": "prune_sapling",
+      "label": "Мелкая работа руками",
+      "durationMs": 1800,
+      "removed": [
+        {
+          "name": "mark_forest_map",
+          "label": "Лесничий · делает отметки на карте",
+          "durationMs": 2000
+        },
+        {
+          "name": "loom_weave",
+          "label": "Ткач · работает за станком",
+          "durationMs": 1900
+        },
+        {
+          "name": "tailor_sew",
+          "label": "Швея · шьёт",
+          "durationMs": 1400
+        }
+      ]
+    },
+    {
+      "name": "pull_rope",
+      "label": "Тянет верёвку или раму",
+      "durationMs": 2000,
+      "removed": [
+        {
+          "name": "stretch_frame",
+          "label": "Кожевник · натягивает шкуру",
+          "durationMs": 2000
+        }
+      ]
+    },
+    {
+      "name": "inspect_cut",
+      "label": "Осматривает предмет",
+      "durationMs": 2200,
+      "removed": [
+        {
+          "name": "inspect_scroll",
+          "label": "Мудрец · читает свиток",
+          "durationMs": 2600
+        }
+      ]
+    },
+    {
+      "name": "sword_walk",
+      "label": "Оружие · боевая стойка",
+      "durationMs": 1000,
+      "removed": [
+        {
+          "name": "spear_brace",
+          "label": "Копейщик · оборонительный упор",
+          "durationMs": 1700
+        },
+        {
+          "name": "drill_training",
+          "label": "Ветеран · показывает стойки",
+          "durationMs": 2200
+        }
+      ]
+    },
+    {
+      "name": "rally_shout",
+      "label": "Поднимает предмет",
+      "durationMs": 2200,
+      "removed": [
+        {
+          "name": "ritual_prayer",
+          "label": "Жрец · молится и кланяется",
+          "durationMs": 2600
+        }
+      ]
+    },
+    {
+      "name": "child_hide_cower",
+      "label": "Ребёнок · съёживается",
+      "durationMs": 1800,
+      "removed": [
+        {
+          "name": "mourn_kneel",
+          "label": "Скорбит · склоняется",
+          "durationMs": 2800
+        }
+      ]
+    },
+    {
+      "name": "sword_block_high",
+      "label": "Оружие · верхний блок",
+      "durationMs": 1150,
+      "removed": [
+        {
+          "name": "axe_block_high",
+          "label": "Боевой топор · верхний блок",
+          "durationMs": 1250
+        }
+      ]
+    },
+    {
+      "name": "sword_block_low",
+      "label": "Оружие · нижний блок",
+      "durationMs": 1000,
+      "removed": [
+        {
+          "name": "axe_block_low",
+          "label": "Боевой топор · нижний отвод",
+          "durationMs": 1150
+        }
+      ]
+    }
+  ]
+}

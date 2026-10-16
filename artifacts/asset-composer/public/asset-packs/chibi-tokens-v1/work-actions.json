@@ -10,7 +10,8 @@
       "weapons_4"
     ],
     "source": "axe_chop",
-    "combat": false
+    "combat": false,
+    "animationName": "axe_chop"
   },
   {
     "name": "mine",
@@ -22,7 +23,8 @@
     "props": [
       "work_tools_0"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "gather",
@@ -34,7 +36,8 @@
     "props": [
       "work_tools_4"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "gather"
   },
   {
     "name": "pick_flowers",
@@ -46,7 +49,8 @@
     "props": [
       "work_stations_8"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "pick_flowers"
   },
   {
     "name": "fish",
@@ -58,7 +62,8 @@
     "props": [
       "work_tools_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "fish"
   },
   {
     "name": "butcher",
@@ -70,7 +75,8 @@
     "props": [
       "work_tools_2"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "build",
@@ -83,7 +89,8 @@
       "work_tools_3"
     ],
     "station": "work_stations_14",
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "deposit",
@@ -95,7 +102,8 @@
     "props": [
       "props_0"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "deposit"
   },
   {
     "name": "punch",
@@ -105,7 +113,8 @@
     "duration": 650,
     "loop": false,
     "props": [],
-    "combat": true
+    "combat": true,
+    "animationName": "punch"
   },
   {
     "name": "attack",
@@ -118,7 +127,8 @@
       "weapons_2"
     ],
     "source": "sword_attack",
-    "combat": true
+    "combat": true,
+    "animationName": "sword_attack"
   },
   {
     "name": "hit",
@@ -128,7 +138,8 @@
     "duration": 750,
     "loop": false,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "hit"
   },
   {
     "name": "eat",
@@ -140,7 +151,8 @@
     "props": [
       "work_stations_23"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "eat"
   },
   {
     "name": "drink",
@@ -152,7 +164,8 @@
     "props": [
       "work_tools_11"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "eat"
   },
   {
     "name": "rest",
@@ -162,7 +175,8 @@
     "duration": 2600,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "rest"
   },
   {
     "name": "sit",
@@ -172,7 +186,8 @@
     "duration": 1300,
     "loop": false,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "sit"
   },
   {
     "name": "talk",
@@ -182,7 +197,8 @@
     "duration": 2100,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "talk"
   },
   {
     "name": "give",
@@ -194,7 +210,8 @@
     "props": [
       "work_stations_17"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "give"
   },
   {
     "name": "idle_hunter",
@@ -206,7 +223,8 @@
     "props": [
       "weapons_0"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "idle_hunter"
   },
   {
     "name": "walk_hunter",
@@ -218,7 +236,8 @@
     "props": [
       "weapons_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "bow_aim_shoot",
@@ -232,7 +251,8 @@
       "weapons_7"
     ],
     "source": "bow_attack",
-    "combat": true
+    "combat": true,
+    "animationName": "bow_attack"
   },
   {
     "name": "spear_throw",
@@ -244,7 +264,8 @@
     "props": [
       "weapons_1"
     ],
-    "combat": true
+    "combat": true,
+    "animationName": "spear_throw"
   },
   {
     "name": "carcass_carry",
@@ -256,7 +277,8 @@
     "props": [
       "work_extra_0"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "carcass_carry"
   },
   {
     "name": "butcher_knife",
@@ -268,7 +290,8 @@
     "props": [
       "work_tools_2"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "forage_search",
@@ -280,7 +303,8 @@
     "props": [
       "work_tools_4"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "forage_pick",
@@ -292,7 +316,8 @@
     "props": [
       "work_tools_4"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "gather"
   },
   {
     "name": "cast_rod",
@@ -304,7 +329,8 @@
     "props": [
       "work_tools_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "cast_rod"
   },
   {
     "name": "wait_fish",
@@ -316,7 +342,8 @@
     "props": [
       "work_tools_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "idle_hunter"
   },
   {
     "name": "pull_fish",
@@ -328,7 +355,8 @@
     "props": [
       "work_tools_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "pull_fish"
   },
   {
     "name": "carry_fish_basket",
@@ -340,7 +368,8 @@
     "props": [
       "work_stations_9"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "hoe_till",
@@ -353,7 +382,8 @@
       "props_3"
     ],
     "source": "plough",
-    "combat": false
+    "combat": false,
+    "animationName": "plough"
   },
   {
     "name": "sow_seeds",
@@ -365,7 +395,8 @@
     "props": [
       "work_tools_5"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "sow_seeds"
   },
   {
     "name": "scythe_harvest",
@@ -377,7 +408,8 @@
     "props": [
       "work_tools_6"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "scythe_harvest"
   },
   {
     "name": "carry_sheaves",
@@ -389,7 +421,8 @@
     "props": [
       "work_tools_7"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "quern_grind",
@@ -400,7 +433,8 @@
     "loop": true,
     "props": [],
     "station": "work_stations_4",
-    "combat": false
+    "combat": false,
+    "animationName": "quern_grind"
   },
   {
     "name": "knead_dough",
@@ -411,7 +445,8 @@
     "loop": true,
     "props": [],
     "station": "work_stations_5",
-    "combat": false
+    "combat": false,
+    "animationName": "knead_dough"
   },
   {
     "name": "oven_paddle",
@@ -424,7 +459,8 @@
       "work_tools_8"
     ],
     "station": "work_stations_3",
-    "combat": false
+    "combat": false,
+    "animationName": "sow_seeds"
   },
   {
     "name": "log_carry",
@@ -436,7 +472,8 @@
     "props": [
       "work_stations_12"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "carcass_carry"
   },
   {
     "name": "carry_logs",
@@ -448,7 +485,8 @@
     "props": [
       "work_stations_12"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "carcass_carry"
   },
   {
     "name": "axe_walk",
@@ -460,7 +498,8 @@
     "props": [
       "weapons_4"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "axe_walk"
   },
   {
     "name": "pickaxe_swing",
@@ -472,7 +511,8 @@
     "props": [
       "work_tools_0"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "chisel_stone",
@@ -486,7 +526,8 @@
       "work_extra_1"
     ],
     "station": "work_stations_14",
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "carry_ore_bucket",
@@ -498,7 +539,8 @@
     "props": [
       "work_stations_10"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "hammer_strike",
@@ -510,7 +552,8 @@
     "props": [
       "work_tools_3"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "mine"
   },
   {
     "name": "lay_bricks",
@@ -521,7 +564,8 @@
     "loop": true,
     "props": [],
     "station": "work_stations_14",
-    "combat": false
+    "combat": false,
+    "animationName": "gather"
   },
   {
     "name": "carry_planks",
@@ -533,7 +577,8 @@
     "props": [
       "work_stations_11"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "carcass_carry"
   },
   {
     "name": "bellows_pump",
@@ -545,7 +590,8 @@
     "props": [
       "work_tools_10"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "knead_dough"
   },
   {
     "name": "anvil_hammer",
@@ -559,7 +605,8 @@
       "work_tools_9"
     ],
     "station": "work_stations_0",
-    "combat": false
+    "combat": false,
+    "animationName": "anvil_hammer"
   },
   {
     "name": "quench_water",
@@ -572,7 +619,8 @@
       "work_tools_9"
     ],
     "station": "work_stations_1",
-    "combat": false
+    "combat": false,
+    "animationName": "gather"
   },
   {
     "name": "pottery_wheel",
@@ -583,7 +631,8 @@
     "loop": true,
     "props": [],
     "station": "work_stations_2",
-    "combat": false
+    "combat": false,
+    "animationName": "quern_grind"
   },
   {
     "name": "kiln_load",
@@ -596,7 +645,8 @@
       "work_tools_11"
     ],
     "station": "work_stations_3",
-    "combat": false
+    "combat": false,
+    "animationName": "sow_seeds"
   },
   {
     "name": "loom_weave",
@@ -608,7 +658,8 @@
     "props": [
       "work_tools_13"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "prune_sapling"
   },
   {
     "name": "tailor_sew",
@@ -620,7 +671,8 @@
     "props": [
       "work_tools_12"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "prune_sapling"
   },
   {
     "name": "scrape_hide",
@@ -633,7 +685,8 @@
       "work_tools_14"
     ],
     "station": "work_stations_15",
-    "combat": false
+    "combat": false,
+    "animationName": "scythe_harvest"
   },
   {
     "name": "stretch_frame",
@@ -644,7 +697,8 @@
     "loop": true,
     "props": [],
     "station": "work_stations_15",
-    "combat": false
+    "combat": false,
+    "animationName": "pull_rope"
   },
   {
     "name": "sword_walk",
@@ -657,7 +711,8 @@
       "weapons_2",
       "weapons_6"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "sword_walk"
   },
   {
     "name": "slash_combo",
@@ -669,7 +724,8 @@
     "props": [
       "weapons_2"
     ],
-    "combat": true
+    "combat": true,
+    "animationName": "slash_combo"
   },
   {
     "name": "shield_block",
@@ -682,7 +738,8 @@
       "weapons_2",
       "weapons_6"
     ],
-    "combat": true
+    "combat": true,
+    "animationName": "shield_block"
   },
   {
     "name": "draw_quiver",
@@ -695,7 +752,8 @@
       "weapons_0",
       "weapons_7"
     ],
-    "combat": true
+    "combat": true,
+    "animationName": "draw_quiver"
   },
   {
     "name": "full_draw_shot",
@@ -709,7 +767,8 @@
       "weapons_7"
     ],
     "source": "bow_attack",
-    "combat": true
+    "combat": true,
+    "animationName": "bow_attack"
   },
   {
     "name": "spear_thrust",
@@ -722,7 +781,8 @@
       "weapons_1"
     ],
     "source": "spear_attack",
-    "combat": true
+    "combat": true,
+    "animationName": "spear_attack"
   },
   {
     "name": "spear_brace",
@@ -734,7 +794,8 @@
     "props": [
       "weapons_1"
     ],
-    "combat": true
+    "combat": true,
+    "animationName": "sword_walk"
   },
   {
     "name": "guard_patrol",
@@ -746,7 +807,8 @@
     "props": [
       "weapons_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "alarm_horn",
@@ -758,7 +820,8 @@
     "props": [
       "work_tools_18"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "eat"
   },
   {
     "name": "command_signal",
@@ -770,7 +833,8 @@
     "props": [
       "work_tools_19"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "command_signal"
   },
   {
     "name": "rally_shout",
@@ -782,7 +846,8 @@
     "props": [
       "weapons_2"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "rally_shout"
   },
   {
     "name": "drill_training",
@@ -794,7 +859,8 @@
     "props": [
       "weapons_1"
     ],
-    "combat": true
+    "combat": true,
+    "animationName": "sword_walk"
   },
   {
     "name": "ritual_prayer",
@@ -804,7 +870,8 @@
     "duration": 2600,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "rally_shout"
   },
   {
     "name": "incense_offering",
@@ -816,7 +883,8 @@
     "props": [
       "work_tools_20"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "sow_seeds"
   },
   {
     "name": "inspect_scroll",
@@ -828,7 +896,8 @@
     "props": [
       "work_stations_16"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "inspect_cut"
   },
   {
     "name": "brew_medicine",
@@ -840,7 +909,8 @@
     "props": [
       "work_tools_21"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "quern_grind"
   },
   {
     "name": "teach_youth",
@@ -850,7 +920,8 @@
     "duration": 2400,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "talk"
   },
   {
     "name": "council_talk",
@@ -860,7 +931,8 @@
     "duration": 2700,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "rest"
   },
   {
     "name": "arbitrate_dispute",
@@ -870,7 +942,8 @@
     "duration": 2400,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "talk"
   },
   {
     "name": "carry_sack",
@@ -882,7 +955,8 @@
     "props": [
       "props_0"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "carry_box",
@@ -894,7 +968,8 @@
     "props": [
       "props_1"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "sweep_clean",
@@ -906,7 +981,8 @@
     "props": [
       "work_tools_16"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "scythe_harvest"
   },
   {
     "name": "eat_at_hearth",
@@ -919,7 +995,8 @@
       "work_stations_7"
     ],
     "station": "work_stations_6",
-    "combat": false
+    "combat": false,
+    "animationName": "rest"
   },
   {
     "name": "child_run_play",
@@ -929,7 +1006,8 @@
     "duration": 900,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "child_run_play"
   },
   {
     "name": "child_hide_cower",
@@ -939,7 +1017,8 @@
     "duration": 1800,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "child_hide_cower"
   },
   {
     "name": "child_help_light",
@@ -951,7 +1030,8 @@
     "props": [
       "work_stations_20"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "teen_apprentice",
@@ -963,7 +1043,8 @@
     "props": [
       "work_tools_3"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "sow_seeds"
   },
   {
     "name": "walk_with_staff",
@@ -975,7 +1056,8 @@
     "props": [
       "work_tools_17"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_with_staff"
   },
   {
     "name": "tell_stories",
@@ -985,7 +1067,8 @@
     "duration": 2800,
     "loop": true,
     "props": [],
-    "combat": false
+    "combat": false,
+    "animationName": "rest"
   },
   {
     "name": "rock_baby",
@@ -997,7 +1080,8 @@
     "props": [
       "work_tools_22"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "rock_baby"
   },
   {
     "name": "care_gathering",
@@ -1009,7 +1093,8 @@
     "props": [
       "work_stations_23"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "sow_seeds"
   },
   {
     "name": "carry_stretcher",
@@ -1021,7 +1106,8 @@
     "props": [
       "work_stations_18"
     ],
-    "combat": false
+    "combat": false,
+    "animationName": "walk_hunter"
   },
   {
     "name": "dig_grave",
@@ -1034,7 +1120,8 @@
       "work_tools_23"
     ],
     "station": "work_stations_19",
-    "combat": false
+    "combat": false,
+    "animationName": "scythe_harvest"
   },
   {
     "name": "mourn_kneel",
@@ -1045,7 +1132,8 @@
     "loop": true,
     "props": [],
     "station": "work_stations_19",
-    "combat": false
+    "combat": false,
+    "animationName": "child_hide_cower"
   },
   {
     "name": "defile_grave",
@@ -1056,6 +1144,7 @@
     "loop": true,
     "props": [],
     "station": "work_stations_19",
-    "combat": false
+    "combat": false,
+    "animationName": "defile_grave"
   }
 ]

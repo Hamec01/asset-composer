@@ -1,5 +1,5 @@
-import { visualKey, vectorSource, contentUri } from "@/lib/visualContent";
-import { loadImage, visualCanvas } from "@/lib/visualRenderer";
+import { visualKey } from "@/lib/visualContent";
+import { visualCanvas } from "@/lib/visualRenderer";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Application, Container, Graphics, Matrix, Sprite, Text, Texture } from "pixi.js";
 import { useStore } from "@/store";
@@ -16,8 +16,8 @@ import { entityVisualRevision } from "@/lib/entityVisualRevision";
 import { ZoomIn, ZoomOut, Maximize } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { decompose, transformPoint } from "@/lib/matrixUtils";
-import { scaleSvgToFit } from "@/lib/svgUtils";
 import { getTemplatePresentationSummary } from "@/lib/templatePresentation";
+import {fitPreviewBounds,visiblePreviewBounds} from '@/lib/previewFit';
 
 // ── Bone accent colours (debug skeleton overlay) ──────────────────────────────
 const BONE_HEX: Record<string, number> = {
@@ -34,40 +34,6 @@ const BONE_HEX: Record<string, number> = {
   base: 0x8E8A80, arm_main: 0xB87333, arm_counter: 0x9a6020,
   root: 0xffffff,
 };
-
-// ── SVG → rasterised PixiJS Texture ──────────────────────────────────────────
-async function rasterizeSvg(
-  svgData: string,
-  size = 256,
-  fitMode: "legacy_full_frame" | "v2_vector" = "legacy_full_frame",
-): Promise<Texture> {
-  const fitted = scaleSvgToFit(svgData, size, size, fitMode);
-  const blob    = new Blob([fitted], { type: "image/svg+xml" });
-  const blobUrl = URL.createObjectURL(blob);
-
-  const svgImg = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image(size, size);
-    img.onload  = () => resolve(img);
-    img.onerror = () => reject(new Error("SVG load failed"));
-    img.src = blobUrl;
-  });
-  URL.revokeObjectURL(blobUrl);
-
-  const offscreen = document.createElement("canvas");
-  offscreen.width  = size;
-  offscreen.height = size;
-  offscreen.getContext("2d")!.drawImage(svgImg, 0, 0, size, size);
-
-  const pngUrl = offscreen.toDataURL("image/png");
-  const pngImg = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image(size, size);
-    img.onload  = () => resolve(img);
-    img.onerror = () => reject(new Error("PNG load failed"));
-    img.src = pngUrl;
-  });
-
-  return Texture.from(pngImg);
-}
 
 // ── Pooled sprite record ──────────────────────────────────────────────────────
 interface PooledSprite {
@@ -112,7 +78,6 @@ export function PixiPreviewPanel() {
   // PixiJS scene refs
   const appRef             = useRef<Application | null>(null);
   const viewRef            = useRef({ w: 400, h: 300 });
-  const textureCacheRef    = useRef<Map<string, Texture>>(new Map());
   const bgGfxRef           = useRef<Graphics | null>(null);
   const lineGfxRef         = useRef<Graphics | null>(null);
   const nodeGfxRef         = useRef<Graphics | null>(null);
@@ -259,13 +224,24 @@ export function PixiPreviewPanel() {
           const scene = evaluateScene(entity, template, skeleton, items, store.project.itemFitProfiles);
 
           // Step 3: viewport scale from template units to preview pixels
-          const sceneScale = Math.min(w, h) / Math.max(template.previewWidth, template.previewHeight);
+          const fit=entity.entityType==='static_object'?fitPreviewBounds(visiblePreviewBounds(scene.visuals),w,h):null;
+          const sceneScale = fit?.scale ?? Math.min(w, h) / Math.max(template.previewWidth, template.previewHeight);
+          cc.x=w/2+cam.x+(fit?fit.x-w/2:0)*cam.zoom;
+          cc.y=h/2+cam.y+(fit?fit.y-h/2:0)*cam.zoom;
 
           // Step 4: Position sprites from canonical world matrices
+          // Attachments may replace entire document layers, including their IDs.
+          // Discover the current scene instead of pooling only the rest pose.
+          for(const visual of scene.visuals){
+            if(spritePoolRef.current.some(ps=>ps.visualId===visual.id))continue;
+            const sprite=new Sprite(Texture.EMPTY);sprite.visible=false;
+            sprite.anchor.set(.5,.5);spriteLayerRef.current!.addChild(sprite);
+            spritePoolRef.current.push({sprite,visualId:visual.id,localWidth:visual.localBounds.maxX-visual.localBounds.minX,localHeight:visual.localBounds.maxY-visual.localBounds.minY});
+          }
           for (const ps of spritePoolRef.current) {
             const visual = scene.visuals.find(v => v.id === ps.visualId);
             if (!visual) { ps.sprite.visible = false; continue; }
-            const dynamic = !!visual.surface || visual.entityVisualId === "face__eyes" || visual.entityVisualId === "face__mouth" || !!visual.occlusionMasks?.length || !!ps.surfaceVisual?.occlusionMasks?.length;
+            const dynamic = !!visual.content || !!visual.surface || !!visual.occlusionMasks?.length || !!ps.surfaceVisual?.occlusionMasks?.length;
             const key = dynamic ? visualKey(visual) : undefined;
             if(dynamic && ps.surfaceKey !== key && !ps.loadingSurface) {
               ps.loadingSurface = true;
@@ -287,7 +263,7 @@ export function PixiPreviewPanel() {
             const [a,b,c,d] = placed.worldMatrix;
             const sx = (placed.localBounds.maxX-placed.localBounds.minX) / ps.sprite.texture.width;
             const sy = (placed.localBounds.maxY-placed.localBounds.minY) / ps.sprite.texture.height;
-            ps.sprite.visible = true;
+            ps.sprite.visible = ps.sprite.texture!==Texture.EMPTY;
             ps.sprite.setFromMatrix(new Matrix(a*sx*sceneScale,b*sx*sceneScale,c*sy*sceneScale,d*sy*sceneScale,center.x*sceneScale,center.y*sceneScale));
             ps.sprite.alpha=visual.opacity??1;
             ps.sprite.zIndex=visual.zIndex;
@@ -359,66 +335,14 @@ export function PixiPreviewPanel() {
       sprite.destroy({ texture: !!dynamicTexture });
     }
     spritePoolRef.current = [];
-    textureCacheRef.current.clear();
-
-    if (!activeEntityId) return;
-
-    const store    = useStore.getState();
-    const entity   = store.project.entities.find(e => e.id === activeEntityId);
-    const template = entity ? resolveTemplate(store.project, entity.templateId) : null;
-    if (!entity || !template) return;
-
-    const restSkeleton = evaluateSkeleton(template.bones, new Map(), entity.bodyMorphs, entity.appearance);
-    const items        = refreshCanonicalBuiltInTypedItems(store.project.items);
-    const scene        = evaluateScene(entity, template, restSkeleton, items, store.project.itemFitProfiles);
-
-    let cancelled = false;
-    const newPool: PooledSprite[] = [];
-    (async () => {
-
-      for (const visual of scene.visuals) {
-        if (cancelled || !spriteLayerRef.current) return;
-
-        const cacheKey = visualKey(visual);
-        let texture = textureCacheRef.current.get(cacheKey);
-        if (!texture) {
-          try {
-            texture = visual.surface || visual.tint || visual.occlusionMasks?.length || visual.content?.kind==="composite" ? Texture.from(await visualCanvas(visual)) : visual.content?.kind==="raster" ? Texture.from(await loadImage(contentUri(visual.content))) : await rasterizeSvg(vectorSource(visual),256,visual.svgFitMode??"legacy_full_frame");
-            if (cancelled) { texture.destroy(true); return; }
-            textureCacheRef.current.set(cacheKey, texture);
-          } catch (e) {
-            console.warn("[PixiPreviewPanel] rasterize failed:", cacheKey, e);
-            continue;
-          }
-        }
-
-        const sprite       = new Sprite(texture);
-        sprite.anchor.set(0.5, 0.5);
-        sprite.zIndex      = visual.zIndex;
-        sprite.visible     = false;
-        spriteLayerRef.current.addChild(sprite);
-        const localWidth = visual.localBounds.maxX - visual.localBounds.minX;
-        const localHeight = visual.localBounds.maxY - visual.localBounds.minY;
-
-        newPool.push({
-          sprite,
-          visualId:      visual.id,
-          localWidth,
-          localHeight,
-        });
-      }
-
-      spritePoolRef.current = newPool;
-    })();
+    // Ticker creates textures from the actual current attachment scene.
     return () => {
-      cancelled = true;
-      for (const { sprite, dynamicTexture } of newPool) {
-        if (!sprite.destroyed) sprite.destroy({ texture: !!dynamicTexture });
+      for (const {sprite,dynamicTexture} of spritePoolRef.current) {
+        if(!sprite.destroyed)sprite.destroy({texture:!!dynamicTexture});
       }
-      if (spritePoolRef.current === newPool) spritePoolRef.current = [];
+      spritePoolRef.current=[];
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entityVisualKey, status]);
+  }, [entityVisualKey,status]);
 
   // ── Camera helpers ────────────────────────────────────────────────────────
   /** Apply a zoom factor around a screen-space point (px, py). */

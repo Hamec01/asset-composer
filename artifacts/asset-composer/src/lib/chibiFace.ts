@@ -98,7 +98,19 @@ export function applyTokenFace(visuals: EvaluatedVisual[], entity: Entity, items
       eyes.occlusionMasks = [...(eyes.occlusionMasks ?? []), mask(eyes, "eyelids", multiply(eyes.worldMatrix, translation(b.minX, b.minY)), w, h, `<path d="M0 0H${w}V${cut}H0Z M0 ${h-cut}H${w}V${h}H0Z" fill="black"/>`)];
     }
   }
-  if (hat && !includeCoveredBody) {
+  if (hat?.itemId?.startsWith("token_item_helmets_fantasy_") && !includeCoveredBody) {
+    // Hide only the crown behind the cap. The mask is in anatomical head space,
+    // safely above the brow line, so plumes/brims cannot cut eyes or cheeks.
+    const matrix = multiply(headMatrix, translation(-200, -300));
+    const crownHeight = hat.itemId === "token_item_helmets_fantasy_0" ? 190 : 172;
+    for (const v of visuals.filter(v => v.anatomicalBody && v.boneId === "head")) {
+      v.occlusionMasks = [...(v.occlusionMasks ?? []), mask(v, "cap-crown", matrix, 400, 500, `<rect width="400" height="${crownHeight}" fill="black"/>`)];
+    }
+  }
+  // These apertures were traced for the original eight sprites only. Atlas
+  // indices are not identities: fantasy_3 is a knight helmet, not the old hood.
+  // Open fantasy headgear uses its real alpha and must preserve the whole face.
+  if (hat && /^token_item_helmets_[0-7]$/.test(hat.itemId ?? "") && !includeCoveredBody) {
     const index = Number(hat.itemId?.split("_").at(-1));
     const b = hat.localBounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
     const aperture = index === 0 || index === 2 ? [[.27,.43],[.78,.43],[.82,.9],[.84,1.05],[2,1.05],[2,4],[-1,4],[-1,1.05],[.26,1.05]]

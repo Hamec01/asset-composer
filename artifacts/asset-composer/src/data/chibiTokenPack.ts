@@ -3,7 +3,10 @@ import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategor
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
 import { tokenModuleSex } from "@/lib/chibiGender";
 import { tokenAgeAllowsBeard, type TokenAge } from "@/lib/chibiAge";
-import { TOKEN_ANIMATIONS } from "./chibiTokenAnimations";
+import { TOKEN_ANIMATIONS, TOKEN_LEGACY_ANIMATIONS, TOKEN_ANIMATION_ALIASES, canonicalTokenAnimationName } from "./chibiTokenAnimations";
+import { animationMotionSignature } from "@/lib/animationDuplicates";
+import { tokenDefaultBeardFit, automaticTokenBeardOverride } from "./chibiBeardFits";
+import { TOKEN_WEAPON_ART, TOKEN_BOW_METRICS, tokenWeaponArtMirrored } from "./chibiWeaponArt";
 
 export const TOKEN_PACK_PATH = `${import.meta.env.BASE_URL}asset-packs/chibi-tokens-v1/`;
 export const TOKEN_SKINS = ["Тёплая кожа", "Светлая кожа", "Тёмная кожа", "Оливковая кожа"];
@@ -21,6 +24,18 @@ export interface TokenModule {
   sex?: "male" | "female";
 }
 const groups: { atlas: AtlasName; names: string[]; slot: string; bone: string; category: ItemCategory; width: number; height: number; x?: number; y?: number }[] = [
+  { atlas: "lips_fantasy", names: ["Розовая мягкая улыбка", "Терракотовые спокойные губы", "Лукавая усмешка", "Приоткрытые розовые губы", "Открытая добрая улыбка", "Надутые губки", "Тревожные губы", "Округлённые удивлённые губы"], slot: "token_mouth", bone: "head", category: "face", width: 23, height: 10, x: 12, y: -29 },
+  { atlas: "lips_more_fantasy", names: ["Смех с языком", "Решительно сжатые губы", "Улыбка с зубками", "Озорной клычок", "Дрожащая нижняя губа", "Губы для поцелуя", "Скептическая усмешка", "Мягкие полные губы"], slot: "token_mouth", bone: "head", category: "face", width: 23, height: 10, x: 12, y: -29 },
+  { atlas: "axes_fantasy", names: ["Железная боевая секира", "Бронзовый топор-полумесяц", "Стальной топор с клевцом", "Двулезвийный топор гнома", "Боевой топор ворона", "Тяжёлая секира палача", "Северный резной топор", "Чернёная двойная секира"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 65, height: 125, x: 55, y: -42.5 },
+  { atlas: "axes_more_fantasy", names: ["Двуручный датский топор", "Древковый полэкс", "Золотая солнечная секира", "Серебряный лунный топор", "Зазубренный топор орка", "Медный племенной топор", "Бирюзовая руническая секира", "Королевская двуручная секира"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 65, height: 145, x: 55, y: -52.5 },
+  { atlas: "hair_fantasy", names: ["Каштановый волчий каскад", "Светлые короткие кудри", "Медные двойные пучки", "Чёрная низкая коса", "Серебристая пикси", "Каштановые низкие хвостики", "Рыжий полупучок", "Тёмные дреды до плеч"], slot: "token_hair", bone: "head", category: "hair", width: 153, height: 145, y: -88 },
+  { atlas: "eyes_fantasy", names: ["Изумрудные с ресницами", "Ледяные строгие", "Ореховые любопытные", "Фиолетовые спокойные", "Янтарные кошачьи зрачки", "Серебристый прищур", "Карие радостные дуги", "Бирюзово-янтарная гетерохромия"], slot: "token_eyes", bone: "head", category: "eyes", width: 65, height: 25, x: 10, y: -66 },
+  { atlas: "brows_fantasy", names: ["Каштановые округлые", "Чёрные решительные", "Рыжие щетинистые", "Светлые тонкие дуги", "Седые мудрые", "Каштановые удивлённые", "Тёмные вопросительные", "Коричневые тревожные"], slot: "token_brows", bone: "head", category: "face", width: 67, height: 16, x: 10, y: -87 },
+  { atlas: "clothes_fantasy", names: ["Льняная рубаха с зелёным жилетом", "Синий дорожный камзол", "Бордовый дворянский дублет", "Зелёное одеяние друида", "Сливовая мантия волшебника", "Бирюзовая куртка моряка", "Терракотовая туника барда", "Тёмный плащ плута"], slot: "token_torso", bone: "chest", category: "torso", width: 130, height: 91 },
+  { atlas: "armor_fantasy", names: ["Кольчуга с синим табардом", "Бронзовый чешуйчатый доспех", "Стальная кираса с бордовым плащом", "Кожаная бригантина", "Золотой доспех солнечного рыцаря", "Зелёный ламелляр следопыта", "Чернёная броня воеводы", "Серебряная броня лунного рыцаря"], slot: "token_torso", bone: "chest", category: "torso", width: 136, height: 95 },
+  { atlas: "helmets_fantasy", names: ["Стальная шапель", "Бронзовый коринфский шлем", "Кожаный шлем с очками", "Рыцарский шлем с синим пером", "Остроконечный капюшон следопыта", "Золотой венец паладина", "Открытый шлем тёмного рыцаря", "Бордовая шляпа волшебника"], slot: "token_headgear", bone: "head", category: "head_cover", width: 155, height: 150, y: -80 },
+  { atlas: "jewels_fantasy", names: ["Золотой обруч с рубином", "Лунная диадема с сапфиром", "Бронзовый лавровый венок", "Венок лозы с янтарём", "Кожаная повязка с волком", "Медный обруч с бирюзой", "Жемчужная тиара", "Железный обруч с аметистом"], slot: "token_circlet", bone: "head", category: "face", width: 119, height: 40, y: -100 },
+  { atlas: "swords_fantasy", names: ["Короткий железный меч", "Стальной длинный меч", "Двуручный тяжёлый меч", "Сабля с золотой гардой", "Серебряная рапира", "Широкий фальшион", "Катана с оплёткой", "Рунический листовидный клинок"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 37, height: 125, y: -37 },
   { atlas: "work_clothes", names: ["Детская льняная рубаха", "Детский синий жилет", "Туника подмастерья", "Красная туника подростка", "Мантия короля", "Меховой жилет вождя", "Плащ охотника", "Фартук рыбака", "Рубаха земледельца", "Фартук пекаря", "Фартук кузнеца", "Фартук каменотёса", "Фартук гончара", "Жилет ткача", "Одеяние жреца", "Мантия знахаря"], slot: "token_torso", bone: "chest", category: "torso", width: 132, height: 95 },
   { atlas: "work_tools", names: ["Кирка", "Удочка", "Тесак", "Молоток", "Плетёная корзина", "Мешок семян", "Коса", "Сноп пшеницы", "Пекарская лопата", "Щипцы с заготовкой", "Кузнечные меха", "Кувшин", "Игла и нитки", "Ткацкий станок", "Скребок кожевника", "Скрученная шкура", "Метла", "Деревянный посох", "Сигнальный рог", "Штандарт", "Кадило", "Ступка с травами", "Младенец в пелёнках", "Лопата"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 55, height: 100, y: -25 },
   { atlas: "work_stations", names: ["Наковальня", "Бочка с водой", "Гончарный круг", "Печь", "Жернов", "Тесто", "Очаг", "Миска с хлебом", "Полевые цветы", "Корзина с уловом", "Ведро руды", "Связка досок", "Связка брёвен", "Корзина рассады", "Кирпичи", "Рама со шкурой", "Раскрытый свиток", "Подарок", "Носилки", "Могильная насыпь", "Маленький кувшин", "Вязанка хвороста", "Монеты", "Яблоко"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 65, height: 60 },
@@ -58,6 +73,32 @@ for (const [index, name, slot, width, height, x, y] of [
   [30, "Родинка на щеке", "token_mole", 4, 4, 29, -38], [31, "Три родинки", "token_mole", 11, 12, -19, -43],
 ] as const) TOKEN_MODULES.push({ id: `face_extra_${index}`, name, atlas: "face_extra", index, slot, bone: "head", category: slot === "token_eyes" ? "eyes" : "face", width, height, x, y });
 function amend(id: string, patch: Partial<TokenModule>) { Object.assign(TOKEN_MODULES.find(m => m.id === id)!, patch); }
+for (const atlas of ["lips_fantasy", "lips_more_fantasy"] as const) {
+  const widths = atlas === "lips_fantasy" ? [23, 22, 25, 18, 26, 17, 23, 12] : [28, 23, 26, 24, 20, 15, 24, 25];
+  widths.forEach((width, index) => {
+    const [, , w, h] = atlasData[atlas].rects[index];
+    amend(`${atlas}_${index}`, { width, height: width * h / w });
+  });
+}
+// Grip axes measured at 78% of the original silhouette, independently of the
+// asymmetric axe head. Preserve blade proportions and leave room beside the skull.
+for (const [atlas, heights, grips] of [
+  ["axes_fantasy", [118, 123, 128, 138, 123, 145, 128, 145], [.1749,.2937,.5195,.5,.4219,.2353,.1653,.5016]],
+  ["axes_more_fantasy", [173, 178, 140, 145, 153, 135, 145, 170], [.2139,.5142,.4582,.4982,.3857,.4583,.3594,.4965]],
+] as const) heights.forEach((height, index) => {
+  const [, , w, h] = atlasData[atlas].rects[index], width = height*w/h;
+  const id = `${atlas}_${index}`, mirror = tokenWeaponArtMirrored(id), grip = mirror ? 1-grips[index] : grips[index];
+  amend(id, { width, height, mirror, x: 55 + (.5-grip)*width, y: 20-height/2 });
+});
+// Preserve each new blade's proportions; long grips belong to larger weapons.
+for (const [index, height] of [100, 135, 168, 130, 140, 125, 145, 138].entries()) {
+  const [, , w, h] = atlasData.swords_fantasy.rects[index];
+  amend(`swords_fantasy_${index}`, { width: height * w / h, height, y: 20 - height / 2 });
+}
+amend("helmets_fantasy_3", { width: 202, height: 180, x: -22, y: -94 });
+amend("helmets_fantasy_4", { width: 158, height: 172, x: 2, y: -78 });
+amend("helmets_fantasy_6", { y: -114 });
+amend("helmets_fantasy_7", { width: 181, height: 132, x: 5, y: -109 });
 for (let i = 8; i < 16; i++) if (i !== 12) amend(`face_plus_${i}`, { slot: "token_brows", category: "face", width: 67, height: 16, y: -87 });
 for (let i = 0; i < 16; i++) amend(`heads_${i}`, { width: [134, 118, 132, 124][i % 4] });
 for (let i = 16; i < 24; i++) amend(`face_plus_${i}`, { slot: "token_mouth", category: "face", width: i === 21 ? 12 : 27, height: i === 16 || i === 17 || i === 19 || i === 20 ? 8 : 16, x: 12, y: -29 });
@@ -98,14 +139,14 @@ amend("beards_extra_4", { width: 94, height: 54, y: -15 });
 amend("beards_extra_5", { width: 94, height: 48, y: -15 });
 amend("beards_extra_6", { width: 57, height: 19, x: 12, y: -27 });
 amend("beards_extra_7", { width: 60, height: 19, x: 12, y: -27 });
-amend("weapons_0", { width: 39, height: 130, y: -28 });
+amend("weapons_0", { width: TOKEN_BOW_METRICS.width, height: TOKEN_BOW_METRICS.height, y: TOKEN_BOW_METRICS.y });
 amend("weapons_1", { width: 22, height: 181, y: -65 });
 amend("weapons_2", { width: 37, height: 115, y: -37 });
 amend("weapons_3", { width: 43, height: 160, y: -52 });
 amend("weapons_4", { width: 50, height: 123, y: -41 });
 amend("weapons_5", { width: 34, height: 118, y: -40 });
 amend("weapons_6", { width: 70, height: 70, slot: "token_off", bone: "token_offhand", category: "shield", y: 0 });
-amend("weapons_7", { width: 12, height: 80, slot: "token_projectile", bone: "token_arrow", y: 0 });
+amend("weapons_7", { width: TOKEN_BOW_METRICS.arrowWidth, height: TOKEN_BOW_METRICS.arrowHeight, slot: "token_projectile", bone: "token_arrow", y: 0 });
 amend("props_3", { width: 45, height: 132, y: -42 });
 amend("props_5", { width: 32, height: 64, slot: "token_hook", bone: "token_hook", x: 0, y: 0, category: "static_part" });
 amend("props_6", { width: 170, height: 115, slot: "token_cover", bone: "token_cover", category: "static_part", y: -53 });
@@ -139,7 +180,10 @@ amend("beards_extra_5", { width: 94, height: 42, x: 1, y: -28 });
 amend("beards_extra_6", { y: -33 });
 amend("beards_extra_7", { y: -33 });
 for (const m of TOKEN_MODULES.filter(m => m.slot === "token_scar")) Object.assign(m, { x: -22, y: -32, width: 21, height: 25 });
-for (const m of TOKEN_MODULES) m.sex = m.slot === "token_beard" ? "male" : tokenModuleSex(m.id);
+for (const m of TOKEN_MODULES) {
+  m.sex = m.slot === "token_beard" ? "male" : tokenModuleSex(m.id);
+  if (TOKEN_WEAPON_ART[m.id]) m.mirror = tokenWeaponArtMirrored(m.id);
+}
 
 /** Atlas coordinates are represented by existing composite content, preserving source PNGs. */
 export function tokenRegion(atlas: AtlasName, index: number, width: number, height: number, mirror = false): VisualContent {
@@ -197,8 +241,8 @@ export function tokenItems(): Item[] {
     licenseMeta: { ...TOKEN_LICENSE }, tags: ["чиби", "токен", "chibi-tokens-v1", m.atlas, ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
   }));
 }
-export function tokenClips(templateId: string): AnimationClip[] {
-  return TOKEN_ANIMATIONS.map(c => ({ ...c, id: `${templateId}__${c.name}`, templateId }));
+export function tokenClips(templateId: string, includeLegacyAliases = false): AnimationClip[] {
+  return (includeLegacyAliases ? TOKEN_LEGACY_ANIMATIONS : TOKEN_ANIMATIONS).map(c => ({ ...structuredClone(c), id: `${templateId}__${c.name}`, templateId }));
 }
 export interface TokenFit { x: number; y: number; scaleX: number; scaleY: number; rotation: number }
 export const DEFAULT_TOKEN_FIT: TokenFit = { x: 0, y: 0, scaleX: 1, scaleY: 1, rotation: 0 };
@@ -214,9 +258,9 @@ export function tokenFitFromOverride(m: TokenModule, o: Partial<AttachmentOverri
 export function tokenEntity(name: string, skin: number, selected: Record<string, string>, clipName = "idle", fits: Record<string, TokenFit> = {}, sex: "male" | "female" = tokenModuleSex(selected.token_hair) ?? "male", age: TokenAge = "adult"): Entity {
   const t = tokenTemplate(skin), now = Date.now();
   return { id: crypto.randomUUID(), name, entityType: "character", templateId: t.id, styleSetId: "dark_fantasy", species: "",
-    palette: t.paletteTokens, slots: enforceTokenEquipment(t.slots.map(s => { const m = s.id === "token_beard" && !tokenAgeAllowsBeard(age) ? undefined : TOKEN_MODULES.find(m => m.id === selected[s.id]); return { slotId: s.id, itemId: m ? `token_item_${m.id}` : null, paletteOverride: {}, attachmentOverride: m && fits[s.id] ? tokenFitOverride(m, fits[s.id]) : {} }; }), "token_main"),
+    palette: t.paletteTokens, slots: enforceTokenEquipment(t.slots.map(s => { const m = s.id === "token_beard" && !tokenAgeAllowsBeard(age) ? undefined : TOKEN_MODULES.find(m => m.id === selected[s.id]); return { slotId: s.id, itemId: m ? `token_item_${m.id}` : null, paletteOverride: {}, attachmentOverride: m && fits[s.id] ? {...tokenFitOverride(m, fits[s.id]),...(s.id==="token_beard"?{tokenFitMode:"manual" as const}:{})} : m && s.id==="token_beard" ? {...tokenFitOverride(m,tokenDefaultBeardFit(m.id,selected.token_headshape)??DEFAULT_TOKEN_FIT),tokenFitMode:"auto" as const} : {} }; }), "token_main"),
     visuals: [], appearance: { sex, tokenAge: age, slimness: 0, muscle: 0, fat: 0, nose: "none", freckles: false, mole: false, scar: "none", view: "right", projection: "authored" },
-    activeAnimationClipId: `${t.id}__${clipName}`, activeStateMachineId: null, licenseMeta: { ...TOKEN_LICENSE }, createdAt: now, updatedAt: now };
+    activeAnimationClipId: `${t.id}__${canonicalTokenAnimationName(clipName)}`, activeStateMachineId: null, licenseMeta: { ...TOKEN_LICENSE }, createdAt: now, updatedAt: now };
 }
 /** Adds to the existing project; never replaces the user's current project or assets. */
 export function refreshTokenPackDefinitions(p: Project) {
@@ -234,7 +278,55 @@ export function refreshTokenPackDefinitions(p: Project) {
     const existing = p.items.find(i => i.id === fresh.id);
     if (existing && !existing.parts?.some(part => part.editorDocumentId || part.source)) Object.assign(existing, fresh);
   }
-  for (const e of p.entities.filter(e => e.templateId.startsWith("chibi_token_skin_"))) e.slots = enforceTokenEquipment(e.slots, "token_main");
+  // Migrate only the exact bundled legacy arrow track; authored tracks survive.
+  for (const old of p.animationClips.filter(c => c.skeletonFamily === "chibi_token_v1" && ["bow_attack", "bow_aim_shoot", "full_draw_shot", "draw_quiver"].includes(c.name))) {
+    const fresh = TOKEN_LEGACY_ANIMATIONS.find(c => c.name === old.name)!;
+    const source = fresh.layers.flatMap(l => l.tracks).find(t => t.boneId === "token_arrow")!;
+    const prior = source.keyframes.map((k,i) => ({ ...k.transform,
+      ...(old.name === "draw_quiver" ? i >= 4 ? {tx:0,ty:-35} : {} : {tx:[0,0,-12,-15,150,260][i],ty:i===0?0:-35}) }));
+    for (const layer of old.layers) for (const track of layer.tracks.filter(t => t.boneId === "token_arrow")) {
+      if (track.keyframes.length === 6 && track.keyframes.every((k,i) => k.timeMs === source.keyframes[i].timeMs && k.easing === source.keyframes[i].easing && Object.entries(prior[i]).every(([key,value]) => k.transform[key as keyof typeof k.transform] === value)))
+        track.keyframes = structuredClone(source.keyframes);
+    }
+  }
+  deduplicateTokenProjectAnimations(p);
+  for (const e of p.entities.filter(e => e.templateId.startsWith("chibi_token_skin_"))) {
+    e.slots = enforceTokenEquipment(e.slots, "token_main");
+    const slot=e.slots.find(s=>s.slotId==="token_beard"),item=p.items.find(i=>i.id===slot?.itemId);
+    if(slot && item) slot.attachmentOverride=automaticTokenBeardOverride(e,item,slot.attachmentOverride);
+  }
+}
+
+/** Only remove recognized bundled aliases. Never replace an authored clip. */
+export function deduplicateTokenProjectAnimations(p: Project) {
+  const replacements = new Map<string,string>();
+  const additions: AnimationClip[] = [];
+  for(const old of p.animationClips) {
+    const target=TOKEN_ANIMATION_ALIASES[old.name];
+    if(!target || old.skeletonFamily!=="chibi_token_v1" || !old.templateId || old.id!==`${old.templateId}__${old.name}`) continue;
+    const bundled=TOKEN_LEGACY_ANIMATIONS.find(c=>c.name===old.name)!;
+    if(old.label!==bundled.label || old.durationMs!==bundled.durationMs || old.fps!==bundled.fps || JSON.stringify(old.reviewMarkers)!==JSON.stringify(bundled.reviewMarkers) || animationMotionSignature(old)!==animationMotionSignature(bundled)) continue;
+    const id=`${old.templateId}__${target}`, existing=p.animationClips.find(c=>c.id===id);
+    const canonical=TOKEN_ANIMATIONS.find(c=>c.name===target)!;
+    if(existing && (existing.durationMs!==canonical.durationMs || animationMotionSignature(existing)!==animationMotionSignature(canonical))) continue;
+    if(!existing && !additions.some(c=>c.id===id)) additions.push({...structuredClone(canonical),id,templateId:old.templateId});
+    replacements.set(old.id,id);
+  }
+  p.animationClips=p.animationClips.filter(c=>!replacements.has(c.id)).concat(additions);
+  // All serialized clip references (entities, states, items, drawing bindings,
+  // editor selection) use these keys; names and arbitrary user text stay intact.
+  function remap(value: unknown): void {
+    if(!value || typeof value!=="object") return;
+    for(const [key,child] of Object.entries(value)) {
+      if(typeof child==="string" && /clipId$/i.test(key) && replacements.has(child))
+        (value as Record<string,unknown>)[key]=replacements.get(child)!;
+      else if(Array.isArray(child) && /clipIds$/i.test(key))
+        (value as Record<string,unknown>)[key]=child.map(id=>typeof id==="string" ? replacements.get(id)??id : id);
+      else if(key!=="animationClips") remap(child);
+    }
+  }
+  remap(p);
+  return Object.fromEntries(replacements);
 }
 export function addTokenToProject(p: Project, entity: Entity, assets: Record<string, VisualAsset>) {
   const skin = Number(entity.templateId.split("_").at(-1)), template = tokenTemplate(skin);

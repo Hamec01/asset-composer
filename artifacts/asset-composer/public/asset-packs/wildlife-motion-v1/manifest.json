@@ -1,0 +1,595 @@
+{
+  "version": 1,
+  "status": "art-accepted-and-integrated",
+  "integration": true,
+  "testsRunThisStage": true,
+  "sourceFacing": "right",
+  "leftMethod": "mirror each full frame once",
+  "staticAnimalArt": "reuse existing Planetki Assets/animals/*.png; no replacement stills",
+  "unadaptedVariants": [
+    "wolf_dark",
+    "deer_stag",
+    "hare_white",
+    "bear_dark"
+  ],
+  "variantPolicy": "Do not silently apply a different fur/antler variant. Retain the existing still until adapted and accepted.",
+  "animations": [
+    {
+      "animalId": "bear_brown",
+      "state": "is_enraged",
+      "action": "enraged",
+      "source": "sources\\bear_brown-enraged.png",
+      "sourceGrid": [
+        2,
+        2
+      ],
+      "rawCells": [
+        "frames/bear_brown-enraged-0-source.png",
+        "frames/bear_brown-enraged-1-source.png",
+        "frames/bear_brown-enraged-2-source.png",
+        "frames/bear_brown-enraged-3-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/bear_brown-enraged-right-0.png",
+          "frames/bear_brown-enraged-right-1.png",
+          "frames/bear_brown-enraged-right-2.png",
+          "frames/bear_brown-enraged-right-3.png"
+        ],
+        "left": [
+          "frames/bear_brown-enraged-left-0.png",
+          "frames/bear_brown-enraged-left-1.png",
+          "frames/bear_brown-enraged-left-2.png",
+          "frames/bear_brown-enraged-left-3.png"
+        ]
+      },
+      "atlases": {
+        "right": "bear_brown-enraged-right.png",
+        "left": "bear_brown-enraged-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "bear_brown",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\bear_brown-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/bear_brown-flee-0-source.png",
+        "frames/bear_brown-flee-1-source.png",
+        "frames/bear_brown-flee-2-source.png",
+        "frames/bear_brown-flee-3-source.png",
+        "frames/bear_brown-flee-4-source.png",
+        "frames/bear_brown-flee-5-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/bear_brown-flee-right-0.png",
+          "frames/bear_brown-flee-right-1.png",
+          "frames/bear_brown-flee-right-2.png",
+          "frames/bear_brown-flee-right-3.png",
+          "frames/bear_brown-flee-right-4.png",
+          "frames/bear_brown-flee-right-5.png"
+        ],
+        "left": [
+          "frames/bear_brown-flee-left-0.png",
+          "frames/bear_brown-flee-left-1.png",
+          "frames/bear_brown-flee-left-2.png",
+          "frames/bear_brown-flee-left-3.png",
+          "frames/bear_brown-flee-left-4.png",
+          "frames/bear_brown-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "bear_brown-flee-right.png",
+        "left": "bear_brown-flee-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "bear_cub",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\bear_cub-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/bear_cub-flee-0-source.png",
+        "frames/bear_cub-flee-1-source.png",
+        "frames/bear_cub-flee-2-source.png",
+        "frames/bear_cub-flee-3-source.png",
+        "frames/bear_cub-flee-4-source.png",
+        "frames/bear_cub-flee-5-source.png"
+      ],
+      "frameSize": [
+        28,
+        28
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/bear_cub-flee-right-0.png",
+          "frames/bear_cub-flee-right-1.png",
+          "frames/bear_cub-flee-right-2.png",
+          "frames/bear_cub-flee-right-3.png",
+          "frames/bear_cub-flee-right-4.png",
+          "frames/bear_cub-flee-right-5.png"
+        ],
+        "left": [
+          "frames/bear_cub-flee-left-0.png",
+          "frames/bear_cub-flee-left-1.png",
+          "frames/bear_cub-flee-left-2.png",
+          "frames/bear_cub-flee-left-3.png",
+          "frames/bear_cub-flee-left-4.png",
+          "frames/bear_cub-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "bear_cub-flee-right.png",
+        "left": "bear_cub-flee-left.png"
+      },
+      "proposedPivot": [
+        14.0,
+        24.609
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "deer_doe",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\deer_doe-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/deer_doe-flee-0-source.png",
+        "frames/deer_doe-flee-1-source.png",
+        "frames/deer_doe-flee-2-source.png",
+        "frames/deer_doe-flee-3-source.png",
+        "frames/deer_doe-flee-4-source.png",
+        "frames/deer_doe-flee-5-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/deer_doe-flee-right-0.png",
+          "frames/deer_doe-flee-right-1.png",
+          "frames/deer_doe-flee-right-2.png",
+          "frames/deer_doe-flee-right-3.png",
+          "frames/deer_doe-flee-right-4.png",
+          "frames/deer_doe-flee-right-5.png"
+        ],
+        "left": [
+          "frames/deer_doe-flee-left-0.png",
+          "frames/deer_doe-flee-left-1.png",
+          "frames/deer_doe-flee-left-2.png",
+          "frames/deer_doe-flee-left-3.png",
+          "frames/deer_doe-flee-left-4.png",
+          "frames/deer_doe-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "deer_doe-flee-right.png",
+        "left": "deer_doe-flee-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "deer_fawn",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\deer_fawn-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/deer_fawn-flee-0-source.png",
+        "frames/deer_fawn-flee-1-source.png",
+        "frames/deer_fawn-flee-2-source.png",
+        "frames/deer_fawn-flee-3-source.png",
+        "frames/deer_fawn-flee-4-source.png",
+        "frames/deer_fawn-flee-5-source.png"
+      ],
+      "frameSize": [
+        24,
+        32
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/deer_fawn-flee-right-0.png",
+          "frames/deer_fawn-flee-right-1.png",
+          "frames/deer_fawn-flee-right-2.png",
+          "frames/deer_fawn-flee-right-3.png",
+          "frames/deer_fawn-flee-right-4.png",
+          "frames/deer_fawn-flee-right-5.png"
+        ],
+        "left": [
+          "frames/deer_fawn-flee-left-0.png",
+          "frames/deer_fawn-flee-left-1.png",
+          "frames/deer_fawn-flee-left-2.png",
+          "frames/deer_fawn-flee-left-3.png",
+          "frames/deer_fawn-flee-left-4.png",
+          "frames/deer_fawn-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "deer_fawn-flee-right.png",
+        "left": "deer_fawn-flee-left.png"
+      },
+      "proposedPivot": [
+        12.0,
+        29.094
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "hare_brown",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\hare_brown-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/hare_brown-flee-0-source.png",
+        "frames/hare_brown-flee-1-source.png",
+        "frames/hare_brown-flee-2-source.png",
+        "frames/hare_brown-flee-3-source.png",
+        "frames/hare_brown-flee-4-source.png",
+        "frames/hare_brown-flee-5-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/hare_brown-flee-right-0.png",
+          "frames/hare_brown-flee-right-1.png",
+          "frames/hare_brown-flee-right-2.png",
+          "frames/hare_brown-flee-right-3.png",
+          "frames/hare_brown-flee-right-4.png",
+          "frames/hare_brown-flee-right-5.png"
+        ],
+        "left": [
+          "frames/hare_brown-flee-left-0.png",
+          "frames/hare_brown-flee-left-1.png",
+          "frames/hare_brown-flee-left-2.png",
+          "frames/hare_brown-flee-left-3.png",
+          "frames/hare_brown-flee-left-4.png",
+          "frames/hare_brown-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "hare_brown-flee-right.png",
+        "left": "hare_brown-flee-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "hare_leveret",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\hare_leveret-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/hare_leveret-flee-0-source.png",
+        "frames/hare_leveret-flee-1-source.png",
+        "frames/hare_leveret-flee-2-source.png",
+        "frames/hare_leveret-flee-3-source.png",
+        "frames/hare_leveret-flee-4-source.png",
+        "frames/hare_leveret-flee-5-source.png"
+      ],
+      "frameSize": [
+        16,
+        16
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/hare_leveret-flee-right-0.png",
+          "frames/hare_leveret-flee-right-1.png",
+          "frames/hare_leveret-flee-right-2.png",
+          "frames/hare_leveret-flee-right-3.png",
+          "frames/hare_leveret-flee-right-4.png",
+          "frames/hare_leveret-flee-right-5.png"
+        ],
+        "left": [
+          "frames/hare_leveret-flee-left-0.png",
+          "frames/hare_leveret-flee-left-1.png",
+          "frames/hare_leveret-flee-left-2.png",
+          "frames/hare_leveret-flee-left-3.png",
+          "frames/hare_leveret-flee-left-4.png",
+          "frames/hare_leveret-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "hare_leveret-flee-right.png",
+        "left": "hare_leveret-flee-left.png"
+      },
+      "proposedPivot": [
+        8.0,
+        14.062
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "wolf_grey",
+      "state": "is_enraged",
+      "action": "enraged",
+      "source": "sources\\wolf_grey-enraged.png",
+      "sourceGrid": [
+        2,
+        2
+      ],
+      "rawCells": [
+        "frames/wolf_grey-enraged-0-source.png",
+        "frames/wolf_grey-enraged-1-source.png",
+        "frames/wolf_grey-enraged-2-source.png",
+        "frames/wolf_grey-enraged-3-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/wolf_grey-enraged-right-0.png",
+          "frames/wolf_grey-enraged-right-1.png",
+          "frames/wolf_grey-enraged-right-2.png",
+          "frames/wolf_grey-enraged-right-3.png"
+        ],
+        "left": [
+          "frames/wolf_grey-enraged-left-0.png",
+          "frames/wolf_grey-enraged-left-1.png",
+          "frames/wolf_grey-enraged-left-2.png",
+          "frames/wolf_grey-enraged-left-3.png"
+        ]
+      },
+      "atlases": {
+        "right": "wolf_grey-enraged-right.png",
+        "left": "wolf_grey-enraged-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "wolf_grey",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\wolf_grey-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/wolf_grey-flee-0-source.png",
+        "frames/wolf_grey-flee-1-source.png",
+        "frames/wolf_grey-flee-2-source.png",
+        "frames/wolf_grey-flee-3-source.png",
+        "frames/wolf_grey-flee-4-source.png",
+        "frames/wolf_grey-flee-5-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/wolf_grey-flee-right-0.png",
+          "frames/wolf_grey-flee-right-1.png",
+          "frames/wolf_grey-flee-right-2.png",
+          "frames/wolf_grey-flee-right-3.png",
+          "frames/wolf_grey-flee-right-4.png",
+          "frames/wolf_grey-flee-right-5.png"
+        ],
+        "left": [
+          "frames/wolf_grey-flee-left-0.png",
+          "frames/wolf_grey-flee-left-1.png",
+          "frames/wolf_grey-flee-left-2.png",
+          "frames/wolf_grey-flee-left-3.png",
+          "frames/wolf_grey-flee-left-4.png",
+          "frames/wolf_grey-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "wolf_grey-flee-right.png",
+        "left": "wolf_grey-flee-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    },
+    {
+      "animalId": "wolf_grey",
+      "state": "HUNTING_PREY",
+      "action": "hunt",
+      "source": "sources\\wolf_grey-hunt.png",
+      "sourceGrid": [
+        2,
+        2
+      ],
+      "rawCells": [
+        "frames/wolf_grey-hunt-0-source.png",
+        "frames/wolf_grey-hunt-1-source.png",
+        "frames/wolf_grey-hunt-2-source.png",
+        "frames/wolf_grey-hunt-3-source.png"
+      ],
+      "frameSize": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "directions": {
+        "right": [
+          "frames/wolf_grey-hunt-right-0.png",
+          "frames/wolf_grey-hunt-right-1.png",
+          "frames/wolf_grey-hunt-right-2.png",
+          "frames/wolf_grey-hunt-right-3.png"
+        ],
+        "left": [
+          "frames/wolf_grey-hunt-left-0.png",
+          "frames/wolf_grey-hunt-left-1.png",
+          "frames/wolf_grey-hunt-left-2.png",
+          "frames/wolf_grey-hunt-left-3.png"
+        ]
+      },
+      "atlases": {
+        "right": "wolf_grey-hunt-right.png",
+        "left": "wolf_grey-hunt-left.png"
+      },
+      "proposedPivot": [
+        48.0,
+        84.375
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false,
+      "playbackProposal": {
+        "stalkFrames": [
+          0,
+          1,
+          2
+        ],
+        "stalkLoop": true,
+        "pounceFrames": [
+          3
+        ],
+        "pounceTrigger": "actual attack event; do not change AI or damage from this art metadata"
+      }
+    },
+    {
+      "animalId": "wolf_pup",
+      "state": "FLEEING",
+      "action": "flee",
+      "source": "sources\\wolf_pup-flee.png",
+      "sourceGrid": [
+        3,
+        2
+      ],
+      "rawCells": [
+        "frames/wolf_pup-flee-0-source.png",
+        "frames/wolf_pup-flee-1-source.png",
+        "frames/wolf_pup-flee-2-source.png",
+        "frames/wolf_pup-flee-3-source.png",
+        "frames/wolf_pup-flee-4-source.png",
+        "frames/wolf_pup-flee-5-source.png"
+      ],
+      "frameSize": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "fps": 12,
+      "loop": true,
+      "directions": {
+        "right": [
+          "frames/wolf_pup-flee-right-0.png",
+          "frames/wolf_pup-flee-right-1.png",
+          "frames/wolf_pup-flee-right-2.png",
+          "frames/wolf_pup-flee-right-3.png",
+          "frames/wolf_pup-flee-right-4.png",
+          "frames/wolf_pup-flee-right-5.png"
+        ],
+        "left": [
+          "frames/wolf_pup-flee-left-0.png",
+          "frames/wolf_pup-flee-left-1.png",
+          "frames/wolf_pup-flee-left-2.png",
+          "frames/wolf_pup-flee-left-3.png",
+          "frames/wolf_pup-flee-left-4.png",
+          "frames/wolf_pup-flee-left-5.png"
+        ]
+      },
+      "atlases": {
+        "right": "wolf_pup-flee-right.png",
+        "left": "wolf_pup-flee-left.png"
+      },
+      "proposedPivot": [
+        12.0,
+        21.094
+      ],
+      "validation": "accepted-with-alpha-cleanup",
+      "baselineReviewRequired": false
+    }
+  ]
+}

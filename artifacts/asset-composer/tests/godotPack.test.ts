@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { buildGodotPack, defaultGodotPeople, godotHeadVisuals } from '../src/lib/godotPack';
-import { tokenPreviewAssets, tokenTemplate, tokenItems } from '../src/data/chibiTokenPack';
+import { tokenPreviewAssets, tokenTemplate, tokenItems, tokenClips } from '../src/data/chibiTokenPack';
 import { evaluateExportScene } from '../src/lib/exportFrames';
 
 it('exports slotted facial features and headgear together with the head',()=>{
@@ -28,7 +28,7 @@ it.skipIf(!process.env.GODOT_PACK_OUTPUT)('compiles actual Godot package through
   const manifest=JSON.parse(new TextDecoder().decode(files['manifest.json']));
   const clips=JSON.parse(new TextDecoder().decode(files['animations.json']));
   expect(manifest.looks).toHaveLength(8);
-  expect(Object.keys(clips.adult)).toHaveLength(123);
+  expect(Object.keys(clips.adult)).toHaveLength(tokenClips(tokenTemplate().id).length);
   expect(clips.child.idle.frames[0].root[0]).toBeLessThan(clips.adult.idle.frames[0].root[0]);
   for(const [name,bytes] of Object.entries(files)){const p=resolve(process.env.GODOT_PACK_OUTPUT!,name);mkdirSync(dirname(p),{recursive:true});writeFileSync(p,bytes);}
 },900000);

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "painted-three",
+    "prompt": "Refine the FIRST image's three draft inventory items to the hand-painted fantasy material style of the SECOND existing pickaxe reference. Output exactly THREE isolated objects in a strict 3-column 1-row sprite atlas, 1536 x 512, each cell 512 x 512, transparent background and at least 35 px empty margin inside each cell. Left: UNLIT medieval pitch torch, straight vertical warm brown wooden shaft, thick beige fabric bindings soaked in black pitch at top; no fire. Center: STONE pickaxe, long straight wooden handle vertical, sharpened chipped dark flint wedge lashed on top using rawhide. No metal head or steel. Right: a single forged iron ingot, squat gray steel trapezoidal bar in three-quarter view, oxide patches, dents and restrained cool highlights. Preserve the identities but enrich wood grain, leather fibers and stone/metal texture. Dark clean ink outlines consistent with the existing game pickaxe. NO other items, no text, no symbols, no floor, no background, no soft colored backdrop. Independent icons, fully contained in their three equal cells.",
+    "references": [
+      "E:/vectoreditor/artifacts/asset-composer/public/asset-packs/metallurgy-v1/painted/native-three-drafts.png",
+      "E:/vectoreditor/artifacts/asset-composer/public/asset-packs/metallurgy-v1/painted/iron_pickaxe-reused.png"
+    ]
+  },
+  {
+    "id": "wolf_grey-flee",
+    "prompt": "Create a true six-frame FLEEING RUN animation sprite atlas for this EXACT existing wolf_grey game animal. Match the provided existing game art exactly: warm hand-painted chibi illustration, dark brown soft ink contour, textured fur with small tufts, cream muzzle and belly, simple black eyes, restrained shading, rounded friendly proportions. NOT pixel art, NOT 3D, NOT flat geometric vector. Transparent background, no labels, no grid lines, no scenery or shadows disconnected from feet. Strict layout: 3 columns x 2 rows of equal square cells in a 1536 x 1024 canvas. Read row-major, frames 1–6. All six are the SAME animal moving to SCREEN RIGHT in strict side view; do not turn to front, left or back. Keep fur pattern, age, colors, head size and body volume consistent with the reference. The sitting reference must now be running with all four paws anatomically articulated: frame1 collected rear legs push off, forelegs fold; frame2 extended airborne stride; frame3 leading forepaw lands, rear feet follow; frame4 body compresses and paws pass below belly; frame5 alternate rear-leg push and foreleg reach; frame6 return to collected gait matching frame1. Ears swept back while fleeing, expressive alert eyes, no rage or attack. Same fixed camera, head points right, no duplicates, no cross-cell overlap. Every sprite contained inside its own cell with 45px empty margins; body center x256 per cell and shared ground line y450. Preserve same species and chibi artwork instead of inventing realistic anatomy or clothing.",
+    "references": [
+      "E:/Planetki/Assets/animals/wolf_grey.png"
+    ]
+  },
+  {
+    "id": "deer_doe-flee",
+    "prompt": "Create a true six-frame FLEEING RUN animation sprite atlas for this EXACT existing deer_doe game animal. Match the provided existing game art exactly: warm hand-painted chibi illustration, dark brown soft ink contour, textured fur with small tufts, cream muzzle and belly, simple black eyes, restrained shading, rounded friendly proportions. NOT pixel art, NOT 3D, NOT flat geometric vector. Transparent background, no labels, no grid lines, no scenery or shadows disconnected from feet. Strict layout: 3 columns x 2 rows of equal square cells in a 1536 x 1024 canvas. Read row-major, frames 1–6. All six are the SAME animal moving to SCREEN RIGHT in strict side view; do not turn to front, left or back. Keep fur pattern, age, colors, head size and body volume consistent with the reference. The sitting reference must now be running with all four paws anatomically articulated: frame1 collected rear legs push off, forelegs fold; frame2 extended airborne stride; frame3 leading forepaw lands, rear feet follow; frame4 body compresses and paws pass below belly; frame5 alternate rear-leg push and foreleg reach; frame6 return to collected gait matching frame1. Ears swept back while fleeing, expressive alert eyes, no rage or attack. Same fixed camera, head points right, no duplicates, no cross-cell overlap. Every sprite contained inside its own cell with 45px empty margins; body center x256 per cell and shared ground line y450. Preserve same species and chibi artwork instead of inventing realistic anatomy or clothing.",
+    "references": [
+      "E:/Planetki/Assets/animals/deer_doe.png"
+    ]
+  },
+  {
+    "id": "hare_brown-flee",
+    "prompt": "Create a true six-frame FLEEING RUN animation sprite atlas for this EXACT existing hare_brown game animal. Match the provided existing game art exactly: warm hand-painted chibi illustration, dark brown soft ink contour, textured fur with small tufts, cream muzzle and belly, simple black eyes, restrained shading, rounded friendly proportions. NOT pixel art, NOT 3D, NOT flat geometric vector. Transparent background, no labels, no grid lines, no scenery or shadows disconnected from feet. Strict layout: 3 columns x 2 rows of equal square cells in a 1536 x 1024 canvas. Read row-major, frames 1–6. All six are the SAME animal moving to SCREEN RIGHT in strict side view; do not turn to front, left or back. Keep fur pattern, age, colors, head size and body volume consistent with the reference. The sitting reference must now be running with all four paws anatomically articulated: frame1 collected rear legs push off, forelegs fold; frame2 extended airborne stride; frame3 leading forepaw lands, rear feet follow; frame4 body compresses and paws pass below belly; frame5 alternate rear-leg push and foreleg reach; frame6 return to collected gait matching frame1. Rabbit bounding: ears laid backwards, long hind legs extend on push-off and tuck below belly on recovery. Same fixed camera, head points right, no duplicates, no cross-cell overlap. Every sprite contained inside its own cell with 45px empty margins; body center x256 per cell and shared ground line y450. Preserve same species and chibi artwork instead of inventing realistic anatomy or clothing.",
+    "references": [
+      "E:/Planetki/Assets/animals/hare_brown.png"
+    ]
+  },
+  {
+    "id": "bear_brown-flee",
+    "prompt": "Create SIX genuinely different articulated running frames of this EXACT bear_brown animal in the supplied existing game reference. Preserve its warm hand-painted chibi style, dark brown ink contour, textured fur, cream muzzle/belly, simple black eyes, same fur color and markings. Retain the reference's rounded head and adult body proportions. It must FLEE to SCREEN RIGHT in strict side view: ears swept back, scared alert eyes, no rage. Strict 3 columns by 2 rows of equal 512x512 cells on 1536x1024 transparent canvas, row-major frames 1-6. Fixed camera and same body volume in every frame. Frames: rear legs push with forelegs folded; airborne extended gallop; leading forepaw landing; body compressed as paws pass under belly; alternate push-off with foreleg reaching; collected stride returning to frame1. Articulate the four actual paws, do not move an unchanged sitting cutout. All sprites point RIGHT, contained within separate cells with 45px margins, body centered at x256 and ground y450 in every cell. No text, numbers, grid lines, extra objects, collars, people, terrain or shadows outside paws. Not vector geometry, not pixel art, not 3D.",
+    "references": [
+      "E:/Planetki/Assets/animals/bear_brown.png"
+    ]
+  },
+  {
+    "id": "wolf_pup-flee",
+    "prompt": "Create SIX genuinely different articulated running frames of this EXACT wolf_pup animal in the supplied existing game reference. Preserve its warm hand-painted chibi style, dark brown ink contour, textured fur, cream muzzle/belly, simple black eyes, same fur color and markings. BABY proportions are mandatory: very large rounded head, tiny body and short paws, retain the reference's juvenile pattern. It must FLEE to SCREEN RIGHT in strict side view: ears swept back, scared alert eyes, no rage. Strict 3 columns by 2 rows of equal 512x512 cells on 1536x1024 transparent canvas, row-major frames 1-6. Fixed camera and same body volume in every frame. Frames: rear legs push with forelegs folded; airborne extended gallop; leading forepaw landing; body compressed as paws pass under belly; alternate push-off with foreleg reaching; collected stride returning to frame1. Articulate the four actual paws, do not move an unchanged sitting cutout. All sprites point RIGHT, contained within separate cells with 45px margins, body centered at x256 and ground y450 in every cell. No text, numbers, grid lines, extra objects, collars, people, terrain or shadows outside paws. Not vector geometry, not pixel art, not 3D.",
+    "references": [
+      "E:/Planetki/Assets/animals/wolf_pup.png"
+    ]
+  },
+  {
+    "id": "deer_fawn-flee",
+    "prompt": "Create SIX genuinely different articulated running frames of this EXACT deer_fawn animal in the supplied existing game reference. Preserve its warm hand-painted chibi style, dark brown ink contour, textured fur, cream muzzle/belly, simple black eyes, same fur color and markings. BABY proportions are mandatory: very large rounded head, tiny body and short paws, retain the reference's juvenile pattern. It must FLEE to SCREEN RIGHT in strict side view: ears swept back, scared alert eyes, no rage. Strict 3 columns by 2 rows of equal 512x512 cells on 1536x1024 transparent canvas, row-major frames 1-6. Fixed camera and same body volume in every frame. Frames: rear legs push with forelegs folded; airborne extended gallop; leading forepaw landing; body compressed as paws pass under belly; alternate push-off with foreleg reaching; collected stride returning to frame1. Articulate the four actual paws, do not move an unchanged sitting cutout. All sprites point RIGHT, contained within separate cells with 45px margins, body centered at x256 and ground y450 in every cell. No text, numbers, grid lines, extra objects, collars, people, terrain or shadows outside paws. Not vector geometry, not pixel art, not 3D.",
+    "references": [
+      "E:/Planetki/Assets/animals/deer_fawn.png"
+    ]
+  },
+  {
+    "id": "wolf_grey-hunt",
+    "prompt": "Create a true FOUR-frame stalking-and-pounce sprite atlas of the EXACT gray wolf in this existing game asset reference. Layout strictly 2 columns by 2 rows, equal 512x512 cells on 1024x1024 transparent canvas. All animals face SCREEN RIGHT in side view, identical proportions, same gray fur, cream face/chest, black nose and dark brown outline. Preserve the warm hand-painted chibi game style; no realistic 3D fur or pixel art. Frame1 top-left: low stalking step, head down, ears forward, narrow focused eyes, leading paw reaching quietly. Frame2 top-right: next creeping step, opposite forepaw advances, hind paw under belly, low body. Frame3 bottom-left: crouched coil before the pounce, hindlegs bent and loaded, forepaws gathered, eyes focused. Frame4 bottom-right: fast extended forward pounce, all four paws articulated off the ground, mouth open with little teeth, forward stretched body. Exactly FOUR genuinely different articulated poses. Keep body mass/head size identical and each silhouette within its own square with 45px margins. Cell-center x256, ground line y450, fixed camera, no scenery, labels, text, weapons, humans or borders.",
+    "references": [
+      "E:/Planetki/Assets/animals/wolf_grey.png"
+    ]
+  },
+  {
+    "id": "hare_leveret-flee",
+    "prompt": "Create SIX articulated fleeing-run poses for the EXACT BABY hare_leveret from the supplied existing game art. Same warm hand-painted chibi drawing, dark brown outline, textured ochre fur and cream muzzle, simple black eyes, baby head disproportionately large, tiny plump body, very short paws, same colors and markings. A strict 3-column x 2-row sprite sheet, 1536x1024, six equal 512x512 cells read left-to-right top-to-bottom. Every frame is a strict side view facing SCREEN RIGHT, same camera, same body scale, centered x256 with shared ground y450 per cell. Six genuinely different articulated phases: push-off, extended flight, forepaw contact, body compression, alternate push, collected recovery. Baby rabbit bounding with long hind paws tucked then extending, ears fold backwards while running. Preserve juvenile appearance: do not make an adult or a wolf. All silhouettes stay within each cell with generous 40px transparent gutters. Completely transparent background with NO colored glow, halo, cloudy backdrop, ground disk or scenery. Not a shifted copy of a sitting still; actual four-leg movement. No text, labels, numbers, borders or extra animals.",
+    "references": [
+      "E:/Planetki/Assets/animals/hare_leveret.png"
+    ]
+  },
+  {
+    "id": "bear_cub-flee",
+    "prompt": "Create SIX articulated fleeing-run poses for the EXACT BABY bear_cub from the supplied existing game art. Same warm hand-painted chibi drawing, dark brown outline, textured brown fur and cream muzzle, simple black eyes, baby head disproportionately large, tiny plump body, very short paws, same colors and markings. A strict 3-column x 2-row sprite sheet, 1536x1024, six equal 512x512 cells read left-to-right top-to-bottom. Every frame is a strict side view facing SCREEN RIGHT, same camera, same body scale, centered x256 with shared ground y450 per cell. Six genuinely different articulated phases: push-off, extended flight, forepaw contact, body compression, alternate push, collected recovery. Baby bear clumsy gallop, round ears back, four short paws alternating. Preserve juvenile appearance: do not make an adult or a wolf. All silhouettes stay within each cell with generous 40px transparent gutters. Completely transparent background with NO colored glow, halo, cloudy backdrop, ground disk or scenery. Not a shifted copy of a sitting still; actual four-leg movement. No text, labels, numbers, borders or extra animals.",
+    "references": [
+      "E:/Planetki/Assets/animals/bear_cub.png"
+    ]
+  },
+  {
+    "id": "wolf_grey-enraged",
+    "prompt": "Produce FOUR new ENRAGED idle animation poses for the EXACT wolf_grey in this existing chibi game reference. Match the same warm hand-painted fur, brown ink contour, cream muzzle and belly, rounded large head and small paws. Same animal identity, colors and markings. Strict 2 columns x 2 rows, four equal square cells, 1024x1024 transparent sprite atlas. All four face SCREEN RIGHT in side profile with same body size and fixed ground baseline y450, centered x256 per cell, 45px transparent gutters. Fur bristles along back and cheeks, hunched tense defensive stance, ears pinned, narrowed eyes with small red-orange glints and a few tiny ember-like eye sparks. Mouth snarling with small visible teeth; no blood. Frames differ as tense inhale with jaw slightly open, fuller bristled fur and teeth bared, short angry head thrust with open snarl, then exhale recoiling toward the first pose. All four paws stay anatomically distinct and weight supported; no extra limbs or floating body pieces. Keep natural existing fur colors, do not turn the whole animal red, black, demonic, armoured or glowing. No humans, text, labels, ground, colored backdrop, halo or shadows detached from paws. Fully transparent background, not 3D, not pixel art, no geometric vector look.",
+    "references": [
+      "E:/Planetki/Assets/animals/wolf_grey.png"
+    ]
+  },
+  {
+    "id": "bear_brown-enraged",
+    "prompt": "Produce FOUR new ENRAGED idle animation poses for the EXACT bear_brown in this existing chibi game reference. Match the same warm hand-painted fur, brown ink contour, cream muzzle and belly, rounded large head and small paws. Same animal identity, colors and markings. Strict 2 columns x 2 rows, four equal square cells, 1024x1024 transparent sprite atlas. All four face SCREEN RIGHT in side profile with same body size and fixed ground baseline y450, centered x256 per cell, 45px transparent gutters. Fur bristles along back and cheeks, hunched tense defensive stance, ears pinned, narrowed eyes with small red-orange glints and a few tiny ember-like eye sparks. Mouth snarling with small visible teeth; no blood. Frames differ as tense inhale with jaw slightly open, fuller bristled fur and teeth bared, short angry head thrust with open snarl, then exhale recoiling toward the first pose. All four paws stay anatomically distinct and weight supported; no extra limbs or floating body pieces. Keep natural existing fur colors, do not turn the whole animal red, black, demonic, armoured or glowing. No humans, text, labels, ground, colored backdrop, halo or shadows detached from paws. Fully transparent background, not 3D, not pixel art, no geometric vector look.",
+    "references": [
+      "E:/Planetki/Assets/animals/bear_brown.png"
+    ]
+  }
+]

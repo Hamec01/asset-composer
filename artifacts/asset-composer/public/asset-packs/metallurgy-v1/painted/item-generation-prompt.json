@@ -1,0 +1,8 @@
+{
+  "key": "painted-three",
+  "refs": [
+    "E:/vectoreditor/artifacts/asset-composer/public/asset-packs/metallurgy-v1/painted/native-three-drafts.png",
+    "E:/vectoreditor/artifacts/asset-composer/public/asset-packs/metallurgy-v1/painted/iron_pickaxe-reused.png"
+  ],
+  "prompt": "Refine the FIRST image's three draft inventory items to the hand-painted fantasy material style of the SECOND existing pickaxe reference. Output exactly THREE isolated objects in a strict 3-column 1-row sprite atlas, 1536 x 512, each cell 512 x 512, transparent background and at least 35 px empty margin inside each cell. Left: UNLIT medieval pitch torch, straight vertical warm brown wooden shaft, thick beige fabric bindings soaked in black pitch at top; no fire. Center: STONE pickaxe, long straight wooden handle vertical, sharpened chipped dark flint wedge lashed on top using rawhide. No metal head or steel. Right: a single forged iron ingot, squat gray steel trapezoidal bar in three-quarter view, oxide patches, dents and restrained cool highlights. Preserve the identities but enrich wood grain, leather fibers and stone/metal texture. Dark clean ink outlines consistent with the existing game pickaxe. NO other items, no text, no symbols, no floor, no background, no soft colored backdrop. Independent icons, fully contained in their three equal cells."
+}

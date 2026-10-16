@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-16",
+  "generationTool": "built-in image_gen; transparent background",
+  "styleReferences": ["settlement-buildings-v1/tannery.png", "existing forestry charcoal art", "existing painted chibi modules"],
+  "generationRequests": [
+    {"output":"forge-idle-source.png","promptBrief":"Cold medieval smithy, matching existing tannery's warm outlined hand-painted chibi materials and camera. Log/plaster hut, straw roof, open smithing bay, cold hearth and chimney, bellows, anvil on stump, water tub, transparent background."},
+    {"output":"forge-construction-source.png","promptBrief":"Edit idle forge preserving exact camera, canvas and bottom foundation. Remove roof and upper walls, leave unfinished posts, low furnace base and materials within the same foundation. No finished tools, anvil, bellows or tub."},
+    {"output":"armory-painted-source.png","promptBrief":"Retexture native empty rack geometry with hand-painted warm oak matching tannery. Keep canopy/posts, transparent background and no weapons."},
+    {"output":"armory-painted-v2-source.png","prompt":"Edit this empty medieval weapon rack game asset to make its FUNCTION unmistakable. Keep the identical small wooden canopy, two side posts, warm hand-painted chibi fantasy materials, camera, silhouette, transparent background and ground anchor. REMOVE the giant X braces across the front: the center must be OPEN for storing weapons. Replace the low opaque broad board with a narrow raised base rail featuring five clearly carved spear-butt sockets. Across the center add a narrow horizontal weapon rest with five deep U-shaped notches facing the viewer for spear shafts; several small iron hooks on the side posts for shields and swords. Add subtle diagonal rear braces only behind the storage space. No weapons, no signs, no text, no people. This is the EMPTY state of a functional outdoor ARMORY RACK, not a fence, kiosk, market stall or noticeboard. Same rendering quality as reference, consistent perspective, all rails meet the posts without crooked geometry. Do not change the roof."}
+  ],
+  "nativeArtwork": "metallurgyArt.ts: editable SVG rack, inventory drafts, flame and effects; no generated raster claimed as hand-drawn vector",
+  "reusedArtwork": "Charcoal from forestry-buildings-v1/charcoal-production-v2.png; juvenile stills from E:/Planetki/assets/animals",
+  "remainingStyleReview": ["native inventory texture", "weapons on painted rack", "equipped animated torch", "world-scale integration"]
+}

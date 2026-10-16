@@ -2,7 +2,8 @@ import type { Entity, SlotAssignment } from "@/domain/types";
 import { tokenModuleAllowed } from "./chibiGender";
 import { tokenAgeAllowsBeard } from "./chibiAge";
 
-const twoHanded = new Set(["token_item_weapons_0", "token_item_weapons_1", "token_item_weapons_3", "token_item_props_3", ...[0, 1, 6, 8, 16, 17, 19, 23].map(i => `token_item_work_tools_${i}`)]);
+const twoHanded = new Set(["token_item_weapons_0", "token_item_weapons_1", "token_item_weapons_3", "token_item_props_3", "token_item_swords_fantasy_2", "token_item_swords_fantasy_6", ...[0, 1, 6, 8, 16, 17, 19, 23].map(i => `token_item_work_tools_${i}`)]);
+for (const id of ["axes_fantasy_3", "axes_fantasy_5", "axes_fantasy_7", "axes_more_fantasy_0", "axes_more_fantasy_1", "axes_more_fantasy_4", "axes_more_fantasy_7"]) twoHanded.add(`token_item_${id}`);
 export function isTokenTwoHanded(id?: string | null) { return !!id && twoHanded.has(id); }
 
 /** The last explicit equipment choice wins. A clip never chooses equipment. */

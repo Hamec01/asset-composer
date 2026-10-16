@@ -323,6 +323,7 @@ const SlotAssignmentSchema = z.object({
   itemId: z.string().nullable(),
   paletteOverride: PaletteTokensSchema.partial(),
   attachmentOverride: z.object({
+    tokenFitMode: z.enum(["auto", "manual"]).optional(),
     anchorId: z.string(),
     bindMode: z.string(),
     offsetX: z.number(),

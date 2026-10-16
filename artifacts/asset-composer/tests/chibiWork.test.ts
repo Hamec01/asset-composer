@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { TOKEN_WORK_ACTIONS, TOKEN_TASKS, tokenTaskMatches } from '../src/data/chibiWorkAnimations';
-import { TOKEN_ANIMATIONS } from '../src/data/chibiTokenAnimations';
+import { TOKEN_ANIMATIONS, canonicalTokenAnimationName, tokenAnimationTaskMatches } from '../src/data/chibiTokenAnimations';
 import { TOKEN_MODULES, tokenEntity, tokenTemplate, tokenClips, tokenItems, addTokenToProject } from '../src/data/chibiTokenPack';
 import { TOKEN_AGES } from '../src/lib/chibiAge';
 import { randomTokenAppearance } from '../src/lib/chibiAppearance';
@@ -24,11 +24,11 @@ describe('age groups and occupation animations', () => {
     expect(TOKEN_WORK_ACTIONS.length).toBeGreaterThan(80);
     expect(new Set(TOKEN_ANIMATIONS.map(c => c.name)).size).toBe(TOKEN_ANIMATIONS.length);
     for (const a of TOKEN_WORK_ACTIONS) {
-      expect(TOKEN_ANIMATIONS.some(c => c.name === a.name)).toBe(true);
+      expect(TOKEN_ANIMATIONS.some(c => c.name === canonicalTokenAnimationName(a.name))).toBe(true);
       for (const id of [...a.props, ...(a.station ? [a.station] : [])]) expect(TOKEN_MODULES.some(m => m.id === id), `${a.name}: ${id}`).toBe(true);
       expect(tokenTaskMatches(a.name, a.task)).toBe(true);
     }
-    for (const task of TOKEN_TASKS) expect(TOKEN_ANIMATIONS.some(c => tokenTaskMatches(c.name, task.value))).toBe(true);
+    for (const task of TOKEN_TASKS) expect(TOKEN_ANIMATIONS.some(c => tokenAnimationTaskMatches(c.name, task.value))).toBe(true);
   });
   it('uses age proportions in the shared renderer and never equips props for any action', () => {
     const t = tokenTemplate(), clips = tokenClips(t.id), items = tokenItems();

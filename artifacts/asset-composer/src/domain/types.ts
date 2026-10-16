@@ -817,6 +817,8 @@ export interface StateMachine {
 }
 
 export interface AttachmentOverride {
+  /** Chibi beard follows the approved fit for the selected skull until edited. */
+  tokenFitMode?: "auto" | "manual";
   anchorId: string;
   bindMode: string;
   offsetX: number;

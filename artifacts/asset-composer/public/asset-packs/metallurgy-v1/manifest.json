@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "directions": [
+    "right",
+    "left"
+  ],
+  "tileSize": 32,
+  "buildings": {
+    "forge_idle": {
+      "file": "forge_idle.png",
+      "size": [
+        96,
+        96
+      ],
+      "worldWidth": 40,
+      "pivot": [
+        48.0,
+        94
+      ]
+    },
+    "forge_construction": {
+      "file": "forge_construction.png",
+      "size": [
+        96,
+        96
+      ],
+      "worldWidth": 40,
+      "pivot": [
+        48.0,
+        94
+      ]
+    },
+    "forge_active": {
+      "file": "forge_active.png",
+      "size": [
+        96,
+        96
+      ],
+      "worldWidth": 40,
+      "pivot": [
+        48.0,
+        94
+      ]
+    },
+    "armory_rack_empty": {
+      "file": "armory_rack_empty.png",
+      "size": [
+        32,
+        48
+      ],
+      "worldWidth": 12,
+      "pivot": [
+        16,
+        46
+      ]
+    },
+    "armory_rack_spears": {
+      "file": "armory_rack_spears.png",
+      "size": [
+        32,
+        48
+      ],
+      "worldWidth": 12,
+      "pivot": [
+        16,
+        46
+      ]
+    },
+    "armory_rack_full": {
+      "file": "armory_rack_full.png",
+      "size": [
+        32,
+        48
+      ],
+      "worldWidth": 12,
+      "pivot": [
+        16,
+        46
+      ]
+    },
+    "charcoal_pit_empty": {
+      "file": "charcoal_pit_empty.png",
+      "size": [
+        64,
+        64
+      ],
+      "worldWidth": 36,
+      "pivot": [
+        32,
+        62
+      ]
+    },
+    "charcoal_pit_prep": {
+      "file": "charcoal_pit_prep.png",
+      "size": [
+        64,
+        64
+      ],
+      "worldWidth": 36,
+      "pivot": [
+        32,
+        62
+      ]
+    },
+    "charcoal_pit_burning": {
+      "file": "charcoal_pit_burning.png",
+      "size": [
+        64,
+        64
+      ],
+      "worldWidth": 36,
+      "pivot": [
+        32,
+        62
+      ]
+    },
+    "charcoal_pit_ready": {
+      "file": "charcoal_pit_ready.png",
+      "size": [
+        64,
+        64
+      ],
+      "worldWidth": 36,
+      "pivot": [
+        32,
+        62
+      ]
+    }
+  },
+  "items": [
+    "torch",
+    "pickaxe",
+    "iron_pickaxe",
+    "short_sword",
+    "reinforced_spear",
+    "reinforced_shield",
+    "charcoal",
+    "iron_ingot"
+  ],
+  "aliases": {
+    "metal": "iron_ingot",
+    "wolf_cub": "wolf_pup"
+  },
+  "torch": {
+    "file": "torch-flame.png",
+    "frameSize": [
+      32,
+      48
+    ],
+    "frames": 4,
+    "fps": 10,
+    "loops": true,
+    "grip": [
+      17.5,
+      36
+    ]
+  },
+  "runtimeBindings": {
+    "forge_work": "anvil_hammer",
+    "forge_craft": "anvil_hammer",
+    "rake_charcoal": "scythe_harvest"
+  },
+  "animalAnimations": "Existing still artwork only; articulated locomotion is not delivered by this first batch.",
+  "status": "editor-preview-first-batch",
+  "gameIntegration": false,
+  "styleReview": {
+    "paintedBuildings": "side-by-side comparison saved; world scale pending",
+    "nativeInventory": "draft: texture does not yet match painted modules",
+    "rackWeapons": "draft vector overlays",
+    "equippedTorch": "pending both slots and directions"
+  },
+  "vfx": {
+    "vfx_ember": [
+      4,
+      4
+    ],
+    "vfx_smoke_puff": [
+      24,
+      24
+    ],
+    "light_radial_warm": [
+      128,
+      128
+    ]
+  },
+  "juveniles": {
+    "wolf_pup": [
+      24,
+      24
+    ],
+    "deer_fawn": [
+      24,
+      32
+    ],
+    "hare_leveret": [
+      16,
+      16
+    ],
+    "bear_cub": [
+      28,
+      28
+    ]
+  }
+}

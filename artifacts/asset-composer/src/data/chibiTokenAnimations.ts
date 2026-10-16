@@ -1,5 +1,8 @@
 import type { AnimationClip, BoneTransform } from "@/domain/types";
-import { createTokenWorkAnimations, tokenAction } from "./chibiWorkAnimations";
+import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
+import { deduplicateAnimations } from "../lib/animationDuplicates";
+import { createTokenWeaponCombat, TOKEN_WEAPON_COMBAT } from "./chibiWeaponCombat";
+import { tokenNockedArrowPose } from "./chibiWeaponArt";
 
 type Pose = Partial<BoneTransform>;
 const neutral = { tx: 0, ty: 0, rotation: 0, scaleX: 1, scaleY: 1 };
@@ -29,7 +32,7 @@ function gait(run: boolean) {
     token_weapon: [{ rotation: -4 }, { rotation: 6 }, { rotation: -4 }, { rotation: 6 }, { rotation: -4 }],
   }, [0, .25, .5, .75, 1]);
 }
-export const TOKEN_ANIMATIONS: AnimationClip[] = [idle, gait(false), gait(true),
+const generatedAnimations: AnimationClip[] = [idle, gait(false), gait(true),
   clip("fall", "Падение", 1100, false, {
     root: [{}, { rotation: -8 }, { tx: 6, rotation: 20 }, { tx: 25, ty: -5, rotation: 65 }, { tx: 55, ty: -13, rotation: 88 }, { tx: 54, ty: -13, rotation: 88 }],
     head: [{}, { rotation: -4 }, { rotation: 5 }, { rotation: 8 }, {}, {}],
@@ -97,29 +100,29 @@ const weapons = [
 ];
 for (const w of weapons) {
   for (const running of [false, true]) {
-    TOKEN_ANIMATIONS.push(clip(`${w.key}_attack${running ? "_run" : ""}`, `${w.label} · удар${running ? " на бегу" : " стоя"}`, w.duration, false, {
+    generatedAnimations.push(clip(`${w.key}_attack${running ? "_run" : ""}`, `${w.label} · удар${running ? " на бегу" : " стоя"}`, w.duration, false, {
       root: [{}, { rotation: -3 }, { ty: running ? -8 : -2, rotation: -5 }, { tx: running ? 10 : 3, rotation: 6 }, { ty: running ? -5 : 0 }, {}],
       head: [{}, { rotation: 3 }, { rotation: 5 }, { rotation: -6 }, {}, {}],
       token_weapon: [{ rotation: w.key === "spear" ? 65 : 0 }, { tx: 8, ty: -w.lift * .65, rotation: w.wind * .7 }, { tx: 12, ty: -w.lift, rotation: w.wind }, { tx: w.reach, ty: 0, rotation: w.hit }, { tx: w.reach * .6, ty: 8, rotation: w.hit * .8 }, { rotation: w.key === "spear" ? 65 : 0 }],
     }));
   }
-  TOKEN_ANIMATIONS.push(clip(`${w.key}_block`, `${w.label} · блок`, 950, false, {
+  generatedAnimations.push(clip(`${w.key}_block`, `${w.label} · блок`, 950, false, {
     chest: [{}, { rotation: -5 }, { tx: -4, rotation: -8 }, { tx: -7, rotation: -10 }, { rotation: -4 }, {}],
     token_weapon: [{}, { tx: -20, ty: -65, rotation: 60 }, { tx: -24, ty: -65, rotation: 60 }, { tx: -28, ty: -60, rotation: 66 }, { tx: -20, ty: -55, rotation: 60 }, {}],
   }));
 }
-for (const running of [false, true]) TOKEN_ANIMATIONS.push(clip(`axe_chop${running ? "_run" : ""}`, `Топор · рубит дерево${running ? " на бегу" : " стоя"}`, 1350, false, {
+for (const running of [false, true]) generatedAnimations.push(clip(`axe_chop${running ? "_run" : ""}`, `Топор · рубит дерево${running ? " на бегу" : " стоя"}`, 1350, false, {
   root: [{}, { ty: running ? -8 : -2, rotation: -4 }, { rotation: -7 }, { rotation: 10 }, { rotation: 6 }, {}],
   token_weapon: [{}, { tx: 8, ty: -85, rotation: -40 }, { tx: 12, ty: -135, rotation: -60 }, { tx: 22, ty: 18, rotation: 100 }, { tx: 22, ty: 18, rotation: 100 }, {}],
 }));
-TOKEN_ANIMATIONS.push(clip("bow_attack", "Лук · выстрел", 1400, false, {
+generatedAnimations.push(clip("bow_attack", "Лук · выстрел", 1400, false, {
   chest: [{}, { rotation: -3 }, { rotation: -5 }, { rotation: -6 }, { rotation: 3 }, {}],
   token_weapon: [{}, { tx: 8, ty: -35, rotation: 0, scaleX: .92 }, { tx: 12, ty: -35, scaleX: .85 }, { tx: 12, ty: -35, scaleX: .82 }, { tx: 5, ty: -35, scaleX: 1.08 }, {}],
-  token_arrow: [{ scaleX: 0, scaleY: 0 }, { scaleX: 1, scaleY: 1, rotation: 90, tx: 0, ty: -35 }, { scaleX: 1, scaleY: 1, rotation: 90, tx: -12, ty: -35 }, { scaleX: 1, scaleY: 1, rotation: 90, tx: -15, ty: -35 }, { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -35 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -35 }],
+  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:8,ty:-35,scaleX:.92}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.85}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.82}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -63 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -63 }],
 }));
 
 // Repeated spring steps continue underneath each running weapon action.
-for (const c of TOKEN_ANIMATIONS.filter(c => c.name.endsWith("_run"))) {
+for (const c of generatedAnimations.filter(c => c.name.endsWith("_run"))) {
   const track = c.layers[0].tracks.find(t => t.boneId === "root")!;
   track.keyframes = Array.from({ length: 25 }, (_, i) => {
     const f = i / 24, timeMs = Math.round(c.durationMs * f), gate = Math.sin(Math.PI * f);
@@ -129,9 +132,30 @@ for (const c of TOKEN_ANIMATIONS.filter(c => c.name.endsWith("_run"))) {
   });
 }
 
-TOKEN_ANIMATIONS.push(...createTokenWorkAnimations(clip, TOKEN_ANIMATIONS));
+generatedAnimations.push(...createTokenWorkAnimations(clip, generatedAnimations));
+generatedAnimations.push(...createTokenWeaponCombat(clip));
+
+/** Legacy definitions only recognize saved projects and document removed aliases. */
+export const TOKEN_LEGACY_ANIMATIONS = generatedAnimations;
+const deduplicated = deduplicateAnimations(generatedAnimations);
+const sharedLabels: Record<string,string> = {
+  axe_block:"Оружие · боковой блок", sword_block_high:"Оружие · верхний блок", sword_block_low:"Оружие · нижний блок",
+  mine:"Работа инструментом · удары", gather:"Наклоняется и собирает", pick_flowers:"Наклоняется и поднимает",
+  eat:"Подносит предмет к лицу", rest:"Сидит · покой", talk:"Разговаривает", give:"Передаёт предмет",
+  idle_hunter:"Настороженный покой", walk_hunter:"Идёт с предметом", carcass_carry:"Несёт тяжёлый груз",
+  sow_seeds:"Подаёт предмет · повтор", scythe_harvest:"Размашистая работа инструментом", quern_grind:"Вращает инструмент",
+  knead_dough:"Давит и нажимает", prune_sapling:"Мелкая работа руками", pull_rope:"Тянет верёвку или раму",
+  inspect_cut:"Осматривает предмет", sword_walk:"Оружие · боевая стойка", rally_shout:"Поднимает предмет",
+};
+export const TOKEN_ANIMATIONS = deduplicated.unique.map(c=>({...c,label:sharedLabels[c.name]??c.label}));
+export const TOKEN_ANIMATION_ALIASES: Record<string, string> = { ...deduplicated.aliases, forge_work: "anvil_hammer", forge_craft: "anvil_hammer" };
+export const canonicalTokenAnimationName = (name: string) => TOKEN_ANIMATION_ALIASES[name] ?? name;
+export const tokenAnimationTaskMatches = (name: string, task: string) =>
+  [name, ...Object.keys(TOKEN_ANIMATION_ALIASES).filter(alias => TOKEN_ANIMATION_ALIASES[alias] === name)].some(n => tokenTaskMatches(n, task));
 
 export function tokenRecommendedItem(name: string): string | null {
+  const combat = TOKEN_WEAPON_COMBAT.find(c => c.name === name);
+  if (combat) return combat.recommended;
   const action = tokenAction(name);
   if (action) return action.props[0] ?? null;
   if (name.startsWith("axe")) return "weapons_4";

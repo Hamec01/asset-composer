@@ -1,14 +1,15 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { TOKEN_ANIMATIONS } from "@/data/chibiTokenAnimations";
-import { TOKEN_TASKS, tokenAction, tokenTaskMatches } from "@/data/chibiWorkAnimations";
+import { TOKEN_ANIMATIONS, canonicalTokenAnimationName, tokenAnimationTaskMatches as tokenTaskMatches } from "@/data/chibiTokenAnimations";
+import { TOKEN_TASKS, tokenAction } from "@/data/chibiWorkAnimations";
 import { TOKEN_AGES, tokenAgeAllowsBeard, type TokenAge } from "@/lib/chibiAge";
 import { DEFAULT_TOKEN_FIT, TOKEN_MODULES, TOKEN_PACK_PATH, TOKEN_SKINS, addTokenToProject, loadTokenAssets, tokenClips, tokenEntity, tokenItems, tokenPreviewAssets, tokenTemplate, tokenFitFromOverride, type TokenFit } from "@/data/chibiTokenPack";
 import { isTokenTwoHanded } from "@/lib/chibiEquipment";
 import { randomTokenAppearance } from "@/lib/chibiAppearance";
 import { tokenModuleAllowed, tokenSelectionForSex, type TokenSex } from "@/lib/chibiGender";
 import { DEFAULT_TOKEN_FACE, TOKEN_EMOTIONS } from "@/lib/chibiFace";
+import { tokenDefaultBeardFit, isAutomaticTokenBeardFit } from "@/data/chibiBeardFits";
 import { evaluateExportScene, composeFrameSvg } from "@/lib/exportFrames";
 import { studioCommit } from "@/lib/studioActions";
 import { openAsset } from "@/lib/assetNavigation";
@@ -59,10 +60,11 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       setSelected(tokenSelectionForSex(Object.fromEntries(current.slots.map(s => [s.slotId, s.itemId?.replace("token_item_", "") ?? ""])), currentSex));
       setFits(Object.fromEntries(current.slots.flatMap(s => {
         const m = TOKEN_MODULES.find(m => `token_item_${m.id}` === s.itemId);
-        return m ? [[s.slotId, tokenFitFromOverride(m, s.attachmentOverride)]] : [];
+        return m && !(s.slotId==="token_beard" && isAutomaticTokenBeardFit(s.attachmentOverride)) ? [[s.slotId, tokenFitFromOverride(m, s.attachmentOverride)]] : [];
       })));
       const currentName = p.animationClips.find(c => c.id === current.activeAnimationClipId)?.name;
-      setClipName(TOKEN_ANIMATIONS.some(c => c.name === currentName) ? currentName! : "idle");
+      const canonical = canonicalTokenAnimationName(currentName ?? "idle");
+      setClipName(TOKEN_ANIMATIONS.some(c => c.name === canonical) ? canonical : "idle");
     }
   }, [open]);
   const items = useMemo(() => [...tokenItems(), ...customItems], [customItems]);
@@ -114,14 +116,14 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
     if (slot === "token_main" && isTokenTwoHanded(`token_item_${value}`) && selected.token_off) setNotice("Щит снят: выбран двуручный предмет.");
     else if (slot === "token_off" && value && isTokenTwoHanded(`token_item_${selected.token_main}`)) setNotice("Двуручный предмет снят: выбран щит.");
     else setNotice("");
-    setFits(old => ({ ...old, [slot]: { ...DEFAULT_TOKEN_FIT } })); setFitSlot(slot);
+    setFits(old => {const next={...old};if(slot==="token_beard") delete next[slot];else next[slot]={...DEFAULT_TOKEN_FIT};return next;}); setFitSlot(slot);
   }
   function randomizeAppearance() {
     const next = randomTokenAppearance(Math.random, sex, age);
     setSkin(next.skin); setSelected(next.selected); setFits({}); setFitSlot("token_hair");
     setNotice("Собрана случайная внешность. Одежда, головные уборы, украшения и предметы сняты. Детали можно переключать стрелками и подгонять.");
   }
-  const fitting = fits[fitSlot] ?? DEFAULT_TOKEN_FIT;
+  const fitting = fits[fitSlot] ?? (fitSlot==="token_beard"?tokenDefaultBeardFit(selected.token_beard??"",selected.token_headshape):undefined) ?? DEFAULT_TOKEN_FIT;
   const showBeard = sex === "male" && tokenAgeAllowsBeard(age);
   const availableSlots = template.slots.filter(s => showBeard || s.id !== "token_beard");
   const action = tokenAction(clipName);
@@ -143,7 +145,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
     setNotice(value === "female" ? "Женский персонаж: борода и усы сняты. Доступны женские и общие причёски." : "Мужской персонаж: доступны мужские и общие причёски, бороды и усы.");
   }
   function fit(key: keyof TokenFit, value: number) {
-    if (Number.isFinite(value)) setFits(old => ({ ...old, [fitSlot]: { ...(old[fitSlot] ?? DEFAULT_TOKEN_FIT), [key]: value } }));
+    if (Number.isFinite(value)) setFits(old => ({ ...old, [fitSlot]: { ...(old[fitSlot] ?? fitting), [key]: value } }));
   }
   async function create() {
     setBusy(true); setError("");
@@ -175,7 +177,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       <div className="token-fit-panel"><h3>Подгонка детали</h3><label className="field-label">Что подгоняем<select value={fitSlot} onChange={e => setFitSlot(e.target.value)}>{availableSlots.map(s => <option key={s.id} value={s.id}>{s.name}{selected[s.id] ? "" : " · не выбрано"}</option>)}</select></label>
       {!selected[fitSlot] ? <p className="context-note">Сначала выберите деталь справа, затем настройте её размер и положение.</p> : customItems.some(i => i.id === selected[fitSlot]) ? <p className="context-note">Это отдельный предмет проекта. Его привязка сохранена; подгоняйте его в редакторе экипировки.</p> : <>
         {([{ key: "scaleX", label: "Ширина", min: .3, max: 2, step: .01, factor: 100 }, { key: "scaleY", label: "Высота", min: .3, max: 2, step: .01, factor: 100 }, { key: "x", label: "Сдвиг по горизонтали", min: -100, max: 100, step: 1, factor: 1 }, { key: "y", label: "Сдвиг по вертикали", min: -140, max: 140, step: 1, factor: 1 }, { key: "rotation", label: "Поворот", min: -180, max: 180, step: 1, factor: 1 }] as const).map(c => <label className="token-fit-field" key={c.key}><span>{c.label}{c.factor === 100 ? ", %" : c.key === "rotation" ? ", °" : ""}</span><input aria-label={c.label} type="range" min={c.min} max={c.max} step={c.step} value={fitting[c.key]} onChange={e => fit(c.key, Number(e.target.value))} /><input aria-label={`${c.label} точно`} type="number" min={c.min * c.factor} max={c.max * c.factor} step={c.step * c.factor} value={Math.round(fitting[c.key] * c.factor)} onChange={e => fit(c.key, Math.max(c.min, Math.min(c.max, Number(e.target.value) / c.factor)))} /></label>)}
-        <button className="action-secondary" onClick={() => setFits(old => ({ ...old, [fitSlot]: { ...DEFAULT_TOKEN_FIT } }))}>Сбросить подгонку детали</button><p className="context-note">Размер меняется вокруг центра детали. Подгонка сохраняется кнопкой «{editing ? "Применить изменения" : "Добавить персонажа"}».</p>
+        <button className="action-secondary" onClick={() => setFits(old => {const next={...old};delete next[fitSlot];return next;})}>Сбросить подгонку детали</button><p className="context-note">Размер меняется вокруг центра детали. Подгонка сохраняется кнопкой «{editing ? "Применить изменения" : "Добавить персонажа"}».</p>
       </>}</div>
       </div>
     </section><section className="chibi-pack-options">

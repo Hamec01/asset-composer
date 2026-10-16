@@ -13,7 +13,7 @@ it.skipIf(!process.env.CHIBI_PACK_OUTPUT)('renders ages and occupations with sep
   const out = resolve(process.env.CHIBI_PACK_OUTPUT!); mkdirSync(resolve(out, 'fit-review'), { recursive: true });
   const assets = tokenPreviewAssets();
   for (const [id, a] of Object.entries(assets)) a.dataUri = 'data:image/png;base64,' + readFileSync(resolve(out, id.replace('token_atlas_', '') + '.png')).toString('base64');
-  const resources = { assets, documents: [] }, t = tokenTemplate(), clips = tokenClips(t.id), items = tokenItems();
+  const resources = { assets, documents: [] }, t = tokenTemplate(), clips = tokenClips(t.id, true), items = tokenItems();
   const registry = createSvgAssetRegistry('work-age'), cells: string[] = [];
   for (const [index, age] of TOKEN_AGES.entries()) for (let dressed = 0; dressed < 2; dressed++) {
     const e = tokenEntity(age.label, 0, { token_eyes: 'face_0', token_brows: 'brows_extra_0', token_mouth: 'face_plus_16', token_hair: 'hair_0', ...(dressed ? { token_torso: `work_clothes_${index}` } : {}) }, 'idle', {}, 'male', age.value);

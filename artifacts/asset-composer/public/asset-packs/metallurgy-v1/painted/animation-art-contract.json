@@ -1,0 +1,87 @@
+{
+  "status": "art-production-awaiting-other-agent-validation",
+  "integration": false,
+  "testsRunThisStage": false,
+  "torch": {
+    "file": "torch-lit-atlas.png",
+    "unlit": "torch-unlit-32x48.png",
+    "frameSize": [
+      32,
+      48
+    ],
+    "frames": 4,
+    "fps": 10,
+    "loop": true,
+    "grip": [
+      16,
+      38
+    ],
+    "sourceFacing": "right",
+    "left": "mirror once about grip",
+    "slots": [
+      "weapon",
+      "shield"
+    ],
+    "sameCycleForBothSlots": true,
+    "source": "icons/torch-source.png; existing metallurgy flameArt"
+  },
+  "rack": {
+    "states": {
+      "empty": "armory-rack-empty-32x48.png",
+      "spears": "armory-rack-spears-32x48.png",
+      "full": "armory-rack-full-32x48.png"
+    },
+    "frameSize": [
+      32,
+      48
+    ],
+    "pivot": [
+      16,
+      46
+    ],
+    "note": "Painted rack base and reused painted weapons. Final socket fitting/depth is delegated."
+  },
+  "forge": {
+    "file": "forge-active-atlas.png",
+    "frames": 4,
+    "frameSize": [
+      96,
+      96
+    ],
+    "fps": 5,
+    "loop": true,
+    "canvasPivot": [
+      48,
+      94
+    ],
+    "smokeSource": "forestry-buildings-v1/smoke.png",
+    "note": "Cold building and fire reused. Chimney smoke placement requires world acceptance."
+  },
+  "existingParts": {
+    "bellows": "../chibi-tokens-v1/work_tools.png / index 10",
+    "anvil": "../chibi-tokens-v1/work_stations.png / index 0",
+    "quenchTub": "../chibi-tokens-v1/work_stations.png / index 1"
+  },
+  "canonicalActions": {
+    "forge_work": "anvil_hammer",
+    "bellows_pump": "knead_dough",
+    "quench_water": "gather",
+    "cover_charcoal": "scythe_harvest",
+    "rake_charcoal": "scythe_harvest"
+  },
+  "markers": {
+    "anvil_hammer": {
+      "proposal": true,
+      "normalizedContact": 0.6,
+      "effects": [
+        "vfx_ember"
+      ],
+      "anchor": "actual hammer/anvil contact, never screen-estimated"
+    },
+    "quench_water": {
+      "proposal": true,
+      "effect": "existing smoke puff tinted pale as steam",
+      "anchor": "actual tub water surface"
+    }
+  }
+}
