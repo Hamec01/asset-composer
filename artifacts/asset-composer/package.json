@@ -12,6 +12,7 @@
     "test:run": "vitest run",
     "docs:help": "node scripts/generate-help.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:theend": "cross-env THEEND_EMBED=1 vite build --config vite.config.ts",
     "build:electron:web": "cross-env BASE_PATH=./ vite build --config vite.config.ts",
     "package:desktop": "pnpm run build:electron:web && electron-builder --config electron-builder.yml",
     "package:win": "pnpm run build:electron:web && electron-builder --win --config electron-builder.yml",

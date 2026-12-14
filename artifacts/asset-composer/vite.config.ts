@@ -75,7 +75,9 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    // THE END embeds this build in its editor and serves public/ (3+ GB of packs) straight from disk, so its build skips the copy.
+    outDir: path.resolve(import.meta.dirname, process.env.THEEND_EMBED === "1" ? "dist/theend" : "dist/public"),
+    copyPublicDir: process.env.THEEND_EMBED !== "1",
     emptyOutDir: true,
   },
   server: {
