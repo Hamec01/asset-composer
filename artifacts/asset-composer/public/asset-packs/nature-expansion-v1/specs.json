@@ -1,0 +1,362 @@
+[
+  [
+    "elm",
+    "Вяз",
+    "trees",
+    "mature spreading elm with asymmetrical umbrella canopy and twisting trunk"
+  ],
+  [
+    "maple",
+    "Клён",
+    "trees",
+    "broad maple with distinct lobed green leaves and rounded crown"
+  ],
+  [
+    "maple_autumn",
+    "Осенний клён",
+    "trees",
+    "fiery orange autumn maple with a wide layered crown"
+  ],
+  [
+    "aspen",
+    "Осина",
+    "trees",
+    "slender aspen with pale green trembling round leaf clusters"
+  ],
+  [
+    "willow",
+    "Ива",
+    "trees",
+    "old weeping willow with long hanging curtains of leaves"
+  ],
+  [
+    "poplar",
+    "Тополь",
+    "trees",
+    "tall narrow columnar poplar with silver green leaves"
+  ],
+  [
+    "alder",
+    "Ольха",
+    "trees",
+    "alder with multiple dark trunks and rounded dense crown"
+  ],
+  [
+    "rowan",
+    "Рябина",
+    "trees",
+    "rowan tree with bright red berry clusters and feathery leaves"
+  ],
+  [
+    "chestnut",
+    "Каштан",
+    "trees",
+    "horse chestnut with broad palmate leaves and white blossom spikes"
+  ],
+  [
+    "apple",
+    "Яблоня",
+    "trees",
+    "gnarled orchard apple tree with red apples"
+  ],
+  [
+    "cherry",
+    "Цветущая вишня",
+    "trees",
+    "flowering cherry tree with soft pink blossom canopy"
+  ],
+  [
+    "spruce",
+    "Ель",
+    "trees",
+    "tall spruce with tiered drooping dark evergreen branches"
+  ],
+  [
+    "fir",
+    "Пихта",
+    "trees",
+    "dense conical fir with blue green needles"
+  ],
+  [
+    "larch",
+    "Лиственница",
+    "trees",
+    "larch with delicate golden autumn needles and airy branches"
+  ],
+  [
+    "cedar",
+    "Кедр",
+    "trees",
+    "ancient cedar with broad horizontal layered boughs"
+  ],
+  [
+    "juniper_tree",
+    "Древовидный можжевельник",
+    "trees",
+    "twisted windswept juniper tree with sculptural blue green crown"
+  ],
+  [
+    "dead_tree",
+    "Сухое дерево",
+    "trees",
+    "dead hollow tree with branching bare limbs and textured bark"
+  ],
+  [
+    "snow_spruce",
+    "Заснеженная ель",
+    "trees",
+    "evergreen spruce with heavy snow on branch tiers"
+  ],
+  [
+    "hazel",
+    "Орешник",
+    "bushes",
+    "hazel bush with several woody stems and broad leaves with hazelnuts"
+  ],
+  [
+    "rosehip",
+    "Шиповник",
+    "bushes",
+    "wild rosehip bush with pink flowers and red hips"
+  ],
+  [
+    "blackberry",
+    "Ежевика",
+    "bushes",
+    "arching thorny blackberry bramble with ripe black berries"
+  ],
+  [
+    "raspberry",
+    "Малина",
+    "bushes",
+    "upright raspberry canes with red raspberries"
+  ],
+  [
+    "blueberry",
+    "Черника",
+    "bushes",
+    "low compact blueberry shrub with blue berries"
+  ],
+  [
+    "currant",
+    "Смородина",
+    "bushes",
+    "rounded currant bush with hanging red berry bunches"
+  ],
+  [
+    "elder",
+    "Бузина",
+    "bushes",
+    "elderberry shrub with flat creamy white flower umbels"
+  ],
+  [
+    "juniper_bush",
+    "Можжевельник",
+    "bushes",
+    "sprawling low juniper shrub with blue needles and berries"
+  ],
+  [
+    "fern",
+    "Папоротник",
+    "bushes",
+    "lush woodland fern clump with unfurling fronds"
+  ],
+  [
+    "heather",
+    "Вереск",
+    "bushes",
+    "low purple flowering heather mound"
+  ],
+  [
+    "dry_scrub",
+    "Сухой кустарник",
+    "bushes",
+    "dry steppe scrub bush with twiggy ochre branches"
+  ],
+  [
+    "snow_bush",
+    "Заснеженный куст",
+    "bushes",
+    "small red twig bush with snow covered branch clusters"
+  ],
+  [
+    "granite",
+    "Гранитный валун",
+    "props",
+    "single rounded granite boulder with pale mineral speckles"
+  ],
+  [
+    "moss_boulders",
+    "Мшистые валуны",
+    "props",
+    "compact group of three moss covered rounded boulders"
+  ],
+  [
+    "slate",
+    "Сланцевые камни",
+    "props",
+    "jagged tilted dark slate outcrop"
+  ],
+  [
+    "sandstone",
+    "Песчаник",
+    "props",
+    "weathered ochre sandstone boulder with layered erosion"
+  ],
+  [
+    "pebbles",
+    "Россыпь гальки",
+    "props",
+    "small loose scatter of smooth river pebbles"
+  ],
+  [
+    "crystal",
+    "Кристаллическая жила",
+    "props",
+    "quartz crystal clusters emerging from a rugged rock"
+  ],
+  [
+    "fallen_log",
+    "Поваленный ствол",
+    "props",
+    "fallen thick tree trunk with bark and visible growth rings"
+  ],
+  [
+    "moss_log",
+    "Мшистое бревно",
+    "props",
+    "old mossy fallen log with tiny shelf fungi"
+  ],
+  [
+    "hollow_log",
+    "Полое бревно",
+    "props",
+    "hollow decaying log with a clearly visible dark cavity"
+  ],
+  [
+    "birch_log",
+    "Берёзовый ствол",
+    "props",
+    "fallen white birch log with black bark marks"
+  ],
+  [
+    "stump",
+    "Пень",
+    "props",
+    "fresh cut tree stump with exposed roots and clear growth rings"
+  ],
+  [
+    "old_stump",
+    "Старый пень",
+    "props",
+    "ancient rotten stump with moss and a small mushroom cluster"
+  ],
+  [
+    "branches",
+    "Сухие ветки",
+    "props",
+    "natural pile of broken dry branches"
+  ],
+  [
+    "daisies",
+    "Ромашки",
+    "props",
+    "natural clump of white daisies with yellow centers and leaves"
+  ],
+  [
+    "poppies",
+    "Маки",
+    "props",
+    "wild red poppy flower clump"
+  ],
+  [
+    "cornflowers",
+    "Васильки",
+    "props",
+    "clump of blue cornflowers with slender grassy leaves"
+  ],
+  [
+    "wildflowers",
+    "Луговые цветы",
+    "props",
+    "compact mixed meadow flower clump with yellow violet white flowers"
+  ],
+  [
+    "mushrooms",
+    "Лесные грибы",
+    "props",
+    "group of woodland porcini mushrooms with brown caps"
+  ],
+  [
+    "fly_agaric",
+    "Мухоморы",
+    "props",
+    "small group of red fly agaric mushrooms with white spots"
+  ],
+  [
+    "reeds",
+    "Камыш",
+    "props",
+    "clump of green reeds and brown cattail seed heads"
+  ],
+  [
+    "granite_range",
+    "Гранитный массив",
+    "mountains",
+    "compact mountain massif of three rugged gray granite peaks with connected rocky foothills"
+  ],
+  [
+    "snow_range",
+    "Снежный хребет",
+    "mountains",
+    "long connected alpine mountain range with four snowy sharp peaks"
+  ],
+  [
+    "basalt_range",
+    "Базальтовый массив",
+    "mountains",
+    "dark basalt mountain massif with columnar fractured cliff faces"
+  ],
+  [
+    "sandstone_range",
+    "Песчаниковые горы",
+    "mountains",
+    "warm ochre sandstone mountain massif with layered eroded ridges"
+  ],
+  [
+    "green_range",
+    "Зелёные горы",
+    "mountains",
+    "rounded green mountain massif with exposed rocky ridges and grassy lower slopes"
+  ],
+  [
+    "glacier_range",
+    "Ледниковый массив",
+    "mountains",
+    "icy blue glacial mountain massif with crevasses between snowy peaks"
+  ],
+  [
+    "mesa_range",
+    "Столовые горы",
+    "mountains",
+    "connected desert mesa massif with broad flat summits and terracotta cliffs"
+  ],
+  [
+    "volcanic_range",
+    "Вулканический массив",
+    "mountains",
+    "dormant volcanic mountain massif with rugged black lava ridges and a central crater no smoke"
+  ],
+  [
+    "limestone_range",
+    "Известняковые горы",
+    "mountains",
+    "pale limestone karst mountain massif with steep pinnacles"
+  ],
+  [
+    "forest_range",
+    "Лесистый хребет",
+    "mountains",
+    "mountain massif with rocky gray summit and tiny evergreen forest on lower foothills"
+  ]
+]

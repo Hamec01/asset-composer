@@ -1,0 +1,141 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "blacksmith_house",
+      "name": "Усадьба кузнеца",
+      "worldWidth": 1600,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a small timber family dwelling with an attached open smithy wing, thatched living roof, stone chimney, cold forge, anvil on stump and quench barrel. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/blacksmith_house.png",
+      "extractionScale": 0.8938547486033519
+    },
+    {
+      "id": "fishing_spot",
+      "name": "Рыбацкая стоянка",
+      "worldWidth": 1100,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a LOW reed-roof fishing shelter and short wooden landing jetty, wicker fish traps, hanging nets and fish baskets; no tower, no water background. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/fishing_spot.png",
+      "extractionScale": 0.935672514619883
+    },
+    {
+      "id": "watchtower",
+      "name": "Сторожевая вышка",
+      "worldWidth": 950,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a TALL wooden lookout tower: four braced timber posts, raised lookout platform, short ladder and small thatched cap; no hearth. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/watchtower.png",
+      "extractionScale": 0.96579476861167
+    },
+    {
+      "id": "palisade",
+      "name": "Деревянный частокол",
+      "worldWidth": 1400,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a BROAD continuous defensive wall segment of closely set sharpened timber logs and horizontal rear braces; no tower or gate. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/palisade.png",
+      "extractionScale": 0.9561752988047809
+    },
+    {
+      "id": "stone_quarry",
+      "name": "Каменоломня",
+      "worldWidth": 1600,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a working stone quarry: exposed stepped gray rock face, split stone blocks, rubble piles, wooden lifting frame and wedges; not a hut. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/stone_quarry.png",
+      "extractionScale": 0.9248554913294798
+    },
+    {
+      "id": "ore_pit",
+      "name": "Рудная яма",
+      "worldWidth": 1500,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: an open shallow ore pit with brown rock cutaway, reddish iron ore veins, timber shoring, ore baskets and short access ramp; not a hut. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/ore_pit.png",
+      "extractionScale": 0.9142857142857143
+    },
+    {
+      "id": "granary",
+      "name": "Амбар-хранилище",
+      "worldWidth": 1300,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a raised timber FOOD GRANARY on short posts with rodent guards, thatched roof, access steps, grain sacks and closed woven grain bins; not a dwelling. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/granary.png",
+      "extractionScale": 0.9213051823416507
+    },
+    {
+      "id": "animal_pen",
+      "name": "Загон для скота",
+      "worldWidth": 1400,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a closed low timber and wattle LIVESTOCK PEN with gate, small feeding shelter, hay rack and water trough; no animals. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/animal_pen.png",
+      "extractionScale": 0.9213051823416507
+    },
+    {
+      "id": "threshing_floor",
+      "name": "Гумно",
+      "worldWidth": 1300,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a roofed open-sided THRESHING FLOOR, broad flat hard-packed clay work floor, dry tied wheat sheaves stacked behind, threshing flails and winnowing basket; no growing plants. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/threshing_floor.png",
+      "extractionScale": 0.935672514619883
+    },
+    {
+      "id": "orchard",
+      "name": "Плодовый сад",
+      "worldWidth": 1600,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a small FRUIT ORCHARD: three mature apple trees planted in orderly spacing with red and gold fruit, low rustic edge fence and harvest basket; no vegetable beds. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/orchard.png",
+      "extractionScale": 0.9542743538767395
+    },
+    {
+      "id": "craft_workshop",
+      "name": "Мастерская ремёсел",
+      "worldWidth": 1300,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a timber and wattle craft workshop, thatched awning, sturdy woodworking bench, pottery shelf, basket weaving materials and simple wood tools; no forge. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/craft_workshop.png",
+      "extractionScale": 0.9195402298850575
+    },
+    {
+      "id": "elders_house",
+      "name": "Дом старейшин",
+      "worldWidth": 1500,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a dignified tribal elders council dwelling, broad timber longhouse with thatched roof, modest carved posts, sheltered benches and wide entrance; no castle. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/elders_house.png",
+      "extractionScale": 0.9302325581395349
+    },
+    {
+      "id": "shrine",
+      "name": "Святилище духов",
+      "worldWidth": 1050,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a tribal spirit shrine, carved wooden spirit post framed by rough standing stones, modest offerings and hanging woven charms; no church or Christian crosses. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/shrine.png",
+      "extractionScale": 0.9430255402750491
+    },
+    {
+      "id": "fire_square",
+      "name": "Костровая площадь",
+      "worldWidth": 1250,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a communal fire SQUARE: unlit central stone-ring hearth, broad earth gathering space, log benches in semicircle, stacked firewood; no hut, no tower, no flames or smoke. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/fire_square.png",
+      "extractionScale": 0.9230769230769231
+    },
+    {
+      "id": "training_grounds",
+      "name": "Площадка воинов",
+      "worldWidth": 1400,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a warrior TRAINING GROUND: two straw practice dummies, round archery target on wood frame, practice spear rack and flat trampled exercise yard; no shrine or totem. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/training_grounds.png",
+      "extractionScale": 0.898876404494382
+    },
+    {
+      "id": "cemetery",
+      "name": "Кладбище",
+      "worldWidth": 1400,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: a small tribal burial ground with FOUR separate low grave mounds, rough stone markers, low woven boundary and small offering bowls; not one gravestone, no crosses. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/cemetery.png",
+      "extractionScale": 0.9022556390977443
+    },
+    {
+      "id": "meeting_place",
+      "name": "Место сбора племени",
+      "worldWidth": 1350,
+      "prompt": "Use case: stylized-concept. Production sprite atlas for Planetki. Subject: an open tribal assembly place: circular timber benches and sitting stones facing a modest speakers platform beneath an open reed canopy; no hearth or dwelling. Reference is STYLE ONLY: match its painted chibi settlement art, textured natural materials, chunky dark brown contours, upper-left warm light, three-quarter raised orthographic camera. FIVE construction states of the SAME structure in EXACT 3 columns by 2 rows, landscape atlas, equal square cells. TOP LEFT foundation; TOP MIDDLE half-built framework; TOP RIGHT complete intact structure; BOTTOM LEFT damaged structure with visibly broken parts; BOTTOM MIDDLE collapsed ruins. BOTTOM RIGHT completely empty transparent. Same orientation, footprint and object scale in every cell, ground baseline at 90 percent cell height. Ruins must not be enlarged. At least 6 percent transparent margin in every cell; silhouettes fully inside cells and never touching. No text, numbers, grid, border, people, animals, sky or background. TRUE transparent RGBA outside isolated sprites. Small irregular local soil footprint allowed directly under each structure, not terrain tiles. Timber, rough stone, clay, thatch and rope in rich painted style, not flat vector or pixel art. All five states visibly different. No fire/smoke baked into artwork.",
+      "source": "sources/meeting_place.png",
+      "extractionScale": 0.9504950495049505
+    }
+  ]
+}

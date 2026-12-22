@@ -2,6 +2,7 @@ import type { AnimationClip, Project, Template } from '@/domain/types';
 import { tokenEntity, tokenTemplate } from './chibiTokenPack';
 import { forestryWindow } from './forestryAtlas';
 import manifest from '../../public/asset-packs/settlement-buildings-v1/manifest.json';
+import { addSettlementWork, loadSettlementWorkImages } from './settlementWork';
 
 export const SETTLEMENT_BUILDINGS = manifest.buildings;
 const labels = ['Основание','Строительство','Готово','Повреждено','Руины'];
@@ -33,5 +34,6 @@ export async function loadSettlementBuildings() {
     const uri=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error(b.name));reader.readAsDataURL(blob);});
     return [b.id,uri] as const;
   }));
-  return (p: Project)=>addSettlementBuildings(p,Object.fromEntries(pairs));
+  const workImages=await loadSettlementWorkImages();
+  return (p: Project)=>{addSettlementBuildings(p,Object.fromEntries(pairs));addSettlementWork(p,workImages);};
 }

@@ -2347,5 +2347,83 @@
         428
       ]
     ]
+  },
+  "arsenal_halberd": {
+    "file": "arsenal_halberd.png",
+    "width": 1024,
+    "height": 1536,
+    "rects": [
+      [
+        355,
+        44,
+        391,
+        1424
+      ]
+    ]
+  },
+  "arsenal_morningstar": {
+    "file": "arsenal_morningstar.png",
+    "width": 1199,
+    "height": 1312,
+    "rects": [
+      [
+        329,
+        51,
+        546,
+        1200
+      ]
+    ]
+  },
+  "arsenal_zweihander": {
+    "file": "arsenal_zweihander.png",
+    "width": 1024,
+    "height": 1536,
+    "rects": [
+      [
+        269,
+        13,
+        486,
+        1496
+      ]
+    ]
+  },
+  "arsenal_estoc": {
+    "file": "arsenal_estoc.png",
+    "width": 1024,
+    "height": 1536,
+    "rects": [
+      [
+        362,
+        56,
+        300,
+        1413
+      ]
+    ]
+  },
+  "arsenal_yatagan": {
+    "file": "arsenal_yatagan.png",
+    "width": 1024,
+    "height": 1536,
+    "rects": [
+      [
+        404,
+        41,
+        287,
+        1444
+      ]
+    ]
+  },
+  "arsenal_flamberge": {
+    "file": "arsenal_flamberge.png",
+    "width": 1024,
+    "height": 1536,
+    "rects": [
+      [
+        330,
+        43,
+        365,
+        1434
+      ]
+    ]
   }
 }

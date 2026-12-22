@@ -237,6 +237,21 @@ export async function drawVisual(
     return;
   }
   let content = contentOf(v);
+  // Painting needs the live bitmap directly; copying it into a fresh full-size
+  // canvas for every pointer frame causes avoidable allocations and GC pauses.
+  if (content.kind === "raster" && !v.surface && !v.tint) {
+    const source = live.get(content.assetId) ?? await loadImage(contentUri(content, {
+      assets: v.assetResources ?? getVisualResources().assets,
+      documents: [],
+    }));
+    ctx.save();
+    ctx.globalAlpha *= v.opacity ?? 1;
+    ctx.imageSmoothingEnabled = v.sampling !== "pixel";
+    ctx.transform(...v.worldMatrix);
+    ctx.drawImage(source, b.minX, b.minY, w, h);
+    ctx.restore();
+    return;
+  }
   if (content.kind === "vector" && v.svgFitMode === "legacy_full_frame")
     content = {
       kind: "vector",

@@ -330,6 +330,703 @@
       "layerStates": [
         "complete"
       ]
+    },
+    {
+      "id": "blacksmith_house",
+      "name": "Усадьба кузнеца",
+      "file": "expansion-2026-10-19/blacksmith_house.png",
+      "scale": 3.125,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "blacksmith_house",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "fishing_spot",
+      "name": "Рыбацкая стоянка",
+      "file": "expansion-2026-10-19/fishing_spot.png",
+      "scale": 2.1484375,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "fishing_spot",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "watchtower",
+      "name": "Сторожевая вышка",
+      "file": "expansion-2026-10-19/watchtower.png",
+      "scale": 1.85546875,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "watchtower",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "palisade",
+      "name": "Деревянный частокол",
+      "file": "expansion-2026-10-19/palisade.png",
+      "scale": 2.734375,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "palisade",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "stone_quarry",
+      "name": "Каменоломня",
+      "file": "expansion-2026-10-19/stone_quarry.png",
+      "scale": 3.125,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "stone_quarry",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "ore_pit",
+      "name": "Рудная яма",
+      "file": "expansion-2026-10-19/ore_pit.png",
+      "scale": 2.9296875,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "ore_pit",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "granary",
+      "name": "Амбар-хранилище",
+      "file": "expansion-2026-10-19/granary.png",
+      "scale": 2.5390625,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "granary",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "animal_pen",
+      "name": "Загон для скота",
+      "file": "expansion-2026-10-19/animal_pen.png",
+      "scale": 2.734375,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "animal_pen",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "threshing_floor",
+      "name": "Гумно",
+      "file": "expansion-2026-10-19/threshing_floor.png",
+      "scale": 2.5390625,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "threshing_floor",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "orchard",
+      "name": "Плодовый сад",
+      "file": "expansion-2026-10-19/orchard.png",
+      "scale": 3.125,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "orchard",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "craft_workshop",
+      "name": "Мастерская ремёсел",
+      "file": "expansion-2026-10-19/craft_workshop.png",
+      "scale": 2.5390625,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "craft_workshop",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "elders_house",
+      "name": "Дом старейшин",
+      "file": "expansion-2026-10-19/elders_house.png",
+      "scale": 2.9296875,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "elders_house",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "shrine",
+      "name": "Святилище духов",
+      "file": "expansion-2026-10-19/shrine.png",
+      "scale": 2.05078125,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "shrine",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "fire_square",
+      "name": "Костровая площадь",
+      "file": "expansion-2026-10-19/fire_square.png",
+      "scale": 2.44140625,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "fire_square",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "training_grounds",
+      "name": "Площадка воинов",
+      "file": "expansion-2026-10-19/training_grounds.png",
+      "scale": 2.734375,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "training_grounds",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "cemetery",
+      "name": "Кладбище",
+      "file": "expansion-2026-10-19/cemetery.png",
+      "scale": 2.734375,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "cemetery",
+      "layersReady": false,
+      "interactionReady": false
+    },
+    {
+      "id": "meeting_place",
+      "name": "Место сбора племени",
+      "file": "expansion-2026-10-19/meeting_place.png",
+      "scale": 2.63671875,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ]
+      ],
+      "gameMapping": "meeting_place",
+      "layersReady": false,
+      "interactionReady": false
     }
   ]
 }

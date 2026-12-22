@@ -1,3 +1,4 @@
+import { yieldBrowserTask } from "@/lib/browserTask";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
@@ -70,7 +71,7 @@ function detectLicenseConflicts(entities: Entity[], items: Item[]): { itemName: 
   return conflicts.filter(c => { if (seen.has(c.itemName)) return false; seen.add(c.itemName); return true; });
 }
 
-async function renderAllExportFrames(
+export async function renderAllExportFrames(
   entities:     Entity[],
   items:        Item[],
   clips:        AnimationClip[],
@@ -94,7 +95,7 @@ async function renderAllExportFrames(
     for (let index = 0; index < plan.length; index++) {
       if (index > 0 && index % 4 === 0) {
         onStep(0, plan.length, `Подготовка сцены: ${entity.name} · ${index}/${plan.length}`);
-        await new Promise<void>(resolve => setTimeout(resolve, 0));
+        await yieldBrowserTask();
       }
       if (isCancelled()) return frames;
       const spec = plan[index];
@@ -111,7 +112,7 @@ async function renderAllExportFrames(
     await Promise.all(work.slice(start, start + batch).map(async ({ spec, scene, camera }) => {
       frames[spec.key] = await rasterizeScene(scene, camera, frameSz);
     }));
-    if (start + batch < work.length) await new Promise<void>(resolve => setTimeout(resolve, 0));
+    if (start + batch < work.length) await yieldBrowserTask();
   }
   return frames;
 }

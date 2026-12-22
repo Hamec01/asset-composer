@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
-import { drawVisual, visualCanvas, visualSvg, contentSvg, createSvgAssetRegistry, renderContent } from "../src/lib/visualRenderer";
+import { drawVisual, visualCanvas, visualSvg, contentSvg, createSvgAssetRegistry, renderContent, setLiveRaster } from "../src/lib/visualRenderer";
 import { Resvg } from "@resvg/resvg-js";
 import type { EvaluatedVisual } from "../src/domain/types";
 
@@ -72,6 +72,27 @@ function canvasHarness(operations?: string[]) {
   });
   return contexts;
 }
+
+it("draws successive live brush frames without allocating intermediate canvases", async () => {
+  const contexts = canvasHarness();
+  const bitmap = document.createElement("canvas");
+  bitmap.width = bitmap.height = 1024;
+  const output = document.createElement("canvas").getContext("2d")!;
+  setLiveRaster("live-brush-regression", bitmap);
+  try {
+    const visual: EvaluatedVisual = {
+      ...meshVisual(), surface: undefined,
+      content: { kind: "raster", assetId: "live-brush-regression" },
+    };
+    const allocate = vi.spyOn(document, "createElement");
+    for (let i = 0; i < 20; i++) await drawVisual(output, visual);
+    expect(allocate).not.toHaveBeenCalled();
+    expect(contexts).toHaveLength(1);
+    expect(contexts[0].drawImage).toHaveBeenCalledTimes(20);
+    expect(contexts[0].drawImage).toHaveBeenLastCalledWith(bitmap, 10, 20, 20, 30);
+    expect(contexts[0].transform).toHaveBeenCalledWith(0, 3, -2, 0, 100, 200);
+  } finally { setLiveRaster("live-brush-regression", null); vi.unstubAllGlobals(); }
+});
 
 it("samples a magnified atlas window from the original image without a reduced atlas bitmap", async () => {
   const contexts = canvasHarness();

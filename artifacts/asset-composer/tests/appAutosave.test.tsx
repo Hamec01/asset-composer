@@ -133,4 +133,24 @@ describe("App autosave", () => {
       }),
     );
   });
+
+  it("defers project serialization until a long brush gesture has ended", () => {
+    useStore.setState(state => { state.editor.appState = "ide"; });
+    renderApp();
+    act(() => {
+      useStore.getState().setProjectName("Before stroke");
+      window.dispatchEvent(new Event("pointerdown"));
+      vi.advanceTimersByTime(5000);
+    });
+    expect(sessionMocks.saveLastProjectSnapshot).not.toHaveBeenCalled();
+    act(() => {
+      useStore.getState().setProjectName("Latest stroke");
+      window.dispatchEvent(new Event("pointerup"));
+      vi.advanceTimersByTime(1199);
+    });
+    expect(sessionMocks.saveLastProjectSnapshot).not.toHaveBeenCalled();
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(sessionMocks.saveLastProjectSnapshot).toHaveBeenCalledTimes(1);
+    expect(sessionMocks.saveLastProjectSnapshot).toHaveBeenCalledWith(expect.objectContaining({ name: "Latest stroke" }));
+  });
 });

@@ -38,7 +38,7 @@ function subject(name = "idle", skin = 0) {
 }
 describe("modular chibi token pack", () => {
   it("keeps all modules, four bases and requested clips portable through project validation", () => {
-    expect(TOKEN_MODULES).toHaveLength(361); expect(TOKEN_ANIMATIONS).toHaveLength(83);
+    expect(TOKEN_MODULES).toHaveLength(367); expect(TOKEN_ANIMATIONS).toHaveLength(110);
     expect(new Set(TOKEN_MODULES.map(m => m.id)).size).toBe(TOKEN_MODULES.length);
     const project = structuredClone(useStore.getState().project);
     for (let skin = 0; skin < 4; skin++) addTokenToProject(project, subject("idle", skin), assets);

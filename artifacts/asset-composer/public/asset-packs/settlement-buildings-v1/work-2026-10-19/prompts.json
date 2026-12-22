@@ -1,0 +1,119 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "blacksmith_house",
+      "name": "Кузнечные меха",
+      "prompt": "Production animated game prop sprite sheet, painted chibi settlement style matching reference STYLE ONLY, warm wood, textured thatch/leather/stone, dark brown outlines, three-quarter raised orthographic camera, upper-left light. A compact leather forge bellows mounted on a wooden trestle, side lever pumps the leather chamber, with a short nozzle. Idle expanded; active compression/release cycle. No forge, fire, anvil or building. EXACT 6 square cells in 3 columns x 2 rows on transparent RGBA, no background, no labels or borders. TOP LEFT idle resting pose. The other FIVE cells in reading order are consecutive equally spaced poses of ONE seamless work animation cycle, last approaches starting pose. All SIX depict SAME single small mechanism, identical stationary base, identical camera, scale and ground baseline. Only specified moving mechanism changes; no whole-object wobble. Full silhouettes contained in each cell with generous 12 percent transparent margins. The base is absolutely fixed in same pixel coordinates each cell, do not zoom crops or enlarge parts. No text, arrows, motion lines, sound effects, glow or smoke. This is an isolated yard prop to place beside a building, not a new building.",
+      "source": "sources/blacksmith_house.png",
+      "sharedTransform": {
+        "scale": 0.9775967413441955,
+        "sourceUnion": [
+          19.0,
+          75,
+          510.0,
+          505
+        ],
+        "offset": [
+          16.0,
+          79.63340122199594
+        ]
+      }
+    },
+    {
+      "id": "fishing_spot",
+      "name": "Подъём рыболовной сети",
+      "prompt": "Production animated game prop sprite sheet, painted chibi settlement style matching reference STYLE ONLY, warm wood, textured thatch/leather/stone, dark brown outlines, three-quarter raised orthographic camera, upper-left light. A small wooden fishing winch with a suspended woven fishing basket trap. Fixed braced frame and spool, rope reels the trap up and lowers it again. No water, fish, boat, building or people. EXACT 6 square cells in 3 columns x 2 rows on transparent RGBA, no background, no labels or borders. TOP LEFT idle resting pose. The other FIVE cells in reading order are consecutive equally spaced poses of ONE seamless work animation cycle, last approaches starting pose. All SIX depict SAME single small mechanism, identical stationary base, identical camera, scale and ground baseline. Only specified moving mechanism changes; no whole-object wobble. Full silhouettes contained in each cell with generous 12 percent transparent margins. The base is absolutely fixed in same pixel coordinates each cell, do not zoom crops or enlarge parts. No text, arrows, motion lines, sound effects, glow or smoke. This is an isolated yard prop to place beside a building, not a new building.",
+      "source": "sources/fishing_spot.png",
+      "sharedTransform": {
+        "scale": 0.9467455621301775,
+        "sourceUnion": [
+          4.0,
+          -3,
+          502.5,
+          504
+        ],
+        "offset": [
+          20.023668639053255,
+          20.0
+        ]
+      }
+    },
+    {
+      "id": "stone_quarry",
+      "name": "Каменный подъёмник",
+      "prompt": "Production animated game prop sprite sheet, painted chibi settlement style matching reference STYLE ONLY, warm wood, textured thatch/leather/stone, dark brown outlines, three-quarter raised orthographic camera, upper-left light. A compact sturdy wooden quarry lifting derrick, rope spool and suspended single rough grey stone block. Fixed braced mast, winding rope lifts then lowers the block. No quarry backdrop, building or people. EXACT 6 square cells in 3 columns x 2 rows on transparent RGBA, no background, no labels or borders. TOP LEFT idle resting pose. The other FIVE cells in reading order are consecutive equally spaced poses of ONE seamless work animation cycle, last approaches starting pose. All SIX depict SAME single small mechanism, identical stationary base, identical camera, scale and ground baseline. Only specified moving mechanism changes; no whole-object wobble. Full silhouettes contained in each cell with generous 12 percent transparent margins. The base is absolutely fixed in same pixel coordinates each cell, do not zoom crops or enlarge parts. No text, arrows, motion lines, sound effects, glow or smoke. This is an isolated yard prop to place beside a building, not a new building.",
+      "source": "sources/stone_quarry.png",
+      "sharedTransform": {
+        "scale": 1,
+        "sourceUnion": [
+          34.0,
+          44,
+          509.5,
+          500
+        ],
+        "offset": [
+          18.25,
+          44
+        ]
+      }
+    },
+    {
+      "id": "ore_pit",
+      "name": "Рудный ворот",
+      "prompt": "Production animated game prop sprite sheet, painted chibi settlement style matching reference STYLE ONLY, warm wood, textured thatch/leather/stone, dark brown outlines, three-quarter raised orthographic camera, upper-left light. A small timber mine windlass on two supports, rope and hanging wicker ore bucket filled with rusty red ore. Fixed supports, crank turns and bucket raises then lowers. No mine, building or people. EXACT 6 square cells in 3 columns x 2 rows on transparent RGBA, no background, no labels or borders. TOP LEFT idle resting pose. The other FIVE cells in reading order are consecutive equally spaced poses of ONE seamless work animation cycle, last approaches starting pose. All SIX depict SAME single small mechanism, identical stationary base, identical camera, scale and ground baseline. Only specified moving mechanism changes; no whole-object wobble. Full silhouettes contained in each cell with generous 12 percent transparent margins. The base is absolutely fixed in same pixel coordinates each cell, do not zoom crops or enlarge parts. No text, arrows, motion lines, sound effects, glow or smoke. This is an isolated yard prop to place beside a building, not a new building.",
+      "source": "sources/ore_pit.png",
+      "sharedTransform": {
+        "scale": 0.975609756097561,
+        "sourceUnion": [
+          16.5,
+          12,
+          508.5,
+          497
+        ],
+        "offset": [
+          16.0,
+          26.82926829268291
+        ]
+      }
+    },
+    {
+      "id": "craft_workshop",
+      "name": "Лучковое сверло",
+      "prompt": "Production animated game prop sprite sheet, painted chibi settlement style matching reference STYLE ONLY, warm wood, textured thatch/leather/stone, dark brown outlines, three-quarter raised orthographic camera, upper-left light. A carpenter's small sturdy wooden workbench with a fixed timber workpiece and upright bow drill. Fixed table, bow moves sideways making spindle turn then reverses. No pottery wheel, forge, building or people. EXACT 6 square cells in 3 columns x 2 rows on transparent RGBA, no background, no labels or borders. TOP LEFT idle resting pose. The other FIVE cells in reading order are consecutive equally spaced poses of ONE seamless work animation cycle, last approaches starting pose. All SIX depict SAME single small mechanism, identical stationary base, identical camera, scale and ground baseline. Only specified moving mechanism changes; no whole-object wobble. Full silhouettes contained in each cell with generous 12 percent transparent margins. The base is absolutely fixed in same pixel coordinates each cell, do not zoom crops or enlarge parts. No text, arrows, motion lines, sound effects, glow or smoke. This is an isolated yard prop to place beside a building, not a new building.",
+      "source": "sources/craft_workshop.png",
+      "sharedTransform": {
+        "scale": 0.96,
+        "sourceUnion": [
+          15.0,
+          53,
+          515.0,
+          500
+        ],
+        "offset": [
+          16.0,
+          70.88
+        ]
+      }
+    },
+    {
+      "id": "threshing_floor",
+      "name": "Обмолот цепом",
+      "prompt": "Production animated game prop sprite sheet, painted chibi settlement style matching reference STYLE ONLY, warm wood, textured thatch/leather/stone, dark brown outlines, three-quarter raised orthographic camera, upper-left light. A small bundle of golden cut wheat sheaves on a low wooden threshing bench, with a two-piece wooden threshing flail joined with leather hinge. Fixed bench and sheaves. Handle end anchored at right edge, short flail head swings up then strikes the sheaves and rebounds. Floating tool permitted as game token tool convention, no hands, people or building. EXACT 6 square cells in 3 columns x 2 rows on transparent RGBA, no background, no labels or borders. TOP LEFT idle resting pose. The other FIVE cells in reading order are consecutive equally spaced poses of ONE seamless work animation cycle, last approaches starting pose. All SIX depict SAME single small mechanism, identical stationary base, identical camera, scale and ground baseline. Only specified moving mechanism changes; no whole-object wobble. Full silhouettes contained in each cell with generous 12 percent transparent margins. The base is absolutely fixed in same pixel coordinates each cell, do not zoom crops or enlarge parts. No text, arrows, motion lines, sound effects, glow or smoke. This is an isolated yard prop to place beside a building, not a new building.",
+      "source": "sources/threshing_floor.png",
+      "sharedTransform": {
+        "scale": 0.96,
+        "sourceUnion": [
+          24.0,
+          28,
+          524.0,
+          515
+        ],
+        "offset": [
+          16.0,
+          32.48000000000002
+        ]
+      }
+    }
+  ]
+}

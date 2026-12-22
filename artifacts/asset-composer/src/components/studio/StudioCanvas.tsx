@@ -112,10 +112,10 @@ export function StudioCanvas(props: StudioCanvasProps) {
     vertex?: number;
     mesh?: VisualMesh;
     boneId?: string;
-    pan?: { x: number; y: number };
+    pan?: { x: number; y: number; clientX: number; clientY: number; scaleX: number; scaleY: number };
   } | null>(null);
-  const [revision, setRevision] = useState(0),
-    [draftLayer, setDraftLayer] = useState<SpriteEditorLayer | null>(null);
+  const [draftLayer, setDraftLayer] = useState<SpriteEditorLayer | null>(null);
+  const renderFrame = useRef<(() => void) | null>(null);
   const paintedDoc = useMemo(
     () =>
       draftLayer
@@ -134,12 +134,23 @@ export function StudioCanvas(props: StudioCanvasProps) {
     props.onDraft?.(draftLayer ? paintedDoc : null);
   }, [paintedDoc, draftLayer]);
   const loadingStroke = useRef<Promise<HTMLCanvasElement> | null>(null);
-  const skeleton =
-    props.setupSkeleton ??
-    (template ? evaluateSkeleton(template.bones, new Map()) : null);
+  const recentRaster = useRef<{ assetId: string; canvas: HTMLCanvasElement } | null>(null);
+  const redrawFrame = useRef<number | null>(null);
+  const liveCallback = useRef(props.onLive);
+  liveCallback.current = props.onLive;
+  useEffect(() => () => {
+    if (redrawFrame.current !== null) cancelAnimationFrame(redrawFrame.current);
+  }, []);
+  const skeleton = useMemo(() => props.setupSkeleton ??
+    (template ? evaluateSkeleton(template.bones, new Map()) : null),
+    [props.setupSkeleton, template]);
   const redraw = () => {
-    setRevision((v) => v + 1);
-    props.onLive();
+    if (redrawFrame.current !== null) return;
+    redrawFrame.current = requestAnimationFrame(() => {
+      redrawFrame.current = null;
+      renderFrame.current?.();
+      liveCallback.current();
+    });
   };
   useEffect(() => {
     const token = ++generation.current,
@@ -148,6 +159,7 @@ export function StudioCanvas(props: StudioCanvasProps) {
     buffer.height = doc.height;
     const ctx = buffer.getContext("2d")!;
     const render = async () => {
+      ctx.clearRect(0, 0, buffer.width, buffer.height);
       if (doc.tracingVisible !== false && doc.tracingAsset?.dataUri) {
         try {
           const image = await loadImage(doc.tracingAsset.dataUri);
@@ -241,11 +253,24 @@ export function StudioCanvas(props: StudioCanvasProps) {
       out.drawImage(buffer, 0, 0);
       out.restore();
     };
-    void render().catch((error) => props.onError(error.message));
+    let running = false;
+    let pending = false;
+    const requestRender = () => {
+      if (token !== generation.current) return;
+      if (running) { pending = true; return; }
+      running = true;
+      void render().catch((error) => props.onError(error.message)).finally(() => {
+        running = false;
+        if (pending) { pending = false; requestRender(); }
+      });
+    };
+    renderFrame.current = requestRender;
+    requestRender();
     return () => {
       generation.current++;
+      if (renderFrame.current === requestRender) renderFrame.current = null;
     };
-  }, [doc, draftLayer, revision, camera]);
+  }, [doc, draftLayer, camera]);
   useEffect(
     () => () => {
       if (layer?.assetId) setLiveRaster(layer.assetId, null);
@@ -351,9 +376,15 @@ export function StudioCanvas(props: StudioCanvasProps) {
     redraw();
   };
   const start = async (e: React.PointerEvent<SVGSVGElement>) => {
+    if (e.button !== 0 && e.button !== 1) return;
+    // A second pointer must not replace a stroke still decoding its raster.
+    if (gesture.current) return;
+    e.preventDefault();
     const p = point(e);
     e.currentTarget.setPointerCapture(e.pointerId);
-    if (e.button === 1 || e.altKey) {
+    if (e.button === 1 || e.altKey || e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const bounds = e.currentTarget.getBoundingClientRect();
       gesture.current = {
         start: p,
         last: p,
@@ -365,7 +396,9 @@ export function StudioCanvas(props: StudioCanvasProps) {
           zIndex: 0,
           shapes: [],
         },
-        pan: { x: camera.x, y: camera.y },
+        pan: { x: camera.x, y: camera.y, clientX: e.clientX, clientY: e.clientY,
+          scaleX: doc.width / bounds.width / camera.zoom,
+          scaleY: doc.height / bounds.height / camera.zoom },
       };
       return;
     }
@@ -437,6 +470,11 @@ export function StudioCanvas(props: StudioCanvasProps) {
       props.onError("Выберите слой и снимите его блокировку в панели слоёв.");
       return;
     }
+    if (!layer.visible || layer.opacity === 0) {
+      props.onError("Слой скрыт или прозрачен. Включите видимость и непрозрачность в панели слоёв.");
+      return;
+    }
+    props.onError("");
     const g = {
       start: p,
       last: p,
@@ -499,7 +537,12 @@ export function StudioCanvas(props: StudioCanvasProps) {
         return;
       }
       working.current = null;
-      loadingStroke.current = layer.assetId
+      const cached = recentRaster.current;
+      const copy = cached && cached.assetId === layer.assetId
+        ? Object.assign(document.createElement("canvas"), { width: doc.width, height: doc.height })
+        : null;
+      if (copy && cached) copy.getContext("2d")!.drawImage(cached.canvas, 0, 0);
+      loadingStroke.current = copy ? Promise.resolve(copy) : layer.assetId
         ? renderContent(
             { kind: "raster", assetId: layer.assetId },
             doc.width,
@@ -511,8 +554,16 @@ export function StudioCanvas(props: StudioCanvasProps) {
               height: doc.height,
             }),
           );
-      working.current = await loadingStroke.current;
+      let raster: HTMLCanvasElement;
+      try {
+        raster = await loadingStroke.current;
+      } catch (error) {
+        if (gesture.current === g) gesture.current = null;
+        loadingStroke.current = null;
+        throw error;
+      }
       if (gesture.current !== g) return;
+      working.current = raster;
       if (layer.assetId) setLiveRaster(layer.assetId, working.current);
       if (tool === "picker") {
         const q = local(p),
@@ -549,8 +600,8 @@ export function StudioCanvas(props: StudioCanvasProps) {
     if (g.pan) {
       props.setCamera({
         ...camera,
-        x: g.pan.x - (p.x - g.start.x),
-        y: g.pan.y - (p.y - g.start.y),
+        x: g.pan.x - (e.clientX - g.pan.clientX) * g.pan.scaleX,
+        y: g.pan.y - (e.clientY - g.pan.clientY) * g.pan.scaleY,
       });
       return;
     }
@@ -662,6 +713,7 @@ export function StudioCanvas(props: StudioCanvasProps) {
         doc.height,
         layer?.name,
       );
+      recentRaster.current = { assetId: asset.id, canvas: working.current };
       editStudioDocument(doc.id, "Paint " + tool, (d, p) => {
         p.assets ??= {};
         p.assets[asset.id] = asset;
@@ -720,14 +772,14 @@ export function StudioCanvas(props: StudioCanvasProps) {
       : null;
   return (
     <div
-      className="relative flex-1 min-h-0 overflow-auto bg-[#20232a] p-3"
+      className="relative flex flex-1 min-w-0 min-h-0 items-center justify-center overflow-hidden bg-[#20232a] p-3"
       data-testid="studio-art-canvas"
       style={{containerType:'size'}}
     >
       <div
-        className="relative mx-auto"
+        className="relative flex-shrink-0"
         style={{
-          width: `min(100%, 700px, calc((100cqh - 24px) * ${doc.width/doc.height}))`,
+          width: `min(100%, calc((100cqh - 24px) * ${doc.width/doc.height}))`,
           aspectRatio: doc.width + " / " + doc.height,
           backgroundImage:
             "conic-gradient(#30343b 25%,#292c32 0 50%,#30343b 0 75%,#292c32 0)",
@@ -753,9 +805,11 @@ export function StudioCanvas(props: StudioCanvasProps) {
             void start(e).catch((error) => props.onError(error.message))
           }
           onPointerMove={move}
-          onPointerUp={() =>
-            void end().catch((error) => props.onError(error.message))
-          }
+          onPointerUp={(e) => {
+            // Include the release position even when the browser coalesces moves.
+            move(e);
+            void end().catch((error) => props.onError(error.message));
+          }}
           onPointerCancel={() => {
             gesture.current = null;
             working.current = null;

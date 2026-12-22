@@ -73,6 +73,9 @@ export function ArtStudioPanel({
     [layerId, setLayerId] = useState(""),
     [boneId, setBoneId] = useState("root"),
     [vertexId, setVertexId] = useState(-1);
+  useEffect(() => {
+    if ((controlledMode ?? localMode) === "DRAW") animController.pause();
+  }, [controlledMode, localMode]);
   const mode = controlledMode ?? localMode;
   const setMode = (next: "DRAW" | "RIG" | "ANIMATE") => { setLocalMode(next); onModeChange?.(next); };
   const [color, setColor] = useState("#478d3b"),
@@ -80,8 +83,18 @@ export function ArtStudioPanel({
     [opacity, setOpacity] = useState(1),
     [selection, setSelection] = useState<{ x: number; y: number }[]>([]),
     [camera, setCamera] = useState({ x: 0, y: 0, zoom: 1 });
-  const [layersOpen, setLayersOpen] = useState(false), [propertiesOpen, setPropertiesOpen] = useState(false);
-  const [split, setSplit] = useState(true),
+  const [layersOpen, setLayersOpen] = useState(true), [propertiesOpen, setPropertiesOpen] = useState(false);
+  const [focusCanvas, setFocusCanvas] = useState(false);
+  const [controlsHidden, setControlsHidden] = useState(false);
+  useEffect(() => {
+    if (!focusCanvas) return;
+    const exit = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFocusCanvas(false);
+    };
+    window.addEventListener("keydown", exit);
+    return () => window.removeEventListener("keydown", exit);
+  }, [focusCanvas]);
+  const [split, setSplit] = useState(false),
     [debug, setDebug] = useState("artwork"),
     [revision, setRevision] = useState(0),
     [draft, setDraft] = useState<SpriteEditorDocument | null>(null),
@@ -849,8 +862,21 @@ export function ArtStudioPanel({
     <div
       ref={rootRef}
       data-testid="art-studio"
-        className="art-studio-layout flex flex-col h-full min-h-0 text-foreground bg-background"
+        className={`art-studio-layout ${focusCanvas ? "canvas-focus" : ""} ${controlsHidden ? "controls-hidden" : ""} ${layersOpen ? "" : "layers-hidden"} flex flex-col h-full min-h-0 text-foreground bg-background`}
     >
+      <div className="studio-view-controls flex flex-wrap items-center gap-2 p-2 border-b shrink-0">
+        <button className={button} aria-expanded={!controlsHidden} onClick={() => setControlsHidden(value => !value)}>
+          {controlsHidden ? "Показать панели" : "Скрыть панели"}
+        </button>
+        <button className={button} aria-pressed={focusCanvas} onClick={() => setFocusCanvas(value => !value)}>
+          {focusCanvas ? "Вернуться в редактор (Esc)" : "Большой холст"}
+        </button>
+        <button className={button} aria-pressed={layersOpen} onClick={() => { setControlsHidden(false); setLayersOpen(value => !value); }}>
+          {layersOpen ? "Скрыть слои" : "Показать слои"}
+        </button>
+        <button className={button} onClick={() => setCamera({ x: 0, y: 0, zoom: 1 })}>По центру / вписать</button>
+        <span className="text-xs text-muted-foreground">Ctrl + перетаскивание — переместить вид · Колесо — масштаб</span>
+      </div>
       <div className="flex flex-wrap items-center gap-2 p-2 border-b">
         <strong className="text-sm">Рисунок и слои</strong>
         {!controlledMode && (["DRAW", "RIG", "ANIMATE"] as const).map((m) => (
@@ -1281,7 +1307,7 @@ export function ArtStudioPanel({
                 camera={camera}
                 setCamera={setCamera}
                 onDraft={setDraft}
-                onLive={() => setRevision((v) => v + 1)}
+                onLive={() => { if (split && !controlsHidden) setRevision((v) => v + 1); }}
                 onArtworkChanged={(id) => void refreshAutomatic(id)}
                 onError={setError}
               />

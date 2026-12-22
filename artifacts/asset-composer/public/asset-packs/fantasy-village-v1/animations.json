@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "clips": [
+    {
+      "templateId": "village_v1_sign_general",
+      "id": "village_v1_sign_general__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 4000,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 800,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1600,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2400,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3200,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 4000,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_potion",
+      "id": "village_v1_sign_potion__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 4200,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 840,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1680,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2520,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3360,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 4200,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_books",
+      "id": "village_v1_sign_books__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 3400,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 680,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1360,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2040,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2720,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3400,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_inn",
+      "id": "village_v1_sign_inn__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 3600,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 720,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1440,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2160,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2880,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3600,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_tea",
+      "id": "village_v1_sign_tea__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 3800,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 760,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1520,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2280,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3040,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3800,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_tailor",
+      "id": "village_v1_sign_tailor__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 4000,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 800,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1600,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2400,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3200,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 4000,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_jeweler",
+      "id": "village_v1_sign_jeweler__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 4200,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 840,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1680,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2520,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3360,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 4200,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_sign_herbs",
+      "id": "village_v1_sign_herbs__sway",
+      "name": "idle",
+      "label": "Вывеска · ветер",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 3400,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 680,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 2.4,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 1360,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -1.8,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2040,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 1.2,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 2720,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": -0.6,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                },
+                {
+                  "timeMs": 3400,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 1,
+                    "scaleY": 1
+                  },
+                  "easing": "ease_in_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "templateId": "village_v1_chimney_smoke",
+      "attachments": [
+        {
+          "boneId": "root",
+          "keyframes": [
+            {
+              "timeMs": 0,
+              "name": "clear"
+            },
+            {
+              "timeMs": 200,
+              "name": "puff_0"
+            },
+            {
+              "timeMs": 500,
+              "name": "puff_1"
+            },
+            {
+              "timeMs": 800,
+              "name": "puff_2"
+            },
+            {
+              "timeMs": 1100,
+              "name": "puff_3"
+            },
+            {
+              "timeMs": 1400,
+              "name": "puff_4"
+            },
+            {
+              "timeMs": 1700,
+              "name": "puff_5"
+            },
+            {
+              "timeMs": 2000,
+              "name": "puff_6"
+            },
+            {
+              "timeMs": 2300,
+              "name": "puff_7"
+            },
+            {
+              "timeMs": 2800,
+              "name": "clear"
+            }
+          ]
+        }
+      ],
+      "id": "village_v1_chimney_smoke__smoke",
+      "name": "idle",
+      "label": "Дым · подъём и растворение",
+      "skeletonFamily": "custom_2d_v1",
+      "durationMs": 3200,
+      "fps": 12,
+      "loops": true,
+      "layers": [
+        {
+          "mask": "full_body",
+          "tracks": [
+            {
+              "boneId": "root",
+              "keyframes": [
+                {
+                  "timeMs": 0,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 0.65,
+                    "scaleY": 0.65
+                  },
+                  "easing": "linear"
+                },
+                {
+                  "timeMs": 2300,
+                  "transform": {
+                    "tx": 12,
+                    "ty": -110,
+                    "rotation": 0,
+                    "scaleX": 1.2,
+                    "scaleY": 1.2
+                  },
+                  "easing": "linear"
+                },
+                {
+                  "timeMs": 2800,
+                  "transform": {
+                    "tx": 16,
+                    "ty": -140,
+                    "rotation": 0,
+                    "scaleX": 1.35,
+                    "scaleY": 1.35
+                  },
+                  "easing": "linear"
+                },
+                {
+                  "timeMs": 3200,
+                  "transform": {
+                    "tx": 0,
+                    "ty": 0,
+                    "rotation": 0,
+                    "scaleX": 0.65,
+                    "scaleY": 0.65
+                  },
+                  "easing": "linear"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

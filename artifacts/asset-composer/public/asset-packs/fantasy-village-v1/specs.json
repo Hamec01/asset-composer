@@ -1,0 +1,254 @@
+[
+  [
+    "thatch_cottage",
+    "Дом с соломенной крышей",
+    "buildings",
+    "small cozy peasant cottage, rounded thick golden thatch roof, low stone foundation, split wooden door, blue shutters, warm plaster walls"
+  ],
+  [
+    "timber_home",
+    "Фахверковый дом",
+    "buildings",
+    "two storey half timber resident house, projected upper floor, steep red shingle gable roof, white plaster and dark carved beams, small exterior staircase"
+  ],
+  [
+    "stone_home",
+    "Каменный дом",
+    "buildings",
+    "compact stone resident house, weathered pale masonry, dark slate roof, ivy around an arched green door, small dormer"
+  ],
+  [
+    "gnome_home",
+    "Дом гнома",
+    "buildings",
+    "gnomish low round dwelling, earth mound and moss covered roof, circular timber door, round windows, squat stone chimney, original generic fantasy architecture"
+  ],
+  [
+    "elf_home",
+    "Эльфийский дом",
+    "buildings",
+    "elegant slender elven woodland house, gracefully curved timber columns and living roots, overlapping green leaf shaped shingles, pointed arched windows, no surrounding forest"
+  ],
+  [
+    "dwarven_home",
+    "Дом дворфа",
+    "buildings",
+    "sturdy squat dwarven dwelling, heavy granite blocks, curved copper plated roof, broad oak door with metal bands, angular decorative carvings with no readable text"
+  ],
+  [
+    "fisher_home",
+    "Дом рыбака",
+    "buildings",
+    "fisherman's elevated timber cottage on short sturdy posts, small front porch, fishing nets and baskets, blue-gray wooden roof, no water or dock"
+  ],
+  [
+    "orchard_home",
+    "Дом садовника",
+    "buildings",
+    "fruit grower's sunny plaster cottage, red clay tile roof, small wooden veranda, baskets of apples by the door, carved floral trim"
+  ],
+  [
+    "weaver_home",
+    "Дом ткача",
+    "buildings",
+    "narrow weaver's resident house, indigo shingle roof, cream plaster and timber, tall bright windows, folded cloth and yarn baskets at the doorway"
+  ],
+  [
+    "scholar_home",
+    "Дом учёного",
+    "buildings",
+    "scholar's charming fantasy cottage with a small round corner turret, midnight blue roof and brass roof finial, arched library window, books beside the door"
+  ],
+  [
+    "merchant_home",
+    "Дом купца",
+    "buildings",
+    "wealthy merchant's three storey narrow townhouse, ornate bay window, burgundy steep gables, carved dark oak trim, enclosed entrance porch"
+  ],
+  [
+    "guest_cottage",
+    "Гостевой домик",
+    "buildings",
+    "compact A frame guest cottage, teal wooden shingle roof, cozy triangular upper window, stone steps, little front porch and wooden bench"
+  ],
+  [
+    "general_store",
+    "Лавка всякой всячины",
+    "shops",
+    "welcoming fantasy general store, broad timber storefront with pale walls, terracotta roof, striped fabric porch awning, display crates and sacks, empty small sign mounting hook by door"
+  ],
+  [
+    "potion_shop",
+    "Лавка зелий",
+    "shops",
+    "whimsical fantasy potion shop, asymmetrical narrow tower and mint green curved roof, jewel colored glass bottles visible in round display window, copper chimney, empty sign mounting hook"
+  ],
+  [
+    "bookshop",
+    "Книжная лавка",
+    "shops",
+    "narrow cozy fantasy bookshop, plum colored gabled roof, carved oak front, big rounded display window filled with books, small ladder and book crates, empty sign hook"
+  ],
+  [
+    "tea_house",
+    "Чайная лавка",
+    "shops",
+    "fantasy tea shop, warm plaster and cedar frame, curved copper roof and small chimney, kettle and ceramic tea jars in display window, ochre awning, empty sign hook"
+  ],
+  [
+    "herbalist_shop",
+    "Лавка травника",
+    "shops",
+    "woodland herbalist shop, rustic timber and cream stone facade, green awning, dried herb bundles and potted herbs, soft mossy roof, empty sign hook"
+  ],
+  [
+    "tailor_shop",
+    "Лавка портного",
+    "shops",
+    "fantasy tailor's shop, blue timber frame, pale plaster, tiled steep roof, folded colorful fabric and dress form in display window, purple awning, empty sign hook"
+  ],
+  [
+    "jeweler_shop",
+    "Ювелирная лавка",
+    "shops",
+    "small ornate fantasy jeweler shop, pale carved stone facade, deep blue roof, brass window grilles and tiny sparkling gemstone display, empty sign hook"
+  ],
+  [
+    "produce_shop",
+    "Овощная лавка",
+    "shops",
+    "rustic fantasy produce shop, orange tiled roof, red canvas storefront canopy, vegetables and fruit arranged in wooden bins and wicker baskets, empty sign hook"
+  ],
+  [
+    "small_inn",
+    "Небольшой трактир",
+    "civic",
+    "cozy two storey fantasy roadside inn, two orange gabled roofs, timber balcony, stone ground floor, sheltered porch, barrel by entrance, chimney and empty sign hook"
+  ],
+  [
+    "guild_hall",
+    "Дом гильдии",
+    "civic",
+    "fantasy artisans guild hall, tall dark timber structure with broad arched doors, slate gables, carved geometric crest without text, small front steps and stone plinth"
+  ],
+  [
+    "town_library",
+    "Городская библиотека",
+    "civic",
+    "small fantasy town library, pale stone ground floor and timber upper gallery, elegant green roof with turret, large pointed windows and wide welcoming doors, subtle book carvings"
+  ],
+  [
+    "bath_house",
+    "Банный дом",
+    "civic",
+    "fantasy communal bath house, rounded stone building with red wooden shingles, broad timber entrance canopy, ceramic jars and folded towels outside, tall brick chimney, no steam"
+  ],
+  [
+    "lantern_post",
+    "Фонарный столб",
+    "decor",
+    "one ornate fantasy street lantern on carved wooden post with stone foot and wrought iron curled bracket, warm amber glass, steady unanimated light"
+  ],
+  [
+    "flower_planter",
+    "Цветочная кадка",
+    "decor",
+    "one rustic carved wooden rectangular flower planter on short feet, abundant colorful garden blooms and green foliage, no floor or ground tile"
+  ],
+  [
+    "carved_bench",
+    "Резная скамья",
+    "decor",
+    "one cozy fantasy street bench, richly carved warm wood seat and back with curling leaf motif, stout stone feet"
+  ],
+  [
+    "notice_board",
+    "Доска объявлений",
+    "decor",
+    "one freestanding fantasy village notice board with little wooden roof, timber posts, parchment notices with abstract wax seals, absolutely no readable lettering"
+  ],
+  [
+    "market_cart",
+    "Торговая тележка",
+    "decor",
+    "one parked small wooden fantasy market handcart with two spoked wheels, crates of vegetables and wicker baskets, no person or animal"
+  ],
+  [
+    "rain_barrel",
+    "Бочка для дождевой воды",
+    "decor",
+    "one large rustic oak rain barrel on low stone stand, wooden lid and copper spigot, small bucket resting beside it"
+  ],
+  [
+    "garden_gate",
+    "Садовая калитка",
+    "decor",
+    "one low fantasy cottage garden fence section with central arched wooden gate and two decorative posts, small leaf carvings"
+  ],
+  [
+    "well_pavilion",
+    "Колодец с крышей",
+    "decor",
+    "one small fantasy village well pavilion, round pale stone well, tiled peaked timber roof, wooden wheel and hanging bucket, static all parts"
+  ],
+  [
+    "sign_bracket",
+    "Кронштейн вывески",
+    "decor",
+    "one standalone ornate wrought iron wall mount bracket for hanging a shop sign, curled horizontal arm with hanging hook and small bolted vertical wall plate, no sign attached"
+  ],
+  [
+    "sign_general",
+    "Вывеска общей лавки",
+    "signs",
+    "one fantasy wooden hanging shop sign with painted pictogram of a travel sack and a key, decorative carved wooden border and ONE short central suspension chain ending in a ring centered above it"
+  ],
+  [
+    "sign_potion",
+    "Вывеска алхимика",
+    "signs",
+    "one fantasy wooden hanging shop sign shaped as a wooden shield plaque, painted blue potion bottle pictogram, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "sign_books",
+    "Вывеска книжной лавки",
+    "signs",
+    "one fantasy wooden hanging shop sign with an open book pictogram, ornate carved wooden border, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "sign_inn",
+    "Вывеска трактира",
+    "signs",
+    "one fantasy wooden hanging inn sign with a tankard and crescent moon pictogram, carved oval wooden plaque, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "sign_tea",
+    "Вывеска чайной",
+    "signs",
+    "one fantasy wooden hanging shop sign with a copper tea kettle pictogram, carved round wooden plaque, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "sign_tailor",
+    "Вывеска портного",
+    "signs",
+    "one fantasy wooden hanging shop sign with crossed scissors and thread spool pictogram, carved wooden plaque, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "sign_jeweler",
+    "Вывеска ювелира",
+    "signs",
+    "one fantasy wooden hanging shop sign with a blue faceted gemstone pictogram, ornate carved wooden plaque, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "sign_herbs",
+    "Вывеска травника",
+    "signs",
+    "one fantasy wooden hanging shop sign with a leafy medicinal herb sprig pictogram, oval carved wooden plaque, ONE short central suspension chain ending in centered top ring"
+  ],
+  [
+    "cobble_material",
+    "Фактура мостовой",
+    "materials",
+    "a seamless tileable top down texture of small irregular warm gray and ochre cobblestones with earth toned mortar, evenly lit hand-painted fantasy RPG material, entire rectangular canvas filled edge to edge, no perspective, no borders, no grass, no isolated objects"
+  ]
+]

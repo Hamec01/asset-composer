@@ -9,9 +9,9 @@ import { resolveClipPose } from "../src/lib/animationRuntime";
 import type { Project } from "../src/domain/types";
 
 it("removes 84 repeated motions, including tempo copies, but retains meaningful controls",()=>{
-  expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(167);
-  expect(TOKEN_ANIMATIONS).toHaveLength(83);
-  expect(Object.keys(TOKEN_ANIMATION_ALIASES)).toHaveLength(84);
+  expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(194);
+  expect(TOKEN_ANIMATIONS).toHaveLength(110);
+  expect(Object.keys(TOKEN_ANIMATION_ALIASES)).toHaveLength(86); // 84 removed clips + two forge bindings
   expect(new Set(TOKEN_ANIMATIONS.map(animationMotionSignature)).size).toBe(TOKEN_ANIMATIONS.length);
   expect(canonicalTokenAnimationName("full_draw_shot")).toBe("bow_attack");
   expect(canonicalTokenAnimationName("axe_block_low")).toBe("sword_block_low");
@@ -23,7 +23,13 @@ it("removes 84 repeated motions, including tempo copies, but retains meaningful 
 
 it("preserves every removed trajectory and keeps all professions reachable through unique clips",()=>{
   for(const [alias,name] of Object.entries(TOKEN_ANIMATION_ALIASES)) {
-    const old=TOKEN_LEGACY_ANIMATIONS.find(c=>c.name===alias)!, canonical=TOKEN_ANIMATIONS.find(c=>c.name===name)!;
+    const old=TOKEN_LEGACY_ANIMATIONS.find(c=>c.name===alias), canonical=TOKEN_ANIMATIONS.find(c=>c.name===name)!;
+    if (!old) {
+      expect(["forge_work", "forge_craft"]).toContain(alias);
+      expect(name).toBe("anvil_hammer");
+      expect(canonical).toBeDefined();
+      continue;
+    }
     for(let i=0;i<=20;i++) {
       const a=resolveClipPose(old,old.durationMs*i/20), b=resolveClipPose(canonical,canonical.durationMs*i/20);
       for(const bone of new Set([...a.keys(),...b.keys()])) for(const [key,value] of Object.entries({tx:0,ty:0,rotation:0,scaleX:1,scaleY:1})) {
@@ -48,7 +54,7 @@ it("migrates saved references, preserves authored aliases and canonical override
   const project={animationClips:raw.map(c=>c.id===custom.id?custom:c),entities:[{activeAnimationClipId:oldId}],items:[{animationClipId:oldId}],stateMachines:[{states:[{clipId:oldId}]}],editorMeta:{bindings:[{clipId:oldId}],selectedClipIds:[oldId],activeClipId:oldId,note:oldId}} as unknown as Project;
   const remapped=deduplicateTokenProjectAnimations(project);
   expect(remapped[oldId]).toBe(newId);
-  expect(project.animationClips).toHaveLength(84);
+  expect(project.animationClips).toHaveLength(111);
   expect(project.animationClips.find(c=>c.id===custom.id)).toEqual(custom);
   expect(project.entities[0].activeAnimationClipId).toBe(newId);
   expect(project.items[0].animationClipId).toBe(newId);
@@ -82,7 +88,7 @@ it.skipIf(!process.env.CHIBI_VALIDATE_PACKAGE)("ships only canonical clips and v
   expect(JSON.parse(readFileSync(resolve(folder,"animation-aliases.json"),"utf8"))).toEqual(TOKEN_ANIMATION_ALIASES);
   const project=JSON.parse(readFileSync(resolve(folder,"asset-composer-project.json"),"utf8")) as Project;
   const chibi=project.animationClips.filter(c=>c.skeletonFamily==="chibi_token_v1");
-  expect(chibi).toHaveLength(83*4);
+  expect(chibi).toHaveLength(110*4);
   expect(chibi.every(c=>!TOKEN_ANIMATION_ALIASES[c.name])).toBe(true);
   const ids=new Set(project.animationClips.map(c=>c.id));
   for(const e of project.entities) if(e.activeAnimationClipId) expect(ids.has(e.activeAnimationClipId),e.name).toBe(true);

@@ -1560,7 +1560,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:iron_axe_attack_split"
     ]
   },
   {
@@ -1652,7 +1653,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:crescent_axe_attack_arc"
     ]
   },
   {
@@ -1744,7 +1746,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:pick_axe_attack_pierce"
     ]
   },
   {
@@ -1836,7 +1839,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:axe_attack_cleave"
     ]
   },
   {
@@ -1928,7 +1932,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:axe_attack_hook"
     ]
   },
   {
@@ -2020,7 +2025,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:executioner_axe_attack_drop"
     ]
   },
   {
@@ -2112,7 +2118,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:northern_axe_attack_backhand"
     ]
   },
   {
@@ -2204,7 +2211,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_fantasy"
+      "axes_fantasy",
+      "token-weapon-animation:black_axe_attack_cross"
     ]
   },
   {
@@ -2296,7 +2304,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:axe_attack_overhead"
     ]
   },
   {
@@ -2388,7 +2397,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:poleaxe_attack_drive"
     ]
   },
   {
@@ -2480,7 +2490,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:sun_axe_attack_lift"
     ]
   },
   {
@@ -2572,7 +2583,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:moon_axe_attack_sweep"
     ]
   },
   {
@@ -2664,7 +2676,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:orc_axe_attack_drag"
     ]
   },
   {
@@ -2756,7 +2769,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:tribal_axe_attack_snap"
     ]
   },
   {
@@ -2848,7 +2862,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:rune_axe_attack_feint"
     ]
   },
   {
@@ -2940,7 +2955,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "axes_more_fantasy"
+      "axes_more_fantasy",
+      "token-weapon-animation:royal_axe_attack_turn"
     ]
   },
   {
@@ -8184,7 +8200,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:shortsword_attack_cut"
     ]
   },
   {
@@ -8276,7 +8293,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:sword_attack_overhead"
     ]
   },
   {
@@ -8368,7 +8386,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:heavy_sword_attack_hew"
     ]
   },
   {
@@ -8460,7 +8479,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:sword_attack_diagonal"
     ]
   },
   {
@@ -8552,7 +8572,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:sword_attack_thrust"
     ]
   },
   {
@@ -8644,7 +8665,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:falchion_attack_draw"
     ]
   },
   {
@@ -8736,7 +8758,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:sword_attack_rising"
     ]
   },
   {
@@ -8828,7 +8851,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "swords_fantasy"
+      "swords_fantasy",
+      "token-weapon-animation:runeblade_attack_reverse"
     ]
   },
   {
@@ -19962,7 +19986,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "weapons"
+      "weapons",
+      "token-weapon-animation:bow_attack"
     ]
   },
   {
@@ -20054,7 +20079,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "weapons"
+      "weapons",
+      "token-weapon-animation:spear_attack"
     ]
   },
   {
@@ -20146,7 +20172,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "weapons"
+      "weapons",
+      "token-weapon-animation:iron_sword_attack_slash"
     ]
   },
   {
@@ -20238,7 +20265,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "weapons"
+      "weapons",
+      "token-weapon-animation:great_sword_attack_crash"
     ]
   },
   {
@@ -20330,7 +20358,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "weapons"
+      "weapons",
+      "token-weapon-animation:wood_axe_attack_chop"
     ]
   },
   {
@@ -20422,7 +20451,8 @@
       "чиби",
       "токен",
       "chibi-tokens-v1",
-      "weapons"
+      "weapons",
+      "token-weapon-animation:mace_attack_smash"
     ]
   },
   {
@@ -27967,6 +27997,564 @@
       "токен",
       "chibi-tokens-v1",
       "face_plus"
+    ]
+  },
+  {
+    "id": "token_item_arsenal_halberd_0",
+    "name": "Алебарда",
+    "description": "Чиби-токены v1 · отдельный модуль рисованного атласа",
+    "category": "weapon_main",
+    "compatibility": {
+      "skeletonFamilies": [
+        "chibi_token_v1"
+      ],
+      "species": [],
+      "viewProfiles": [
+        "side_view"
+      ]
+    },
+    "allowedSlots": [
+      "token_main"
+    ],
+    "fitProfile": "standard",
+    "paletteChannels": [],
+    "hasOwnAnimation": false,
+    "animationClipId": null,
+    "anchorRules": {},
+    "svgLayers": [],
+    "coordinateMode": "bone_local",
+    "parts": [
+      {
+        "id": "part_arsenal_halberd_0",
+        "boneId": "token_weapon",
+        "content": {
+          "kind": "composite",
+          "width": 52.16994382022472,
+          "height": 190,
+          "children": [
+            {
+              "content": {
+                "kind": "raster",
+                "assetId": "token_atlas_arsenal_halberd"
+              },
+              "matrix": [
+                2.6189258312020463,
+                0,
+                0,
+                1.0786516853932584,
+                -47.36657303370786,
+                -5.870786516853933
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        "metrics": {
+          "viewBoxX": 0,
+          "viewBoxY": 0,
+          "viewBoxWidth": 52.16994382022472,
+          "viewBoxHeight": 190,
+          "visualMinX": 0,
+          "visualMinY": 0,
+          "visualWidth": 52.16994382022472,
+          "visualHeight": 190
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "preset": "custom"
+        },
+        "localTransform": {
+          "x": 34.116371488764045,
+          "y": -170,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "coordinateMode": "bone_local",
+        "zOffset": 0
+      }
+    ],
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    },
+    "tags": [
+      "чиби",
+      "токен",
+      "chibi-tokens-v1",
+      "arsenal_halberd",
+      "token-weapon-animation:halberd_attack_hook"
+    ]
+  },
+  {
+    "id": "token_item_arsenal_morningstar_0",
+    "name": "Моргенштерн",
+    "description": "Чиби-токены v1 · отдельный модуль рисованного атласа",
+    "category": "weapon_main",
+    "compatibility": {
+      "skeletonFamilies": [
+        "chibi_token_v1"
+      ],
+      "species": [],
+      "viewProfiles": [
+        "side_view"
+      ]
+    },
+    "allowedSlots": [
+      "token_main"
+    ],
+    "fitProfile": "standard",
+    "paletteChannels": [],
+    "hasOwnAnimation": false,
+    "animationClipId": null,
+    "anchorRules": {},
+    "svgLayers": [],
+    "coordinateMode": "bone_local",
+    "parts": [
+      {
+        "id": "part_arsenal_morningstar_0",
+        "boneId": "token_weapon",
+        "content": {
+          "kind": "composite",
+          "width": 56.875,
+          "height": 125,
+          "children": [
+            {
+              "content": {
+                "kind": "raster",
+                "assetId": "token_atlas_arsenal_morningstar"
+              },
+              "matrix": [
+                2.195970695970696,
+                0,
+                0,
+                1.0933333333333333,
+                -34.270833333333336,
+                -5.3125
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        "metrics": {
+          "viewBoxX": 0,
+          "viewBoxY": 0,
+          "viewBoxWidth": 56.875,
+          "viewBoxHeight": 125,
+          "visualMinX": 0,
+          "visualMinY": 0,
+          "visualWidth": 56.875,
+          "visualHeight": 125
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "preset": "custom"
+        },
+        "localTransform": {
+          "x": 26.5625,
+          "y": -105,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "coordinateMode": "bone_local",
+        "zOffset": 0
+      }
+    ],
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    },
+    "tags": [
+      "чиби",
+      "токен",
+      "chibi-tokens-v1",
+      "arsenal_morningstar",
+      "token-weapon-animation:morningstar_attack_crush"
+    ]
+  },
+  {
+    "id": "token_item_arsenal_zweihander_0",
+    "name": "Цвайхендер",
+    "description": "Чиби-токены v1 · отдельный модуль рисованного атласа",
+    "category": "weapon_main",
+    "compatibility": {
+      "skeletonFamilies": [
+        "chibi_token_v1"
+      ],
+      "species": [],
+      "viewProfiles": [
+        "side_view"
+      ]
+    },
+    "allowedSlots": [
+      "token_main"
+    ],
+    "fitProfile": "standard",
+    "paletteChannels": [],
+    "hasOwnAnimation": false,
+    "animationClipId": null,
+    "anchorRules": {},
+    "svgLayers": [],
+    "coordinateMode": "bone_local",
+    "parts": [
+      {
+        "id": "part_arsenal_zweihander_0",
+        "boneId": "token_weapon",
+        "content": {
+          "kind": "composite",
+          "width": 57.82620320855615,
+          "height": 178,
+          "children": [
+            {
+              "content": {
+                "kind": "raster",
+                "assetId": "token_atlas_arsenal_zweihander"
+              },
+              "matrix": [
+                2.1069958847736627,
+                0,
+                0,
+                1.0267379679144386,
+                -32.00668449197861,
+                -1.5467914438502675
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        "metrics": {
+          "viewBoxX": 0,
+          "viewBoxY": 0,
+          "viewBoxWidth": 57.82620320855615,
+          "viewBoxHeight": 178,
+          "visualMinX": 0,
+          "visualMinY": 0,
+          "visualWidth": 57.82620320855615,
+          "visualHeight": 178
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "preset": "custom"
+        },
+        "localTransform": {
+          "x": 26.086898395721924,
+          "y": -158,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "coordinateMode": "bone_local",
+        "zOffset": 0
+      }
+    ],
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    },
+    "tags": [
+      "чиби",
+      "токен",
+      "chibi-tokens-v1",
+      "arsenal_zweihander",
+      "token-weapon-animation:zweihander_attack_sweep"
+    ]
+  },
+  {
+    "id": "token_item_arsenal_estoc_0",
+    "name": "Эсток",
+    "description": "Чиби-токены v1 · отдельный модуль рисованного атласа",
+    "category": "weapon_main",
+    "compatibility": {
+      "skeletonFamilies": [
+        "chibi_token_v1"
+      ],
+      "species": [],
+      "viewProfiles": [
+        "side_view"
+      ]
+    },
+    "allowedSlots": [
+      "token_main"
+    ],
+    "fitProfile": "standard",
+    "paletteChannels": [],
+    "hasOwnAnimation": false,
+    "animationClipId": null,
+    "anchorRules": {},
+    "svgLayers": [],
+    "coordinateMode": "bone_local",
+    "parts": [
+      {
+        "id": "part_arsenal_estoc_0",
+        "boneId": "token_weapon",
+        "content": {
+          "kind": "composite",
+          "width": 30.148619957537154,
+          "height": 142,
+          "children": [
+            {
+              "content": {
+                "kind": "raster",
+                "assetId": "token_atlas_arsenal_estoc"
+              },
+              "matrix": [
+                3.4133333333333336,
+                0,
+                0,
+                1.0870488322717622,
+                -36.379334748761494,
+                -5.6277423920736025
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        "metrics": {
+          "viewBoxX": 0,
+          "viewBoxY": 0,
+          "viewBoxWidth": 30.148619957537154,
+          "viewBoxHeight": 142,
+          "visualMinX": 0,
+          "visualMinY": 0,
+          "visualWidth": 30.148619957537154,
+          "visualHeight": 142
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "preset": "custom"
+        },
+        "localTransform": {
+          "x": 39.925690021231425,
+          "y": -122,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "coordinateMode": "bone_local",
+        "zOffset": 0
+      }
+    ],
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    },
+    "tags": [
+      "чиби",
+      "токен",
+      "chibi-tokens-v1",
+      "arsenal_estoc",
+      "token-weapon-animation:estoc_attack_lunge"
+    ]
+  },
+  {
+    "id": "token_item_arsenal_yatagan_0",
+    "name": "Ятаган",
+    "description": "Чиби-токены v1 · отдельный модуль рисованного атласа",
+    "category": "weapon_main",
+    "compatibility": {
+      "skeletonFamilies": [
+        "chibi_token_v1"
+      ],
+      "species": [],
+      "viewProfiles": [
+        "side_view"
+      ]
+    },
+    "allowedSlots": [
+      "token_main"
+    ],
+    "fitProfile": "standard",
+    "paletteChannels": [],
+    "hasOwnAnimation": false,
+    "animationClipId": null,
+    "anchorRules": {},
+    "svgLayers": [],
+    "coordinateMode": "bone_local",
+    "parts": [
+      {
+        "id": "part_arsenal_yatagan_0",
+        "boneId": "token_weapon",
+        "content": {
+          "kind": "composite",
+          "width": 23.850415512465375,
+          "height": 120,
+          "children": [
+            {
+              "content": {
+                "kind": "raster",
+                "assetId": "token_atlas_arsenal_yatagan"
+              },
+              "matrix": [
+                3.56794425087108,
+                0,
+                0,
+                1.0637119113573408,
+                -33.57340720221607,
+                -3.407202216066482
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        "metrics": {
+          "viewBoxX": 0,
+          "viewBoxY": 0,
+          "viewBoxWidth": 23.850415512465375,
+          "viewBoxHeight": 120,
+          "visualMinX": 0,
+          "visualMinY": 0,
+          "visualWidth": 23.850415512465375,
+          "visualHeight": 120
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "preset": "custom"
+        },
+        "localTransform": {
+          "x": 46.9385595567867,
+          "y": -100,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "coordinateMode": "bone_local",
+        "zOffset": 0
+      }
+    ],
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    },
+    "tags": [
+      "чиби",
+      "токен",
+      "chibi-tokens-v1",
+      "arsenal_yatagan",
+      "token-weapon-animation:yatagan_attack_drawcut"
+    ]
+  },
+  {
+    "id": "token_item_arsenal_flamberge_0",
+    "name": "Фламберг",
+    "description": "Чиби-токены v1 · отдельный модуль рисованного атласа",
+    "category": "weapon_main",
+    "compatibility": {
+      "skeletonFamilies": [
+        "chibi_token_v1"
+      ],
+      "species": [],
+      "viewProfiles": [
+        "side_view"
+      ]
+    },
+    "allowedSlots": [
+      "token_main"
+    ],
+    "fitProfile": "standard",
+    "paletteChannels": [],
+    "hasOwnAnimation": false,
+    "animationClipId": null,
+    "anchorRules": {},
+    "svgLayers": [],
+    "coordinateMode": "bone_local",
+    "parts": [
+      {
+        "id": "part_arsenal_flamberge_0",
+        "boneId": "token_weapon",
+        "content": {
+          "kind": "composite",
+          "width": 41.99790794979079,
+          "height": 165,
+          "children": [
+            {
+              "content": {
+                "kind": "raster",
+                "assetId": "token_atlas_arsenal_flamberge"
+              },
+              "matrix": [
+                2.8054794520547945,
+                0,
+                0,
+                1.0711297071129706,
+                -37.97071129707113,
+                -4.947698744769874
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        "metrics": {
+          "viewBoxX": 0,
+          "viewBoxY": 0,
+          "viewBoxWidth": 41.99790794979079,
+          "viewBoxHeight": 165,
+          "visualMinX": 0,
+          "visualMinY": 0,
+          "visualWidth": 41.99790794979079,
+          "visualHeight": 165
+        },
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "preset": "custom"
+        },
+        "localTransform": {
+          "x": 34.0010460251046,
+          "y": -145,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "coordinateMode": "bone_local",
+        "zOffset": 0
+      }
+    ],
+    "licenseMeta": {
+      "source": "Chibi Tokens v1 · generated with built-in imagegen using user supplied style references",
+      "author": "AI generation for this project",
+      "licenseType": "proprietary",
+      "aiGenerated": true,
+      "commercialUseAllowed": true,
+      "purchaseRef": null,
+      "derivativePolicy": "Generated pack; reference ownership and applicable generation terms remain with the user. Not represented as CC0."
+    },
+    "tags": [
+      "чиби",
+      "токен",
+      "chibi-tokens-v1",
+      "arsenal_flamberge",
+      "token-weapon-animation:flamberge_attack_cross"
     ]
   },
   {

@@ -12,7 +12,7 @@ for pending_name, destination in [('.animations-dedup.pending','animations.json'
         pending.replace(pack / destination)
         if destination == 'animations.json':
             (pack / 'combat-v2/animations.json').write_bytes((pack / destination).read_bytes())
-for prefix, destination in [('modules', 'modules.json'), ('fantasy-items', 'fantasy-items.json'), ('token-items','token-items.json'), ('weapon-orientation','weapon-orientation.json')]:
+for prefix, destination in [('modules', 'modules.json'), ('fantasy-items', 'fantasy-items.json'), ('token-items','token-items.json'), ('weapon-orientation','weapon-orientation.json'), ('weapon-animations','weapon-animations.json')]:
     pending = sorted(pack.glob(f'.{prefix}-*.pending'), key=lambda p: p.stat().st_mtime)
     if pending:
         pending[-1].replace(pack / destination)
@@ -79,7 +79,7 @@ project_next.replace(project_file)
 temporary = pack / 'chibi-tokens-v1.next.zip'
 with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
     for file in sorted(pack.rglob('*')):
-        if file.is_file() and file.suffix.lower() in {'.png', '.json', '.svg', '.md', '.txt', '.webp'}:
+        if file.is_file() and file.suffix.lower() in {'.png', '.json', '.svg', '.md', '.txt', '.webp', '.gif'}:
             # Historical review evidence stays on disk; game downloads contain
             # one motion per canonical name, rather than deprecated sprite copies.
             clip_stem = file.stem.split('__')[-1]

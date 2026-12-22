@@ -9,6 +9,12 @@ export interface TokenWeaponArt {
   string?: readonly [number, number];
 }
 export const TOKEN_WEAPON_ART: Record<string, TokenWeaponArt> = {
+  arsenal_halberd_0: { kind:"axe", grip:[.4003,.78], edge:[.9,.22] },
+  arsenal_morningstar_0: { kind:"balanced", grip:[.5,.82] },
+  arsenal_zweihander_0: { kind:"balanced", grip:[.5,.85] },
+  arsenal_estoc_0: { kind:"point", grip:[.5,.85] },
+  arsenal_yatagan_0: { kind:"blade", grip:[.338,.85], edge:[.8,.3] },
+  arsenal_flamberge_0: { kind:"balanced", grip:[.5,.85] },
   weapons_0: { kind:"bow", grip:[.15,.5], string:[.94,.5] },
   weapons_1: { kind:"point", grip:[.5,.8] },
   weapons_2: { kind:"balanced", grip:[.5,.82] },

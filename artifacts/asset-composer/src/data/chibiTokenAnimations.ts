@@ -1,7 +1,7 @@
 import type { AnimationClip, BoneTransform } from "@/domain/types";
 import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
 import { deduplicateAnimations } from "../lib/animationDuplicates";
-import { createTokenWeaponCombat, TOKEN_WEAPON_COMBAT } from "./chibiWeaponCombat";
+import { createTokenWeaponCombat, TOKEN_WEAPON_COMBAT, TOKEN_WEAPON_ANIMATIONS } from "./chibiWeaponCombat";
 import { tokenNockedArrowPose } from "./chibiWeaponArt";
 
 type Pose = Partial<BoneTransform>;
@@ -150,6 +150,10 @@ const sharedLabels: Record<string,string> = {
 export const TOKEN_ANIMATIONS = deduplicated.unique.map(c=>({...c,label:sharedLabels[c.name]??c.label}));
 export const TOKEN_ANIMATION_ALIASES: Record<string, string> = { ...deduplicated.aliases, forge_work: "anvil_hammer", forge_craft: "anvil_hammer" };
 export const canonicalTokenAnimationName = (name: string) => TOKEN_ANIMATION_ALIASES[name] ?? name;
+export function tokenWeaponAnimationName(itemId: string): string | null {
+  const name = TOKEN_WEAPON_ANIMATIONS[itemId.replace(/^token_item_/, "")];
+  return name ? canonicalTokenAnimationName(name) : null;
+}
 export const tokenAnimationTaskMatches = (name: string, task: string) =>
   [name, ...Object.keys(TOKEN_ANIMATION_ALIASES).filter(alias => TOKEN_ANIMATION_ALIASES[alias] === name)].some(n => tokenTaskMatches(n, task));
 

@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { TOKEN_ANIMATIONS, canonicalTokenAnimationName, tokenAnimationTaskMatches as tokenTaskMatches } from "@/data/chibiTokenAnimations";
+import { TOKEN_ANIMATIONS, canonicalTokenAnimationName, tokenWeaponAnimationName, tokenAnimationTaskMatches as tokenTaskMatches } from "@/data/chibiTokenAnimations";
 import { TOKEN_TASKS, tokenAction } from "@/data/chibiWorkAnimations";
 import { TOKEN_AGES, tokenAgeAllowsBeard, type TokenAge } from "@/lib/chibiAge";
 import { DEFAULT_TOKEN_FIT, TOKEN_MODULES, TOKEN_PACK_PATH, TOKEN_SKINS, addTokenToProject, loadTokenAssets, tokenClips, tokenEntity, tokenItems, tokenPreviewAssets, tokenTemplate, tokenFitFromOverride, type TokenFit } from "@/data/chibiTokenPack";
@@ -107,6 +107,11 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
     setSelected(old => ({ ...old, token_headshape: old.token_headshape ? `heads_${value * 4 + Number(old.token_headshape.split("_").at(-1)) % 4}` : "" }));
   }
   function chooseModule(slot: string, value: string) {
+    const weaponAnimation = tokenWeaponAnimationName(value);
+    if (slot === "token_main" && weaponAnimation) {
+      if (!tokenTaskMatches(weaponAnimation, task)) setTask("military");
+      chooseClip(weaponAnimation);
+    }
     setSelected(old => {
       const next = { ...old, [slot]: value };
       if (slot === "token_main" && isTokenTwoHanded(`token_item_${value}`)) next.token_off = "";
@@ -166,6 +171,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       <label className="token-preview-zoom">Масштаб просмотра · {Math.round(zoom * 100)} %<input aria-label="Масштаб просмотра" type="range" min={.5} max={2} step={.05} value={zoom} onChange={e => setZoom(Number(e.target.value))} /></label>
       <label className="field-label">Группа действий<select value={task} onChange={e => { const value = e.target.value; setTask(value); if (!tokenTaskMatches(clipName, value)) chooseClip(TOKEN_ANIMATIONS.find(c => tokenTaskMatches(c.name, value))!.name); }}>{TOKEN_TASKS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}</select></label>
       <VariantPicker label="Анимация" value={clipName} onChange={chooseClip} options={TOKEN_ANIMATIONS.filter(c => tokenTaskMatches(c.name, task)).map(c => ({ value: c.name, label: c.label ?? c.name }))} />
+      {!!tokenWeaponAnimationName(selected.token_main ?? "") && <button type="button" className="action-secondary" onClick={() => { setTask("military"); chooseClip(tokenWeaponAnimationName(selected.token_main)!); }}>Удар выбранным оружием</button>}
       <p className="context-note">{suggestions.length ? `Подходящие предметы: ${suggestions.join(", ")}. Выберите их справа вручную.` : "Действие работает без предметов."} Выбор анимации ничего не надевает и не добавляет.</p>
       <button type="button" className="action-secondary" onClick={undress}>Снять одежду и предметы</button>
       <label className="field-label">Эмоция<select value={face.emotion} onChange={e => setFace(old => ({ ...old, emotion: e.target.value as typeof face.emotion }))}>{TOKEN_EMOTIONS.map(e => <option key={e.value} value={e.value}>{e.label}</option>)}</select></label>

@@ -1,6 +1,7 @@
 import { compactProjectAssets } from "./projectAssets";
 import { databaseReady,databaseEntries,databaseLast,saveDatabaseSession,clearSessionDatabase,initializeSessionDatabase } from "./sessionDatabase";
 import { parseProjectSnapshot } from "@/lib/projectValidation";
+import { validateProjectInBackground } from "./projectValidationJob";
 import type { AttachmentOverride, Item, Project, Template } from "@/domain/types";
 import {
   normalizeLegacySharedLimbAssignments,
@@ -317,17 +318,26 @@ export function getLastProjectSnapshotName(): string | null {
 }
 
 export async function saveLastProjectSnapshot(project: unknown, folderPath?: string): Promise<boolean> {
-  if(databaseReady()){
-    const normalized=normalizeSessionSnapshot(compactProjectAssets(project as Project),"database-save");
-    if(!normalized)return false;
-    try { await saveDatabaseSession(normalized,folderPath); return true; }
-    catch (error) { reportPersistenceError(error); return false; }
-  }
-  if (typeof window === "undefined") return false;
-  const result = normalizeSessionSnapshot(project, "save-last-project");
-  if (!result) {
+  const started = performance.now();
+  const finish = () => typeof window !== "undefined" && window.dispatchEvent(new CustomEvent("editor-diagnostic", { detail: {
+    type: "save-duration", duration: Math.round(performance.now() - started),
+  } }));
+  let normalized: Project;
+  try {
+    normalized = sanitizeProjectForSession(await validateProjectInBackground(compactProjectAssets(project as Project)));
+  } catch (error) {
+    reportPersistenceError(error);
+    finish();
     return false;
   }
+  if(databaseReady()){
+    try { await saveDatabaseSession(normalized,folderPath); return true; }
+    catch (error) { reportPersistenceError(error); return false; }
+    finally { finish(); }
+  }
+  if (typeof window === "undefined") return false;
+  const result = normalized;
+  finish();
 
   try {
     window.localStorage.setItem(LAST_PROJECT_KEY, JSON.stringify(result));

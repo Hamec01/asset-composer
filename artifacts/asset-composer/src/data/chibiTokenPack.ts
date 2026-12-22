@@ -3,7 +3,7 @@ import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategor
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
 import { tokenModuleSex } from "@/lib/chibiGender";
 import { tokenAgeAllowsBeard, type TokenAge } from "@/lib/chibiAge";
-import { TOKEN_ANIMATIONS, TOKEN_LEGACY_ANIMATIONS, TOKEN_ANIMATION_ALIASES, canonicalTokenAnimationName } from "./chibiTokenAnimations";
+import { TOKEN_ANIMATIONS, TOKEN_LEGACY_ANIMATIONS, TOKEN_ANIMATION_ALIASES, canonicalTokenAnimationName, tokenWeaponAnimationName } from "./chibiTokenAnimations";
 import { animationMotionSignature } from "@/lib/animationDuplicates";
 import { tokenDefaultBeardFit, automaticTokenBeardOverride } from "./chibiBeardFits";
 import { TOKEN_WEAPON_ART, TOKEN_BOW_METRICS, tokenWeaponArtMirrored } from "./chibiWeaponArt";
@@ -59,6 +59,20 @@ export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((nam
   id: `${g.atlas}_${index}`, name, atlas: g.atlas, index, slot: g.slot, bone: g.bone, category: g.category,
   width: g.width, height: g.height, x: g.x ?? 0, y: g.y ?? 0,
 })));
+// Each arsenal sprite has its own atlas and motion. Keep painted proportions.
+for (const [atlas, name, height] of [
+  ["arsenal_halberd", "Алебарда", 190],
+  ["arsenal_morningstar", "Моргенштерн", 125],
+  ["arsenal_zweihander", "Цвайхендер", 178],
+  ["arsenal_estoc", "Эсток", 142],
+  ["arsenal_yatagan", "Ятаган", 120],
+  ["arsenal_flamberge", "Фламберг", 165],
+] as const) {
+  const [, , w, h] = atlasData[atlas].rects[0], width = height * w / h;
+  const art = TOKEN_WEAPON_ART[`${atlas}_0`];
+  TOKEN_MODULES.push({ id: `${atlas}_0`, name, atlas, index: 0, slot: "token_main", bone: "token_weapon",
+    category: "weapon_main", width, height, x: 55 + (.5 - art.grip[0]) * width, y: 20 - height / 2 });
+}
 for (const [index, name, slot, w, h, x, y] of [
   [8, "Нос крючком", "token_nose", 14, 20, 14, -46], [9, "Прямой нос", "token_nose", 14, 20, 14, -46],
   [10, "Улыбка", "token_mouth", 28, 8, 12, -29], [11, "Открытый рот", "token_mouth", 15, 16, 12, -29],
@@ -238,7 +252,9 @@ export function tokenItems(): Item[] {
     parts: [{ id: `part_${m.id}`, boneId: m.bone, content: tokenRegion(m.atlas, m.index, m.width, m.height, m.mirror),
       metrics: { viewBoxX: 0, viewBoxY: 0, viewBoxWidth: m.width, viewBoxHeight: m.height, visualMinX: 0, visualMinY: 0, visualWidth: m.width, visualHeight: m.height },
       pivot: { x: 0, y: 0, preset: "custom" }, localTransform: { x: m.x - m.width / 2, y: m.y - m.height / 2, rotation: 0, scaleX: 1, scaleY: 1 }, coordinateMode: "bone_local", zOffset: 0 }],
-    licenseMeta: { ...TOKEN_LICENSE }, tags: ["чиби", "токен", "chibi-tokens-v1", m.atlas, ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
+    licenseMeta: { ...TOKEN_LICENSE }, tags: ["чиби", "токен", "chibi-tokens-v1", m.atlas,
+      ...(tokenWeaponAnimationName(m.id) ? [`token-weapon-animation:${tokenWeaponAnimationName(m.id)}`] : []),
+      ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
   }));
 }
 export function tokenClips(templateId: string, includeLegacyAliases = false): AnimationClip[] {
@@ -255,7 +271,7 @@ export function tokenFitFromOverride(m: TokenModule, o: Partial<AttachmentOverri
   const a = f.rotation * Math.PI / 180, cx = m.x * f.scaleX, cy = m.y * f.scaleY;
   return { ...f, x: (o.offsetX ?? 0) + cx * Math.cos(a) - cy * Math.sin(a) - m.x, y: (o.offsetY ?? 0) + cx * Math.sin(a) + cy * Math.cos(a) - m.y };
 }
-export function tokenEntity(name: string, skin: number, selected: Record<string, string>, clipName = "idle", fits: Record<string, TokenFit> = {}, sex: "male" | "female" = tokenModuleSex(selected.token_hair) ?? "male", age: TokenAge = "adult"): Entity {
+export function tokenEntity(name: string, skin: number, selected: Record<string, string>, clipName = tokenWeaponAnimationName(selected.token_main ?? "") ?? "idle", fits: Record<string, TokenFit> = {}, sex: "male" | "female" = tokenModuleSex(selected.token_hair) ?? "male", age: TokenAge = "adult"): Entity {
   const t = tokenTemplate(skin), now = Date.now();
   return { id: crypto.randomUUID(), name, entityType: "character", templateId: t.id, styleSetId: "dark_fantasy", species: "",
     palette: t.paletteTokens, slots: enforceTokenEquipment(t.slots.map(s => { const m = s.id === "token_beard" && !tokenAgeAllowsBeard(age) ? undefined : TOKEN_MODULES.find(m => m.id === selected[s.id]); return { slotId: s.id, itemId: m ? `token_item_${m.id}` : null, paletteOverride: {}, attachmentOverride: m && fits[s.id] ? {...tokenFitOverride(m, fits[s.id]),...(s.id==="token_beard"?{tokenFitMode:"manual" as const}:{})} : m && s.id==="token_beard" ? {...tokenFitOverride(m,tokenDefaultBeardFit(m.id,selected.token_headshape)??DEFAULT_TOKEN_FIT),tokenFitMode:"auto" as const} : {} }; }), "token_main"),

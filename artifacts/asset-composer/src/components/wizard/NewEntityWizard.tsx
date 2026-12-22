@@ -66,11 +66,11 @@ export function NewEntityWizard() {
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-foreground">
             {step === "type" && "Choose Entity Type"}
-            {step === "template" && "Телосложение"}
+            {step === "template" && "Выберите персонажа"}
             {step === "name" && "Имя персонажа"}
           </DialogTitle>
           <DialogDescription className="sr-only">
-            Выберите телосложение и имя. Внешность и экипировку можно настроить после создания.
+            Выберите чиби или телосложение обычного персонажа. Внешность и экипировку можно настроить после создания.
           </DialogDescription>
         </DialogHeader>
 
@@ -97,6 +97,22 @@ export function NewEntityWizard() {
         {/* Step 2: Template */}
         {step === "template" && (
           <div className="space-y-3">
+            <button
+              type="button"
+              data-testid="wizard-chibi"
+              onClick={() => {
+                handleClose();
+                useWorkbench.setState({ chibiPackOpen: true });
+              }}
+              className="flex w-full items-center gap-4 rounded-lg border border-primary/60 bg-accent/40 p-3 text-left hover:bg-accent transition-colors"
+            >
+              <User className="w-12 h-12 flex-shrink-0 text-primary" />
+              <div>
+                <p className="text-sm font-medium text-foreground">Чиби</p>
+                <p className="text-xs text-muted-foreground">Выбрать внешность, одежду, оружие и анимации</p>
+              </div>
+            </button>
+            <p className="text-xs text-muted-foreground">Обычный персонаж · телосложение</p>
             {compatibleTemplates.length === 0 && (
               <p className="text-sm text-muted-foreground">Пока нет основ для этого типа объекта.</p>
             )}

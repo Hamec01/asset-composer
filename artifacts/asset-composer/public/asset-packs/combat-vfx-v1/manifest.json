@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "combat-vfx-v1",
+  "name": "THE END · Эффекты умений",
+  "status": "art-candidate",
+  "generator": "procedural (Pillow), engine/scripts via make_vfx_pack.py",
+  "assets": [
+    {
+      "id": "vfx_fire_bolt",
+      "name": "Огненная стрела · полёт",
+      "group": "vfx",
+      "file": "vfx_fire_bolt.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 6,
+      "fps": 14,
+      "loop": true,
+      "pivot": [
+        64.0,
+        64.0
+      ],
+      "worldWidth": 1.6,
+      "facing": "right"
+    },
+    {
+      "id": "vfx_fire_impact",
+      "name": "Огненная стрела · взрыв",
+      "group": "vfx",
+      "file": "vfx_fire_impact.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 8,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        64.0,
+        64.0
+      ],
+      "worldWidth": 2.4,
+      "facing": "right"
+    },
+    {
+      "id": "vfx_quake",
+      "name": "Разлом земли",
+      "group": "vfx",
+      "file": "vfx_quake.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 8,
+      "fps": 14,
+      "loop": false,
+      "pivot": [
+        64.0,
+        64.0
+      ],
+      "worldWidth": 4.0,
+      "facing": "right"
+    },
+    {
+      "id": "vfx_slash",
+      "name": "Рассекающий удар",
+      "group": "vfx",
+      "file": "vfx_slash.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        64.0,
+        64.0
+      ],
+      "worldWidth": 3.2,
+      "facing": "right"
+    },
+    {
+      "id": "vfx_dash",
+      "name": "Рывок · след",
+      "group": "vfx",
+      "file": "vfx_dash.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 6,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        64.0,
+        64.0
+      ],
+      "worldWidth": 2.4,
+      "facing": "right"
+    }
+  ],
+  "files": {
+    "vfx_fire_bolt.png": "f53129374e661cf707581cf0c700244ed692bef7cb21b8a765ad6f37685027b6",
+    "vfx_fire_impact.png": "1ce9261b503d2a6c058356ad28a98e016dd0b70d95b4b843d298805a1e660ba6",
+    "vfx_quake.png": "3d8e2790936e4458c298c4203672d3ba580608c430cb1a692662f18ebc20cc50",
+    "vfx_slash.png": "7024a975a9e2d901f30b720015257d7d5b303a826f9e032d0f7965bd63ee7039",
+    "vfx_dash.png": "09112637c13be4154f630459fa30168ae676de43d22ed84136601e60ea2650eb"
+  },
+  "notes": [
+    "Effects face right; the engine rotates them along the cast direction.",
+    "Art candidate: compare with painted chibi/buildings before accepting final style."
+  ]
+}

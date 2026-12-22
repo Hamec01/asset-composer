@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "atlasSize": [
+    1536,
+    1024
+  ],
+  "frameSize": [
+    512,
+    512
+  ],
+  "modules": [
+    {
+      "buildingId": "blacksmith_house",
+      "name": "Кузнечные меха",
+      "file": "work-2026-10-19/blacksmith_house.png",
+      "durationMs": 1200,
+      "worldWidth": 430,
+      "offset": [
+        540,
+        60
+      ],
+      "jobs": [
+        "blacksmith"
+      ],
+      "tasks": [
+        "forge_work"
+      ],
+      "maxWorkDistance": 32,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "idleFrame": 0,
+      "workFrames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4.166666666666667,
+      "loop": true
+    },
+    {
+      "buildingId": "fishing_spot",
+      "name": "Подъём рыболовной сети",
+      "file": "work-2026-10-19/fishing_spot.png",
+      "durationMs": 2400,
+      "worldWidth": 500,
+      "offset": [
+        430,
+        40
+      ],
+      "jobs": [
+        "fisherman"
+      ],
+      "tasks": [
+        "fish"
+      ],
+      "maxWorkDistance": 32,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "idleFrame": 0,
+      "workFrames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 2.0833333333333335,
+      "loop": true
+    },
+    {
+      "buildingId": "stone_quarry",
+      "name": "Каменный подъёмник",
+      "file": "work-2026-10-19/stone_quarry.png",
+      "durationMs": 2800,
+      "worldWidth": 510,
+      "offset": [
+        530,
+        65
+      ],
+      "jobs": [
+        "quarryman"
+      ],
+      "tasks": [
+        "mine_stone"
+      ],
+      "maxWorkDistance": 32,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "idleFrame": 0,
+      "workFrames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 1.7857142857142858,
+      "loop": true
+    },
+    {
+      "buildingId": "ore_pit",
+      "name": "Рудный ворот",
+      "file": "work-2026-10-19/ore_pit.png",
+      "durationMs": 2200,
+      "worldWidth": 450,
+      "offset": [
+        510,
+        55
+      ],
+      "jobs": [
+        "miner"
+      ],
+      "tasks": [
+        "mine_ore"
+      ],
+      "maxWorkDistance": 32,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "idleFrame": 0,
+      "workFrames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 2.272727272727273,
+      "loop": true
+    },
+    {
+      "buildingId": "craft_workshop",
+      "name": "Лучковое сверло",
+      "file": "work-2026-10-19/craft_workshop.png",
+      "durationMs": 1000,
+      "worldWidth": 450,
+      "offset": [
+        450,
+        70
+      ],
+      "jobs": [
+        "craftsman"
+      ],
+      "tasks": [
+        "craft"
+      ],
+      "maxWorkDistance": 32,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "idleFrame": 0,
+      "workFrames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5.0,
+      "loop": true
+    },
+    {
+      "buildingId": "threshing_floor",
+      "name": "Обмолот цепом",
+      "file": "work-2026-10-19/threshing_floor.png",
+      "durationMs": 1500,
+      "worldWidth": 500,
+      "offset": [
+        410,
+        70
+      ],
+      "jobs": [
+        "farmer"
+      ],
+      "tasks": [
+        "thresh"
+      ],
+      "maxWorkDistance": 32,
+      "frames": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "idleFrame": 0,
+      "workFrames": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 3.3333333333333335,
+      "loop": true
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Layers, Home, LibraryBig, BookOpen, Settings, UserRound, Sword, Trees, Paintbrush } from "lucide-react";
+import { Layers, Home, LibraryBig, BookOpen, Settings, UserRound, Sword, Trees, Paintbrush, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useStore } from "@/store";
@@ -23,10 +23,21 @@ import { loadSettlementBuildings } from "@/data/settlementBuildings";
 import { loadSettlementUpgrades } from "@/data/settlementUpgrades";
 import { loadSettlementLayers } from "@/data/settlementLayers";
 import { loadMetallurgyPack } from "@/data/metallurgyPack";
+import { loadTerrainPack } from "@/data/terrainPack";
+import { loadNatureBrush, loadNatureExpansion } from "@/data/natureExpansion";
+import { loadFantasyVillage } from "@/data/fantasyVillage";
 import { studioCommit } from "@/lib/studioActions";
 
 export function WorkbenchShell({ children, dashboard = false }: { children: ReactNode; dashboard?: boolean }) {
   const ui = useWorkbench();
+  const [navCollapsed, setNavCollapsed] = useState(() => {
+    try { return localStorage.getItem("asset-composer-nav-collapsed") === "true"; }
+    catch { return false; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("asset-composer-nav-collapsed", String(navCollapsed)); }
+    catch { /* Navigation remains usable when browser storage is unavailable. */ }
+  }, [navCollapsed]);
   const project = useStore(s => s.project), editor = useStore(s => s.editor);
   const [settingsError, setSettingsError] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
@@ -36,6 +47,11 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   const [metallurgyBusy,setMetallurgyBusy]=useState(false);
   const [buildingsBusy,setBuildingsBusy]=useState(false);
   const [buildingReview,setBuildingReview]=useState(false);
+  const [terrainBusy,setTerrainBusy]=useState(false);
+  const [natureBusy,setNatureBusy]=useState(false);
+  const [natureBrushBusy, setNatureBrushBusy] = useState(false);
+  const [villageBusy,setVillageBusy]=useState(false);
+  const [terrainReview,setTerrainReview]=useState(false);
   const [forestryPeopleBusy,setForestryPeopleBusy]=useState(false);
   const [settlementBusy,setSettlementBusy]=useState(false);
   const [settlementUpgradesBusy,setSettlementUpgradesBusy]=useState(false);
@@ -55,20 +71,69 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     { id: "character", name: "Персонажи", icon: UserRound }, { id: "equipment", name: "Экипировка", icon: Sword },
     { id: "environment", name: "Окружение", icon: Trees }, { id: "artwork", name: "Рисунки", icon: Paintbrush },
   ];
+  async function importNatureBrush() {
+    setNatureBrushBusy(true);
+    try {
+      studioCommit("Добавить природу для кистей", await loadNatureBrush());
+      showLibrary("environment");
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Не удалось загрузить природу для кистей");
+    } finally {
+      setNatureBrushBusy(false);
+    }
+  }
   return <TooltipProvider delayDuration={300}><div className="workbench-shell">
-    <aside className="global-nav" aria-label="Основная навигация">
+    <aside className={`global-nav ${navCollapsed ? "is-collapsed" : "is-expanded"}`} aria-label="Основная навигация">
+      <button
+        type="button"
+        className="nav-toggle"
+        aria-label={navCollapsed ? "Развернуть меню" : "Свернуть меню"}
+        title={navCollapsed ? "Развернуть меню" : "Свернуть меню"}
+        aria-expanded={!navCollapsed}
+        onClick={() => setNavCollapsed(value => !value)}
+      >
+        {navCollapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
+        <span>Свернуть меню</span>
+      </button>
       <div className="brand"><Layers size={24} /><span>Asset<span>Composer</span></span></div>
         <nav>
+        <details className="chibi-nav" open>
+          <summary><UserRound size={18}/><span>Чиби</span></summary>
+          <details><summary><Trees size={18}/><span>Окружение</span></summary>
+            <button onClick={() => showLibrary('environment')}><LibraryBig size={18}/><span>Объекты окружения</span></button>
+            <details><summary>Природа и ландшафт</summary>
+          <button disabled={natureBrushBusy} title="32 дерева, 8 кустов, 20 горных массивов и 12 декораций" onClick={importNatureBrush}>
+            <Trees size={18}/><span>{natureBrushBusy ? "Загрузка природы…" : "Природа для кистей · 72"}</span>
+          </button>
+          <button disabled={natureBusy} title="18 деревьев, 12 кустов, 20 объектов окружения и 10 горных массивов" onClick={async()=>{setNatureBusy(true);try{const edit=await loadNatureExpansion();studioCommit('Добавить природу · 60 объектов',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить природу');}finally{setNatureBusy(false);}}}><Trees size={18}/><span>{natureBusy?'Загрузка природы…':'Природа · 60'}</span></button>
+          <button disabled={terrainBusy} title="Добавить поверхности, берега, реки, холмы и горы" onClick={async()=>{setTerrainBusy(true);try{const edit=await loadTerrainPack();studioCommit('Добавить чиби-ландшафт',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить ландшафт');}finally{setTerrainBusy(false);}}}><Trees size={18}/><span>{terrainBusy?'Загрузка ландшафта…':'Ландшафт'}</span></button>
+          <button onClick={()=>setTerrainReview(true)} title="Каталог поверхностей и проверка повторения"><Layers size={18}/><span>Обзор ландшафта</span></button>
+        <button disabled={resourcesBusy} title="Добавить или обновить рисованный набор в стиле деревьев" onClick={async()=>{setResourcesBusy(true);try{const edit=await loadPaintedResourcePack();studioCommit('Обновить ресурсы в стиле деревьев',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить ресурсы');}finally{setResourcesBusy(false);}}}><Trees size={18}/><span>{resourcesBusy?'Загрузка ресурсов…':'Костёр, ягоды, камни'}</span></button>
+        <button disabled={treesBusy} title="Добавить дуб, сосну и берёзу с анимациями рубки" onClick={async()=>{setTreesBusy(true);setSettingsError('');try{const edit=await addTreePack();studioCommit('Добавить три дерева с анимациями',edit);showLibrary('environment');}catch(e){setSettingsError(e instanceof Error?e.message:'Не удалось загрузить деревья');}finally{setTreesBusy(false);}}}><Trees size={18}/><span>{treesBusy?'Загрузка деревьев…':'Три дерева'}</span></button>
+            </details>
+            <details><summary>Дома и поселения</summary>
+          <button disabled={villageBusy} title="Фэнтезийные дома, магазины, украшения, дороги и отдельные вывески" onClick={async()=>{setVillageBusy(true);try{const edit=await loadFantasyVillage();studioCommit('Добавить дома и улицы',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить дома и улицы');}finally{setVillageBusy(false);}}}><Home size={18}/><span>{villageBusy?'Загрузка домов…':'Дома и улицы'}</span></button>
           <button disabled={metallurgyBusy} title="Кузница, угольная яма, факелы и предметы — 16 октября" onClick={async()=>{setMetallurgyBusy(true);try{const edit=await loadMetallurgyPack();studioCommit('Добавить металлургию и факелы',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить металлургию');}finally{setMetallurgyBusy(false);}}}><Paintbrush size={18}/><span>{metallurgyBusy?'Загрузка…':'Кузница и факелы'}</span></button>
-          <button disabled={settlementUpgradesBusy} title="Добавить улучшения и шесть экипируемых орудий чиби" onClick={async()=>{setSettlementUpgradesBusy(true);try{const edit=await loadSettlementUpgrades();studioCommit('Добавить улучшения поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить улучшения');}finally{setSettlementUpgradesBusy(false);}}}><Home size={18}/><span>{settlementUpgradesBusy?'Загрузка улучшений…':'Улучшения и предметы'}</span></button>
           <button disabled={settlementBusy} title="Семь послойных зданий: снятие крыши, передние стены; отдельные жернов и печь" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementLayers();studioCommit('Добавить слои и механизмы поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить слои');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>Слои и механизмы</span></button>
           <button disabled={settlementBusy} title="Добавить здания поселения, дом жерновов и пекарню — пять состояний каждого" onClick={async()=>{setSettlementBusy(true);try{const edit=await loadSettlementBuildings();studioCommit('Добавить здания поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить здания');}finally{setSettlementBusy(false);}}}><Home size={18}/><span>{settlementBusy?'Загрузка зданий…':'Здания поселения'}</span></button>
-        <button disabled={forestryPeopleBusy} title="Добавить шесть профессий, одежду и лесные инструменты" onClick={async()=>{setForestryPeopleBusy(true);try{const edit=await loadForestryPeople();studioCommit('Добавить работников лесного хозяйства',edit);showLibrary('character');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить работников');}finally{setForestryPeopleBusy(false);}}}><UserRound size={18}/><span>{forestryPeopleBusy?'Загрузка работников…':'Лесные профессии'}</span></button>
         <button onClick={()=>setBuildingReview(true)} title="Проверить дверь, масштаб и перекрытие персонажа"><Home size={18}/><span>Вход в здание</span></button>
         <button disabled={buildingsBusy} title="Здания в масштабе взрослого чиби" onClick={async()=>{setBuildingsBusy(true);try{const edit=await loadForestryBuildings();studioCommit('Добавить лесные здания в масштабе чиби',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить здания');}finally{setBuildingsBusy(false);}}}><Home size={18}/><span>{buildingsBusy?'Загрузка зданий…':'Лесные здания'}</span></button>
-        <button disabled={resourcesBusy} title="Добавить или обновить рисованный набор в стиле деревьев" onClick={async()=>{setResourcesBusy(true);try{const edit=await loadPaintedResourcePack();studioCommit('Обновить ресурсы в стиле деревьев',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить ресурсы');}finally{setResourcesBusy(false);}}}><Trees size={18}/><span>{resourcesBusy?'Загрузка ресурсов…':'Костёр, ягоды, камни'}</span></button>
+            </details>
+          </details>
+          <details><summary><UserRound size={18}/><span>Персонажи</span></summary>
+            <button onClick={() => showLibrary('character')}><LibraryBig size={18}/><span>Библиотека персонажей</span></button>
+        <button disabled={forestryPeopleBusy} title="Добавить шесть профессий, одежду и лесные инструменты" onClick={async()=>{setForestryPeopleBusy(true);try{const edit=await loadForestryPeople();studioCommit('Добавить работников лесного хозяйства',edit);showLibrary('character');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить работников');}finally{setForestryPeopleBusy(false);}}}><UserRound size={18}/><span>{forestryPeopleBusy?'Загрузка работников…':'Лесные профессии'}</span></button>
         <button title="Чиби-пак" onClick={() => useWorkbench.setState({ chibiPackOpen: true })}><UserRound size={18} /><span>Чиби-пак</span></button>
-        <button disabled={treesBusy} title="Добавить дуб, сосну и берёзу с анимациями рубки" onClick={async()=>{setTreesBusy(true);setSettingsError('');try{const edit=await addTreePack();studioCommit('Добавить три дерева с анимациями',edit);showLibrary('environment');}catch(e){setSettingsError(e instanceof Error?e.message:'Не удалось загрузить деревья');}finally{setTreesBusy(false);}}}><Trees size={18}/><span>{treesBusy?'Загрузка деревьев…':'Три дерева'}</span></button>
+          </details>
+          <details><summary><Sword size={18}/><span>Предметы</span></summary>
+            <button onClick={() => showLibrary('equipment')}><LibraryBig size={18}/><span>Библиотека предметов</span></button>
+          <button disabled={settlementUpgradesBusy} title="Добавить улучшения и шесть экипируемых орудий чиби" onClick={async()=>{setSettlementUpgradesBusy(true);try{const edit=await loadSettlementUpgrades();studioCommit('Добавить улучшения поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить улучшения');}finally{setSettlementUpgradesBusy(false);}}}><Home size={18}/><span>{settlementUpgradesBusy?'Загрузка улучшений…':'Улучшения и предметы'}</span></button>
+          </details>
+          <details><summary><Paintbrush size={18}/><span>Иконки</span></summary>
+            <button onClick={() => showLibrary('artwork')}><LibraryBig size={18}/><span>Библиотека рисунков</span></button>
+            <button onClick={() => beginCreation('artwork')}><Paintbrush size={18}/><span>Создать иконку</span></button>
+          </details>
+        </details>
         {settingsError && <p role="alert">{settingsError}</p>}
         <button title="Главная" aria-label="Главная" className={dashboard ? "active" : ""} aria-current={dashboard ? "page" : undefined} data-testid="toolbar-back-dashboard" onClick={() => { void saveLocalCopy(); useStore.getState().setPlaybackPlaying(false); useStore.getState().setAppState("dashboard"); }}><Home size={18} /><span>Главная</span></button>
         <button title="Библиотека" aria-label="Библиотека" className={!dashboard && ui.screen === "library" && ui.libraryCategory === "all" ? "active" : ""} onClick={() => showLibrary()}><LibraryBig size={18} /><span>Библиотека</span></button>
@@ -79,6 +144,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     </aside>
     <div className="workbench-main"><Toolbar /><main className="workbench-content">{children}</main></div>
     <CreateAssetWizard /><HelpDialog />
+    <Dialog open={terrainReview} onOpenChange={setTerrainReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Чиби-ландшафт · 56 элементов</DialogTitle><DialogDescription>Поверхности, берега, реки и рельеф. Первая художественная партия; швы ещё требуют подгонки.</DialogDescription><iframe title="Каталог ландшафта" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/terrain-pack-v1/index.html`}/></DialogContent></Dialog>
     <Dialog open={buildingReview} onOpenChange={setBuildingReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Лагерь · проверка входа</DialogTitle><DialogDescription>Дверь, проход под крышей и обход здания. Тестовая сцена редактора, не изменение игры.</DialogDescription><iframe title="Взаимодействие чиби со зданием" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/forestry-buildings-v1/interaction.html`}/></DialogContent></Dialog>
     <ChibiPackDialog open={ui.chibiPackOpen} onClose={() => useWorkbench.setState({ chibiPackOpen: false })} />
     <ImportDialog />

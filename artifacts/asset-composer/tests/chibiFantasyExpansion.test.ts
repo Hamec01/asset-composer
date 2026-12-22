@@ -8,7 +8,7 @@ import { enforceTokenEquipment, isTokenTwoHanded } from "../src/lib/chibiEquipme
 import { evaluateExportScene, composeFrameSvg } from "../src/lib/exportFrames";
 import { createSvgAssetRegistry } from "../src/lib/visualRenderer";
 import { ProjectSchema } from "../src/domain/schema";
-import { TOKEN_WEAPON_COMBAT } from "../src/data/chibiWeaponCombat";
+import { TOKEN_WEAPON_COMBAT, TOKEN_WEAPON_ANIMATIONS } from "../src/data/chibiWeaponCombat";
 import { TOKEN_WEAPON_ART } from "../src/data/chibiWeaponArt";
 import { canonicalTokenAnimationName } from "../src/data/chibiTokenAnimations";
 
@@ -21,6 +21,7 @@ function exportMetadata() {
   writeFileSync(resolve(pack, `.fantasy-items-${process.pid}.pending`), JSON.stringify(tokenItems().filter(i => i.tags.some(t => t.endsWith("_fantasy"))),null,2));
   writeFileSync(resolve(pack, `.token-items-${process.pid}.pending`), JSON.stringify(tokenItems(),null,2));
   writeFileSync(resolve(pack, `.weapon-orientation-${process.pid}.pending`), JSON.stringify(TOKEN_WEAPON_ART,null,2));
+  writeFileSync(resolve(pack, `.weapon-animations-${process.pid}.pending`), JSON.stringify(Object.fromEntries(Object.keys(TOKEN_WEAPON_ANIMATIONS).map(id => [id, canonicalTokenAnimationName(TOKEN_WEAPON_ANIMATIONS[id])])),null,2));
 }
 
 it("registers 96 isolated fantasy modules with portable artwork and valid equipment", () => {
@@ -47,6 +48,14 @@ it("registers 96 isolated fantasy modules with portable artwork and valid equipm
 
 it.skipIf(!process.env.CHIBI_VALIDATE_PACKAGE)("validates the packaged project and all new item/animation references", () => {
   const project = ProjectSchema.parse(JSON.parse(readFileSync(resolve(pack,"asset-composer-project.json"),"utf8")));
+  const bindings = JSON.parse(readFileSync(resolve(pack,"weapon-animations.json"),"utf8"));
+  expect(Object.keys(bindings).sort()).toEqual(Object.keys(TOKEN_WEAPON_ANIMATIONS).sort());
+  for (const [id, name] of Object.entries(TOKEN_WEAPON_ANIMATIONS)) {
+    expect(bindings[id]).toBe(canonicalTokenAnimationName(name));
+    expect(project.items.find(i => i.id === `token_item_${id}`)!.tags).toContain(`token-weapon-animation:${bindings[id]}`);
+    for (const t of project.templates.filter(t => t.skeletonFamily === "chibi_token_v1"))
+      expect(project.animationClips.some(c => c.id === `${t.id}__${bindings[id]}`)).toBe(true);
+  }
   expect(project.items.filter(i => i.id.startsWith("token_item_"))).toHaveLength(TOKEN_MODULES.length);
   for (const m of modules) {
     expect(project.items.some(i => i.id === `token_item_${m.id}`)).toBe(true);
