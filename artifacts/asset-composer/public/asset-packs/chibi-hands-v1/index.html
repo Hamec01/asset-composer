@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ладони и жесты чиби</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #222629; color: #f0ede6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; }
+    header { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; margin-bottom: 20px; }
+    h1 { font-size: 21px; margin: 0 0 4px; }
+    p { margin: 0; color: #bcc7c4; line-height: 1.4; }
+    label { display: grid; gap: 5px; font-size: 13px; }
+    select { min-width: 180px; background: #323a3f; color: #fff; border: 1px solid #5b686f; border-radius: 6px; padding: 7px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px,1fr)); gap: 14px; }
+    article { background: #2e3437; border: 1px solid #4d575b; border-radius: 9px; overflow: hidden; }
+    .image { height: 165px; display: grid; place-items: center; background-color: #5a7140; background-image: linear-gradient(45deg, #0001 25%, transparent 25%, transparent 75%, #0001 75%), linear-gradient(45deg, #0001 25%, transparent 25%, transparent 75%, #0001 75%); background-size: 24px 24px; background-position: 0 0, 12px 12px; }
+    .image.dark { background-color: #38322e; }
+    img { width: 128px; height: 128px; image-rendering: auto; }
+    .info { padding: 12px; }
+    strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    small { display: block; color: #b7c1bd; min-height: 36px; }
+    a { color: #d7ce88; text-decoration: none; font-size: 13px; }
+    a:hover { text-decoration: underline; }
+    .error { padding: 16px; color: #ffb1a1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Ладони и жесты</h1><p>Спрайты для кистей чиби. В каждой картинке ладонь привязана к запястью.</p></div>
+    <label>Цвет и материал<select id="palette"></select></label>
+    <label>Направление<select id="direction"><option value="right">Вправо</option><option value="left">Влево</option></select></label>
+    <label>Фон<select id="background"><option value="grass">Трава</option><option value="dark">Тёмный</option></select></label>
+  </header>
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <script type="module">
+    const paletteSelect = document.getElementById('palette');
+    const directionSelect = document.getElementById('direction');
+    const backgroundSelect = document.getElementById('background');
+    const grid = document.getElementById('grid');
+    try {
+      const response = await fetch('./manifest.json');
+      if (!response.ok) throw new Error(`Манифест: HTTP ${response.status}`);
+      const manifest = await response.json();
+      for (const palette of manifest.palettes) {
+        const option = document.createElement('option');
+        option.value = palette.id;
+        option.textContent = palette.name;
+        paletteSelect.append(option);
+      }
+      function render() {
+        const selected = manifest.assets.filter(asset => asset.palette === paletteSelect.value && asset.direction === directionSelect.value);
+        grid.replaceChildren(...selected.map(asset => {
+          const article = document.createElement('article');
+          const surface = document.createElement('div'); surface.className = `image ${backgroundSelect.value}`;
+          const img = document.createElement('img'); img.src = `./${asset.file}`; img.alt = asset.poseName;
+          surface.append(img);
+          const info = document.createElement('div'); info.className = 'info';
+          const title = document.createElement('strong'); title.textContent = asset.poseName;
+          const detail = document.createElement('small'); detail.textContent = asset.usage;
+          const link = document.createElement('a'); link.href = `./${asset.file}`; link.download = asset.file; link.textContent = 'Скачать PNG';
+          info.append(title,detail,link); article.append(surface,info);
+          return article;
+        }));
+      }
+      paletteSelect.addEventListener('change', render);
+      directionSelect.addEventListener('change', render);
+      backgroundSelect.addEventListener('change', render);
+      render();
+    } catch (error) {
+      const message = document.createElement('p'); message.className = 'error';
+      message.textContent = `Не удалось открыть набор ладоней: ${error.message}`;
+      grid.replaceChildren(message);
+    }
+  </script>
+</body>
+</html>

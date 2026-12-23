@@ -15,6 +15,7 @@ import { clearProjectSessions, getRecentProjectFolderPath } from "@/lib/projectS
 import { saveLocalCopy, saveProjectFile } from "@/lib/projectPersistence";
 import { isTypingTarget } from "@/hooks/useEditorShortcuts";
 import { ChibiPackDialog } from "./ChibiPackDialog";
+import { importArtwork } from "@/lib/artworkImport";
 import { addTreePack } from "@/data/treePack";
 import { loadPaintedResourcePack } from "@/data/paintedResourcePack";
 import { loadForestryBuildings } from "@/data/forestryBuildings";
@@ -47,6 +48,8 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   const [metallurgyBusy,setMetallurgyBusy]=useState(false);
   const [buildingsBusy,setBuildingsBusy]=useState(false);
   const [buildingReview,setBuildingReview]=useState(false);
+  const [handGallery,setHandGallery]=useState(false);
+  const [woundsBusy,setWoundsBusy]=useState(false);
   const [terrainBusy,setTerrainBusy]=useState(false);
   const [natureBusy,setNatureBusy]=useState(false);
   const [natureBrushBusy, setNatureBrushBusy] = useState(false);
@@ -81,6 +84,21 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     } finally {
       setNatureBrushBusy(false);
     }
+  }
+  async function importWoundSheets() {
+    setWoundsBusy(true);
+    try {
+      for (const id of ["wound_blood", "wound_pierce", "wound_cut", "wound_scrape"]) {
+        if (useStore.getState().project.editorMeta.spriteEditorDocuments.some(doc => doc.name === id)) continue;
+        const path = `${import.meta.env.BASE_URL}asset-packs/combat-wounds-v1/source/${id}.svg`;
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`Не удалось открыть ${id}: HTTP ${response.status}`);
+        await importArtwork(new File([await response.text()], `${id}.svg`, { type: "image/svg+xml" }));
+      }
+      showLibrary("artwork");
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Не удалось добавить следы боя");
+    } finally { setWoundsBusy(false); }
   }
   return <TooltipProvider delayDuration={300}><div className="workbench-shell">
     <aside className={`global-nav ${navCollapsed ? "is-collapsed" : "is-expanded"}`} aria-label="Основная навигация">
@@ -124,6 +142,8 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
             <button onClick={() => showLibrary('character')}><LibraryBig size={18}/><span>Библиотека персонажей</span></button>
         <button disabled={forestryPeopleBusy} title="Добавить шесть профессий, одежду и лесные инструменты" onClick={async()=>{setForestryPeopleBusy(true);try{const edit=await loadForestryPeople();studioCommit('Добавить работников лесного хозяйства',edit);showLibrary('character');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить работников');}finally{setForestryPeopleBusy(false);}}}><UserRound size={18}/><span>{forestryPeopleBusy?'Загрузка работников…':'Лесные профессии'}</span></button>
         <button title="Чиби-пак" onClick={() => useWorkbench.setState({ chibiPackOpen: true })}><UserRound size={18} /><span>Чиби-пак</span></button>
+        <button title="Жесты кистей для чиби, шесть палитр и оба направления" onClick={() => setHandGallery(true)}><Paintbrush size={18} /><span>Ладони и жесты · 96</span></button>
+        <button disabled={woundsBusy} title="Четыре редактируемых листа, по шесть следов боя в каждом" onClick={() => { void importWoundSheets(); }}><Paintbrush size={18} /><span>{woundsBusy ? "Загрузка следов…" : "Следы боя · 24"}</span></button>
           </details>
           <details><summary><Sword size={18}/><span>Предметы</span></summary>
             <button onClick={() => showLibrary('equipment')}><LibraryBig size={18}/><span>Библиотека предметов</span></button>
@@ -146,6 +166,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     <CreateAssetWizard /><HelpDialog />
     <Dialog open={terrainReview} onOpenChange={setTerrainReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Чиби-ландшафт · 56 элементов</DialogTitle><DialogDescription>Поверхности, берега, реки и рельеф. Первая художественная партия; швы ещё требуют подгонки.</DialogDescription><iframe title="Каталог ландшафта" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/terrain-pack-v1/index.html`}/></DialogContent></Dialog>
     <Dialog open={buildingReview} onOpenChange={setBuildingReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Лагерь · проверка входа</DialogTitle><DialogDescription>Дверь, проход под крышей и обход здания. Тестовая сцена редактора, не изменение игры.</DialogDescription><iframe title="Взаимодействие чиби со зданием" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/forestry-buildings-v1/interaction.html`}/></DialogContent></Dialog>
+    <Dialog open={handGallery} onOpenChange={setHandGallery}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Ладони и жесты чиби · 96 спрайтов</DialogTitle><DialogDescription>Восемь жестов, четыре цвета кожи, кожаная перчатка и стальная рукавица. Показаны оба направления.</DialogDescription><iframe title="Спрайты ладоней чиби" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/chibi-hands-v1/index.html`}/></DialogContent></Dialog>
     <ChibiPackDialog open={ui.chibiPackOpen} onClose={() => useWorkbench.setState({ chibiPackOpen: false })} />
     <ImportDialog />
     {target ? <ExportDialog entityId={target.id} objectName={ui.activeAsset?.kind === "item" && !project.editorMeta.spriteEditorDocuments.some(d => d.studioEntityId === target.id) ? project.items.find(i => i.id === ui.activeAsset?.id)?.name : undefined} /> : <Dialog open={editor.isExportOpen} onOpenChange={v => { if (!v) useStore.getState().closeExport(); }}><DialogContent><DialogTitle>Что можно экспортировать?</DialogTitle><DialogDescription>Экспорт создаёт изображения и данные выбранного объекта. Сохранение проекта доступно для всех рисунков.</DialogDescription><p>{ui.activeAsset?.kind === "item" ? "Наденьте предмет на персонажа в разделе «Подгонка к персонажу». Экспорт будет содержать персонажа с этим предметом. Для объекта окружения можно создать собственный скелет." : "Откройте персонажа либо создайте скелет рисунка в разделе «Скелет». Достаточно одной корневой кости для экспорта неподвижного рисунка."}</p><div className="dialog-actions"><button className="action-primary" onClick={() => { useStore.getState().closeExport(); if (ui.activeAsset) switchWorkspace(ui.activeAsset.kind === "item" && !project.items.find(i => i.id === ui.activeAsset?.id)?.tags.some(t => t.startsWith("world_")) ? "fit" : "rig"); else showLibrary(); }}>Перейти к объекту</button><button className="action-secondary" onClick={() => { void saveProjectFile(); }}>Сохранить проект</button><button onClick={() => useWorkbench.setState({ helpTopic: "export" })}>Инструкция по экспорту</button></div></DialogContent></Dialog>}
