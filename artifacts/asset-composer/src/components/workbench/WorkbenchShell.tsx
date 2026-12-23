@@ -88,7 +88,11 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   async function importWoundSheets() {
     setWoundsBusy(true);
     try {
-      for (const id of ["wound_blood", "wound_pierce", "wound_cut", "wound_scrape"]) {
+      for (const id of [
+        "wound_blood", "wound_pierce", "wound_cut", "wound_scrape",
+        "bruise_face", "bruise_body", "wound_chop_face", "wound_chop_body",
+        "blood_clothes_extra", "blood_face",
+      ]) {
         if (useStore.getState().project.editorMeta.spriteEditorDocuments.some(doc => doc.name === id)) continue;
         const path = `${import.meta.env.BASE_URL}asset-packs/combat-wounds-v1/source/${id}.svg`;
         const response = await fetch(path);
@@ -143,7 +147,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
         <button disabled={forestryPeopleBusy} title="Добавить шесть профессий, одежду и лесные инструменты" onClick={async()=>{setForestryPeopleBusy(true);try{const edit=await loadForestryPeople();studioCommit('Добавить работников лесного хозяйства',edit);showLibrary('character');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить работников');}finally{setForestryPeopleBusy(false);}}}><UserRound size={18}/><span>{forestryPeopleBusy?'Загрузка работников…':'Лесные профессии'}</span></button>
         <button title="Чиби-пак" onClick={() => useWorkbench.setState({ chibiPackOpen: true })}><UserRound size={18} /><span>Чиби-пак</span></button>
         <button title="Жесты кистей для чиби, шесть палитр и оба направления" onClick={() => setHandGallery(true)}><Paintbrush size={18} /><span>Ладони и жесты · 96</span></button>
-        <button disabled={woundsBusy} title="Четыре редактируемых листа, по шесть следов боя в каждом" onClick={() => { void importWoundSheets(); }}><Paintbrush size={18} /><span>{woundsBusy ? "Загрузка следов…" : "Следы боя · 24"}</span></button>
+        <button disabled={woundsBusy} title="Десять редактируемых листов, по шесть следов боя в каждом" onClick={() => { void importWoundSheets(); }}><Paintbrush size={18} /><span>{woundsBusy ? "Загрузка следов…" : "Следы боя · 60"}</span></button>
           </details>
           <details><summary><Sword size={18}/><span>Предметы</span></summary>
             <button onClick={() => showLibrary('equipment')}><LibraryBig size={18}/><span>Библиотека предметов</span></button>
