@@ -2835,10 +2835,10 @@
     "slot": "token_headgear",
     "bone": "head",
     "category": "head_cover",
-    "width": 145,
-    "height": 96,
-    "x": 0,
-    "y": -116
+    "width": 178,
+    "height": 118,
+    "x": -4,
+    "y": -121
   },
   {
     "id": "weapons_0",

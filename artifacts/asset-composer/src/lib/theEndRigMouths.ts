@@ -36,6 +36,6 @@ export function buildRigMouthSheet(original:Entity,hats:string[],items:Item[],re
  }
  const legacy:Record<string,string>={neutral:'neutral:rest',happy:'happy:rest',angry:'angry:clench',sad:'sad:rest',surprised:'surprised:surprise',pain:'pain:pain',disgust:'disgust:disgust',blink:'neutral:rest'};
  for(const hat of hats)for(const [key,state] of Object.entries(legacy))if(frames[hat+'/'+state])frames[hat+'/'+key]=frames[hat+'/'+state];
- const width=columns*cellW,height=Math.max(1,hats.length)*cellH;
+ const width=columns*cellW,height=Math.max(2,hats.length)*cellH; // A sheet one row high loses the poses from the lower rows of the painted atlas.
  return {frames,width,height,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${registry.definitions()}${art.join('')}</svg>`};
 }

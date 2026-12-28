@@ -30,6 +30,7 @@ import { loadFantasyVillage } from "@/data/fantasyVillage";
 import { THEEND_GAME, THEEND_GAME_SECTIONS } from "@/data/theEndGame";
 import {loadChibiWolves} from '@/data/chibiWolves';
 import {loadChibiBeasts} from '@/data/chibiBeasts';
+import {loadChibiFarm} from '@/data/chibiFarm';
 import { ensureEnvironmentAsset } from "@/lib/theEndEnvironment";
 import { studioCommit } from "@/lib/studioActions";
 
@@ -63,6 +64,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   const [forestryPeopleBusy,setForestryPeopleBusy]=useState(false);
   const [wolvesBusy,setWolvesBusy]=useState(false);
   const [beastsBusy,setBeastsBusy]=useState(false);
+  const [farmBusy,setFarmBusy]=useState(false);
   const [settlementBusy,setSettlementBusy]=useState(false);
   const [settlementUpgradesBusy,setSettlementUpgradesBusy]=useState(false);
   const target = exportEntityFor(project, ui.activeAsset);
@@ -173,6 +175,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
         <button title="Чиби-пак" onClick={() => useWorkbench.setState({ chibiPackOpen: true })}><UserRound size={18} /><span>Чиби-пак</span></button>
         <button disabled={wolvesBusy} title="Чёрный, белый и серый волк: стояние, шаг, бег, сон, атака, защита, вой, смерть, боль и еда" onClick={async()=>{setWolvesBusy(true);try{studioCommit('Добавить волков чиби',await loadChibiWolves());showLibrary('character');useWorkbench.setState({libraryQuery:'Волк'});}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить волков');}finally{setWolvesBusy(false);}}}><UserRound size={18}/><span>{wolvesBusy?'Загрузка волков…':'Волки · чиби'}</span></button>
         <button disabled={beastsBusy} title="Новые дикие звери с покадровыми действиями вправо и влево" onClick={async()=>{setBeastsBusy(true);try{studioCommit('Добавить диких зверей чиби',await loadChibiBeasts());showLibrary('character');useWorkbench.setState({libraryQuery:''});}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить зверей');}finally{setBeastsBusy(false);}}}><UserRound size={18}/><span>{beastsBusy?'Загрузка зверей…':'Звери · чиби'}</span></button>
+        <button disabled={farmBusy} title="Семь домашних видов: ходьба, бег, еда, сон, смерть и реакции RIGHT/LEFT" onClick={async()=>{setFarmBusy(true);try{studioCommit('Добавить домашних животных',await loadChibiFarm());showLibrary('character');useWorkbench.setState({libraryQuery:''});}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить домашних животных');}finally{setFarmBusy(false);}}}><UserRound size={18}/><span>{farmBusy?'Загрузка животных…':'Домашние животные · 7'}</span></button>
         <button title="Жесты кистей для чиби, шесть палитр и оба направления" onClick={() => setHandGallery(true)}><Paintbrush size={18} /><span>Ладони и жесты · 96</span></button>
         <button disabled={woundsBusy} title="Десять редактируемых листов, по шесть следов боя в каждом" onClick={() => { void importWoundSheets(); }}><Paintbrush size={18} /><span>{woundsBusy ? "Загрузка следов…" : "Следы боя · 60"}</span></button>
           </details>

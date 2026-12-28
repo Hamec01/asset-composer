@@ -181,7 +181,7 @@ amend("extras_7", { width: 94, height: 48, y: -16 });
 amend("helmets_4", { height: 180, width: 163, y: -86 });
 amend("helmets_5", { height: 171, width: 169, y: -75 });
 amend("helmets_6", { height: 125, width: 175, y: -119 });
-amend("helmets_7", { height: 96, width: 145, y: -116 });
+amend("helmets_7", { height: 118, width: 178, x: -4, y: -121 });
 
 // Mouth openings, rather than the atlas rectangle, determine the jaw placement.
 amend("extras_0", { x: 12, y: -30 });

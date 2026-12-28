@@ -24,7 +24,7 @@ export function tokenSlotVisible(entity: Entity, slot: string): boolean {
   const hat = equipped("token_headgear");
   if (slot === "token_beard" && !tokenAgeAllowsBeard(entity.appearance?.tokenAge)) return false;
   if (!tokenModuleAllowed(slot, equipped(slot)?.replace("token_item_", "") ?? "", entity.appearance?.sex ?? "male")) return false;
-  if (slot === "token_hair" && hat) return false;
+  if (slot === "token_hair" && hat && hat !== "token_item_helmets_7") return false; // The beret sits on the hair; its crown is masked with the head.
   if (slot === "token_brows" && ["token_item_face_5", "token_item_face_7", "token_item_face_plus_12"].includes(equipped("token_eyes") ?? "")) return false;
   if (slot === "token_off" && isTokenTwoHanded(equipped("token_main"))) return false;
   if (slot === "token_projectile" && equipped("token_main") !== "token_item_weapons_0") return false;

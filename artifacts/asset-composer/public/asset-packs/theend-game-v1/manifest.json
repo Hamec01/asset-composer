@@ -5968,6 +5968,1497 @@
    "sha256": "743da5ecaf6c1dbae4dd2b01824025fdf209442c620e5e89fa7b6f70fdf9e7df"
   },
   {
+   "id": "pic_cat_tabby_idle",
+   "name": "cat_tabby_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "77eaa4b389237114a126775a99660bad4b56c7f8aafafbe0c2606df0f45f7c63"
+  },
+  {
+   "id": "pic_cat_tabby_walk",
+   "name": "cat_tabby_walk",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "e3e68ccc04506eb7a14b8f1b6ae9aeab1edbd8898143a52b359227bc57d6e966"
+  },
+  {
+   "id": "pic_cat_tabby_run",
+   "name": "кошка полосатая: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "71eb78d780d4cdecc7e2927358b1572d58240cb2bff602131dd7e02bc398f36b"
+  },
+  {
+   "id": "pic_cat_tabby_eat",
+   "name": "cat_tabby_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "56bdac4058bd6af1e387a3d49f1e781c738bdfc0f0d3eb85bff128cbd864345b"
+  },
+  {
+   "id": "pic_cat_tabby_sleep",
+   "name": "cat_tabby_sleep",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "8e068f2a14a4f8cc6d8c761ba01798e4bb5df9b66e9e6826398791cb7baa4650"
+  },
+  {
+   "id": "pic_cat_tabby_hurt",
+   "name": "cat_tabby_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "616bb7bca053d6ade5b856fa6782cabb7bca1d1dd4edfcdb63a38f3489a7e250"
+  },
+  {
+   "id": "pic_cat_tabby_death",
+   "name": "cat_tabby_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "31af32f85cc232eb76a81c95730ce560c19956362155dbbe4c20511003365903"
+  },
+  {
+   "id": "pic_cat_tabby_sit",
+   "name": "кошка полосатая: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "00a966135c988723afc95bff5a2341d4b3b22d22a3bf56e1dce55cad86475722"
+  },
+  {
+   "id": "pic_cat_tabby_alert",
+   "name": "cat_tabby_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "49f7755364edd715fc0f2b75d4e45ab690f2bed2baf9ad6099be826a7b603afe"
+  },
+  {
+   "id": "pic_cat_tabby_guard",
+   "name": "кошка полосатая: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "b6438fa215706e5636c2c900b2656980a64466f3cc422b27f51bcce491087a08"
+  },
+  {
+   "id": "pic_cat_tabby_attack",
+   "name": "кошка полосатая: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "e60f64c6eb6557c91a2392fede06f2475e46d432896e14515e596e0f3688134e"
+  },
+  {
+   "id": "pic_cat_tabby_voice",
+   "name": "cat_tabby_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_tabby_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "caddd2107694eb479a1a37b1733b4371618f053227ab196533344dbf3f88d219"
+  },
+  {
+   "id": "pic_dog_mutt_idle",
+   "name": "дворняга: спокойно стоит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "8cf05df1727aa00c353710d2a42575a1269cc604ded26862d7b2532c65d7f2dc"
+  },
+  {
+   "id": "pic_dog_mutt_walk",
+   "name": "дворняга: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "3cb618aaa1416d56db33c7f34a02a5d7b1965dfb5bb62ad63c2a45de0b52c599"
+  },
+  {
+   "id": "pic_dog_mutt_run",
+   "name": "дворняга: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "9911aa4e639c8cf8273756d4304256342ffe4958de327465579aa27d9159325b"
+  },
+  {
+   "id": "pic_dog_mutt_eat",
+   "name": "dog_mutt_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "251d92d5c44c078195569ebbd0eb5e2dab7df20e310fd149ef442d90dcdf7b07"
+  },
+  {
+   "id": "pic_dog_mutt_sleep",
+   "name": "дворняга: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "a660673f12678b4de84d80bad2e13b9cb1f9204ee08d5122f6ff4a6779d11f8b"
+  },
+  {
+   "id": "pic_dog_mutt_hurt",
+   "name": "dog_mutt_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "4fc4f827294af54fdebf069819ae5b7a4cd3748c5b208036c35d4ec0b19e9d88"
+  },
+  {
+   "id": "pic_dog_mutt_death",
+   "name": "dog_mutt_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "813d4db047ea24db912229345f1c5ac2a117699bce116aca574a3a41d3696ee0"
+  },
+  {
+   "id": "pic_dog_mutt_sit",
+   "name": "дворняга: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "56f581652d1f6955a832786589f25a2168aeaad7999c791cf684db93fd650a7c"
+  },
+  {
+   "id": "pic_dog_mutt_alert",
+   "name": "dog_mutt_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "52d6bd127a353f987318d9040564f391ee56773b82fd08243b8c6b3127edf3f0"
+  },
+  {
+   "id": "pic_dog_mutt_guard",
+   "name": "дворняга: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "b133c7358be8a989b0395aa2f905ad9bb856790e0c39a68ded86a7d70255e31b"
+  },
+  {
+   "id": "pic_dog_mutt_attack",
+   "name": "дворняга: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "c6105ee48b006064aef76f2c8acad7cc19a1482327f0142ddc131253fcef93c3"
+  },
+  {
+   "id": "pic_dog_mutt_voice",
+   "name": "дворняга: подаёт голос; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mutt_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "6eb9e2a46dad4e2a765575471fb7d2f6504bf364cb8bd7704319f15cfea33d5d"
+  },
+  {
+   "id": "pic_pig_pink_idle",
+   "name": "pig_pink_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "78f88756e268e48fe32b5cc9374b3724b87bcd0297ca2a088bc754e37bb8b77d"
+  },
+  {
+   "id": "pic_pig_pink_walk",
+   "name": "pig_pink_walk",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "5b1152577823e504643cb17c1fccbf8c51afe2b07f73dbff585db031edc7d13e"
+  },
+  {
+   "id": "pic_pig_pink_run",
+   "name": "свинья розовая: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "eed5961e59d29e01da47c0daded4487032dcaefb301adc9f5f9da4e05cb81afe"
+  },
+  {
+   "id": "pic_pig_pink_eat",
+   "name": "pig_pink_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "a75579c38e996ac717f3c71fab873e09449ce90c3a55eb1ef34728a7f48a5220"
+  },
+  {
+   "id": "pic_pig_pink_sleep",
+   "name": "свинья розовая: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "b5b7698e93ec855d1cc7027c2df2053b63f504cdd42db75c75e28a348478d797"
+  },
+  {
+   "id": "pic_pig_pink_hurt",
+   "name": "pig_pink_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "4a734b79b365567c7f5cc3b994e793a653da3431c0561b1c3f487b2644282fe0"
+  },
+  {
+   "id": "pic_pig_pink_death",
+   "name": "pig_pink_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "54aa3c21b5c61695db230a1829c54efe44e54a296b1474d17de82ae4c7004c94"
+  },
+  {
+   "id": "pic_pig_pink_voice",
+   "name": "pig_pink_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/pig_pink_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "e50351e367f248b6078bb919fa6840575c19320b83b2e9e4a337150b1e1f8f2f"
+  },
+  {
+   "id": "pic_hen_brown_idle",
+   "name": "hen_brown_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "46f7f6a8f51eef40dcd14ed323fe286ed1fb13c0d00759ab957105e37ca4dd29"
+  },
+  {
+   "id": "pic_hen_brown_walk",
+   "name": "курица рыжая: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "4fb0de31e7ab8ec7061f265ed06ec0e5a9a30a8fb265f4f773243236b2eba527"
+  },
+  {
+   "id": "pic_hen_brown_run",
+   "name": "курица рыжая: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "08c99dc51dbc85ec3da21fbadefa1476a84e07785eaf48aa5d86f7ac7e0298be"
+  },
+  {
+   "id": "pic_hen_brown_eat",
+   "name": "hen_brown_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "b36bfa6aa3a9f0068227d3c406f0c902f7620533c2e1de1db2900b52dda10d4a"
+  },
+  {
+   "id": "pic_hen_brown_sleep",
+   "name": "курица рыжая: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "5f91bbf504ef1cd2d77a9e5bf33abfc2102110382c012b97b09773d0b9021502"
+  },
+  {
+   "id": "pic_hen_brown_hurt",
+   "name": "hen_brown_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "1c40d79098ba87db012f5c134533008738233903f3aa8429e3e1b7915190d77a"
+  },
+  {
+   "id": "pic_hen_brown_death",
+   "name": "hen_brown_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "7fa778cd3da3b49406ee2912382300ec67bcdcf4ca2d25655721bc7ccf703170"
+  },
+  {
+   "id": "pic_hen_brown_sit",
+   "name": "курица рыжая: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "6dde6348226c6df87dbc8610f7b82516eb83c3ba601660d322d20edb6dd7b7b2"
+  },
+  {
+   "id": "pic_hen_brown_voice",
+   "name": "hen_brown_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_brown_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "3d40f0753f61470e2b413f7d781dc7ad1ce0a51bae5569620e46eaa530932198"
+  },
+  {
+   "id": "pic_rooster_red_idle",
+   "name": "петух: спокойно стоит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "bf4440e4a707b16c2430fb1cedb85e01109a3b0921e4f15e8db88dc5df467bdd"
+  },
+  {
+   "id": "pic_rooster_red_walk",
+   "name": "петух: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "cc9e51b2f1edaeeff789fb7d13c44a457b61a4f2f4c0d8c793d13c01bd2f4ce2"
+  },
+  {
+   "id": "pic_rooster_red_run",
+   "name": "петух: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "921174bab59c66c350df9372c3184b9b035cb89b57180ae9bed1e33b1c156d17"
+  },
+  {
+   "id": "pic_rooster_red_eat",
+   "name": "rooster_red_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "de95fed646b0c0826a0bd4614ff1e7f4c9f757db5b2c191d45ab39860ab1625b"
+  },
+  {
+   "id": "pic_rooster_red_sleep",
+   "name": "петух: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "90d32902f5383a63de4c2cad4d6bfd673a91f075b19b334c8fafadfe897cc2ec"
+  },
+  {
+   "id": "pic_rooster_red_hurt",
+   "name": "rooster_red_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "50d7e28ed034e03c310efe97e83c1d3dd4dec54caa4aaa69734e270d23ecdc0a"
+  },
+  {
+   "id": "pic_rooster_red_death",
+   "name": "rooster_red_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "a1012e8fde7ebd8b5df24f8d308d0b664870faaaaf76c73cc25282c749853225"
+  },
+  {
+   "id": "pic_rooster_red_guard",
+   "name": "петух: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "42235ccf555378fc2bbcc5028206e835f33396eea8f6b63515e148e6c4ddde8b"
+  },
+  {
+   "id": "pic_rooster_red_attack",
+   "name": "петух: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "096e9349cc6985d14ca8b96e15b14ebe58510df79421b38b5f4f7947c3dc9d93"
+  },
+  {
+   "id": "pic_rooster_red_voice",
+   "name": "петух: подаёт голос; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/rooster_red_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "958c6786da86b69dea0b9e70a3a11ea2275dbc6eeef7064fea73adc22cfb5f16"
+  },
+  {
+   "id": "pic_cow_spotted_idle",
+   "name": "cow_spotted_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "dfb0cebac8a4b8ee52ba514774032fac63d392e8ff802b9c7d2848dee9115997"
+  },
+  {
+   "id": "pic_cow_spotted_walk",
+   "name": "cow_spotted_walk",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "7f08418f3d8ed3d71128fe41d2b55ca553ad02e2f5a22f12989a38744992e1e5"
+  },
+  {
+   "id": "pic_cow_spotted_run",
+   "name": "корова пятнистая: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "4ae7dffcd245492a53ff3de4f2493dfdacc0d7cacbaf908bf7735c73b75d0b3c"
+  },
+  {
+   "id": "pic_cow_spotted_eat",
+   "name": "cow_spotted_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "8e0935751ccf3edd2c55f9533e6e437b08022c76bb71409e87bc5d343690793c"
+  },
+  {
+   "id": "pic_cow_spotted_sleep",
+   "name": "cow_spotted_sleep",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "da33e0a66279f92f3988da5a7bf8a09ee8040f5ed412fdb89c337ed19310e545"
+  },
+  {
+   "id": "pic_cow_spotted_hurt",
+   "name": "cow_spotted_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "54bdeeae72a43d69d7ff1fa8a9b507ad0b244f0b716c541da90ba6017a27e321"
+  },
+  {
+   "id": "pic_cow_spotted_death",
+   "name": "cow_spotted_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "4195c6d1518a516222c1d26cd6af9a9ec1a13bdf75b6a7ad9861dbd2d02f598a"
+  },
+  {
+   "id": "pic_cow_spotted_voice",
+   "name": "cow_spotted_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cow_spotted_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "c650aa1aa691a0843b336c08caceb2beb2af30e2897df9c0808d9ed1968776c4"
+  },
+  {
+   "id": "pic_sheep_white_idle",
+   "name": "овца: спокойно стоит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "552b3618dff0a089ce744e1ede180fa12d39dde76c82c4d409bfc0f72fc175e4"
+  },
+  {
+   "id": "pic_sheep_white_walk",
+   "name": "овца: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "50fc8a497f4de9bb15d313194e1b75239c6578b9c34c7adba5271af179f449f0"
+  },
+  {
+   "id": "pic_sheep_white_run",
+   "name": "овца: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "b759ec54b4233cf2abbc39ee4e387a74d064d264691376bdedda654f55697938"
+  },
+  {
+   "id": "pic_sheep_white_eat",
+   "name": "овца: ест, голова у земли; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "47bf133f130fec5eaf85e89107f8d2c95b8770120df1d27af1a8b25cabe8e206"
+  },
+  {
+   "id": "pic_sheep_white_sleep",
+   "name": "овца: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "0ff92ae038884724962b9fbf44ab0b6d1b6709d4b1c8636c5c82b62e2f5dbf3a"
+  },
+  {
+   "id": "pic_sheep_white_hurt",
+   "name": "sheep_white_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "1677186e89642a6685bdd02ac266db5ef795fb4d09c4733cb5d7b98d179831b5"
+  },
+  {
+   "id": "pic_sheep_white_death",
+   "name": "sheep_white_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "0f8144ebd70ca3b062d055a09d891607f0ac435d05ed07c962941947ac2ad3d9"
+  },
+  {
+   "id": "pic_sheep_white_voice",
+   "name": "овца: подаёт голос; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/sheep_white_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "c3c042bac90f7522d7231d3289138db4aef7f819b3f8330ce0ec88fb736a0fe6"
+  },
+  {
+   "id": "pic_bones_cat",
+   "name": "скелет кошки, лежит на боку",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "remains-v1/bones_cat.png",
+   "imageWidth": 320,
+   "imageHeight": 192,
+   "sourceRect": [
+    0,
+    0,
+    320,
+    192
+   ],
+   "pivot": [
+    160.0,
+    192
+   ],
+   "composerHeight": 120,
+   "sha256": "ef64b9f8afe30b49c42500017b2cade85e7befbe39ecc6272beff82558ca5318"
+  },
+  {
+   "id": "pic_bones_dog",
+   "name": "скелет собаки, лежит на боку",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "remains-v1/bones_dog.png",
+   "imageWidth": 320,
+   "imageHeight": 192,
+   "sourceRect": [
+    0,
+    0,
+    320,
+    192
+   ],
+   "pivot": [
+    160.0,
+    192
+   ],
+   "composerHeight": 120,
+   "sha256": "648bc78ef881a3c8359a7ddfd9be6f0957195a0e999ace9356a1756cc0c53261"
+  },
+  {
+   "id": "pic_bones_pile",
+   "name": "bones_pile",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "remains-v1/bones_pile.png",
+   "imageWidth": 320,
+   "imageHeight": 192,
+   "sourceRect": [
+    0,
+    0,
+    320,
+    192
+   ],
+   "pivot": [
+    160.0,
+    192
+   ],
+   "composerHeight": 120,
+   "sha256": "9e3d1719a33aa41d508796c1479e0c3584e65fe08295f9b3386d877e54f7f3a4"
+  },
+  {
+   "id": "pic_bones_rooster",
+   "name": "скелет петуха, со шпорами, лежит на боку",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "remains-v1/bones_rooster.png",
+   "imageWidth": 320,
+   "imageHeight": 192,
+   "sourceRect": [
+    0,
+    0,
+    320,
+    192
+   ],
+   "pivot": [
+    160.0,
+    192
+   ],
+   "composerHeight": 120,
+   "sha256": "497f82500b8958d161fc212c2c4467507c7acaf02ac5c3880aa064652e34edf8"
+  },
+  {
    "id": "pic_vein_tin",
    "name": "Жила: олово",
    "section": "Деревья, жилы и растения",

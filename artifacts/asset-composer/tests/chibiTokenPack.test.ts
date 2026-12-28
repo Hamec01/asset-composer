@@ -95,7 +95,7 @@ describe("modular chibi token pack", () => {
   it("keeps beard fitting centered, roundtrips it, hides hair under hats and draws the mouth inside the beard opening", () => {
     const template = tokenTemplate(), clips = tokenClips(template.id);
     const fit = { ...DEFAULT_TOKEN_FIT, x: -8, y: 4, scaleX: 1.2, scaleY: .7, rotation: 12 };
-    const e = tokenEntity("Подгонка", 0, { token_beard: "extras_1", token_mouth: "face_plus_18", token_hair: "hair_plus_0", token_headgear: "helmets_7" }, "idle", { token_beard: fit });
+    const e = tokenEntity("Подгонка", 0, { token_beard: "extras_1", token_mouth: "face_plus_18", token_hair: "hair_plus_0", token_headgear: "helmets_6" }, "idle", { token_beard: fit });
     const m = TOKEN_MODULES.find(m => m.id === "extras_1")!;
     const saved = JSON.parse(JSON.stringify(e));
     const recovered = tokenFitFromOverride(m, saved.slots.find((s: {slotId: string}) => s.slotId === "token_beard").attachmentOverride);
@@ -109,6 +109,8 @@ describe("modular chibi token pack", () => {
     }
     saved.slots.find((s: {slotId: string}) => s.slotId === "token_headgear").itemId = null;
     expect(evaluateExportScene(saved, template, clips, items, [], { key: "hair", clip: null, frame: 0, timeMs: 0 }, undefined, resources).visuals.some(v => v.slotId === "token_hair")).toBe(true);
+    saved.slots.find((s: {slotId: string}) => s.slotId === "token_headgear").itemId = "token_item_helmets_7"; // The beret is worn over the hair.
+    expect(evaluateExportScene(saved, template, clips, items, [], { key: "beret", clip: null, frame: 0, timeMs: 0 }, undefined, resources).visuals.some(v => v.slotId === "token_hair")).toBe(true);
   });
   it("prevents shield with two-handed equipment through the store, supports undo, and retains actual head anatomy", () => {
     const p = structuredClone(useStore.getState().project), e = tokenEntity("Щит", 0, { token_off: "weapons_6", token_headshape: "heads_3" });
@@ -163,16 +165,16 @@ describe("modular chibi token pack", () => {
     const samples = [
       { name: "Житель", selected: { token_eyes: "face_0", token_hair: "hair_0", token_nose: "face_8", token_torso: "clothes_0" } },
       { name: "Следопыт", selected: { token_eyes: "face_1", token_hair: "hair_1", token_nose: "face_9", token_freckles: "face_14", token_torso: "clothes_1", token_main: "weapons_0" } },
-      { name: "Маг", selected: { token_eyes: "face_plus_0", token_brows: "face_plus_14", token_mouth: "face_plus_17", token_hair: "hair_plus_1", token_circlet: "extras_6", token_torso: "clothes_2" } },
-      { name: "Рыцарь", selected: { token_headgear: "helmets_0", token_torso: "clothes_5", token_eyes: "face_0", token_main: "weapons_2", token_off: "weapons_6" } },
-      { name: "Паладин", selected: { token_headgear: "helmets_5", token_torso: "clothes_6", token_main: "weapons_3" } },
-      { name: "Викинг", selected: { token_headgear: "helmets_4", token_torso: "clothes_4", token_beard: "extras_1", token_eyes: "face_4", token_main: "weapons_4" } },
-      { name: "Разведчица", selected: { token_eyes: "face_plus_4", token_mouth: "face_plus_16", token_hair: "hair_plus_5", token_torso: "clothes_3", token_scar: "face_12" } },
-      { name: "Торговец", selected: { token_headshape: "heads_14", token_eyes: "face_0", token_hair: "hair_0", token_headgear: "helmets_7", token_mouth: "face_plus_17", token_beard: "extras_0", token_torso: "clothes_7", token_main: "props_2" } },
+      { name: "Маг", skin: 2, selected: { token_eyes: "face_plus_0", token_hair: "hair_plus_1", token_torso: "clothes_2", token_nose: "noses_extra_5", token_mouth: "mouth_full_soft", token_brows: "face_plus_14", token_circlet: "extras_6" } },
+      { name: "Рыцарь", skin: 1, selected: { token_eyes: "face_0", token_hair: "hair_6", token_torso: "clothes_5", token_headgear: "helmets_0", token_main: "weapons_2", token_off: "weapons_6", token_nose: "noses_extra_4", token_mouth: "mouth_male_thin" } },
+      { name: "Паладин", skin: 0, selected: { token_eyes: "face_2", token_hair: "hair_extra_0", token_torso: "clothes_6", token_headgear: "helmets_5", token_main: "weapons_3", token_nose: "noses_extra_6", token_mouth: "mouth_male_thin" } },
+      { name: "Викинг", skin: 1, selected: { token_eyes: "face_4", token_torso: "clothes_4", token_headgear: "helmets_4", token_main: "weapons_4", token_beard: "extras_1", token_nose: "noses_extra_1" } },
+      { name: "Разведчица", skin: 2, selected: { token_eyes: "face_plus_4", token_hair: "hair_plus_5", token_torso: "clothes_3", token_nose: "noses_extra_0", token_mouth: "mouth_full_rose", token_scar: "face_12" } },
+      { name: "Торговец", skin: 1, selected: { token_eyes: "face_0", token_hair: "hair_0", token_torso: "clothes_7", token_headgear: "helmets_7", token_main: "props_2", token_beard: "extras_0", token_nose: "noses_extra_1", token_mouth: "mouth_male_wide" } },
     ];
     const scenes = samples.map((s, i) => {
-      const e = tokenEntity(s.name, i % 4, s.selected); addTokenToProject(p, e, assets);
-      return evaluateExportScene(e, tokenTemplate(i % 4), tokenClips(e.templateId), items, [], { key: "overview", clip: null, frame: 0, timeMs: 0 }, undefined, resources);
+      const e = tokenEntity(s.name, s.skin ?? i % 4, s.selected); addTokenToProject(p, e, assets);
+      return evaluateExportScene(e, tokenTemplate(s.skin ?? i % 4), tokenClips(e.templateId), items, [], { key: "overview", clip: null, frame: 0, timeMs: 0 }, undefined, resources);
     });
     p.activeEntityId = p.entities[4].id;
     for (const age of ["child", "teen", "adult", "elder"] as const) for (const sex of ["male", "female"] as const) {
