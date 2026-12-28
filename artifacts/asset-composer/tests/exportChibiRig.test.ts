@@ -33,6 +33,7 @@ describe("chibi rig export", () => {
     const looks = requests.map(request => {
       const sheet = buildRigLookSheet(request, items, resources);
       writeFileSync(resolve(output, `looks/${request.id}.png`), new Resvg(sheet.svg).render().asPng());
+      writeFileSync(resolve(output, `looks/${request.id}-mouths.png`), new Resvg(sheet.mouthSvg).render().asPng());
       return sheet;
     });
     writeFileSync(resolve(output, "manifest.json"), JSON.stringify(buildRigManifest(items, resources, looks)));

@@ -7,10 +7,14 @@ import { tokenClips, tokenEntity, deduplicateTokenProjectAnimations } from "../s
 import { animationMotionSignature, deduplicateAnimations } from "../src/lib/animationDuplicates";
 import { resolveClipPose } from "../src/lib/animationRuntime";
 import type { Project } from "../src/domain/types";
+import {TOKEN_RANGED_ANIMATIONS} from '../src/data/tokenRangedAnimations';
+import {TOKEN_FACE_ANIMATIONS} from '../src/data/tokenFaceAnimations';
+
+const addedClips=TOKEN_RANGED_ANIMATIONS.length+TOKEN_FACE_ANIMATIONS.length+1; // New equipment, faces and the distinct staff walk.
 
 it("removes 84 repeated motions, including tempo copies, but retains meaningful controls",()=>{
-  expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(194);
-  expect(TOKEN_ANIMATIONS).toHaveLength(110);
+  expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(194+addedClips);
+  expect(TOKEN_ANIMATIONS).toHaveLength(110+addedClips);
   expect(Object.keys(TOKEN_ANIMATION_ALIASES)).toHaveLength(86); // 84 removed clips + two forge bindings
   expect(new Set(TOKEN_ANIMATIONS.map(animationMotionSignature)).size).toBe(TOKEN_ANIMATIONS.length);
   expect(canonicalTokenAnimationName("full_draw_shot")).toBe("bow_attack");
@@ -54,7 +58,7 @@ it("migrates saved references, preserves authored aliases and canonical override
   const project={animationClips:raw.map(c=>c.id===custom.id?custom:c),entities:[{activeAnimationClipId:oldId}],items:[{animationClipId:oldId}],stateMachines:[{states:[{clipId:oldId}]}],editorMeta:{bindings:[{clipId:oldId}],selectedClipIds:[oldId],activeClipId:oldId,note:oldId}} as unknown as Project;
   const remapped=deduplicateTokenProjectAnimations(project);
   expect(remapped[oldId]).toBe(newId);
-  expect(project.animationClips).toHaveLength(111);
+  expect(project.animationClips).toHaveLength(TOKEN_ANIMATIONS.length+1);
   expect(project.animationClips.find(c=>c.id===custom.id)).toEqual(custom);
   expect(project.entities[0].activeAnimationClipId).toBe(newId);
   expect(project.items[0].animationClipId).toBe(newId);
@@ -88,7 +92,7 @@ it.skipIf(!process.env.CHIBI_VALIDATE_PACKAGE)("ships only canonical clips and v
   expect(JSON.parse(readFileSync(resolve(folder,"animation-aliases.json"),"utf8"))).toEqual(TOKEN_ANIMATION_ALIASES);
   const project=JSON.parse(readFileSync(resolve(folder,"asset-composer-project.json"),"utf8")) as Project;
   const chibi=project.animationClips.filter(c=>c.skeletonFamily==="chibi_token_v1");
-  expect(chibi).toHaveLength(110*4);
+  expect(chibi).toHaveLength(TOKEN_ANIMATIONS.length*4);
   expect(chibi.every(c=>!TOKEN_ANIMATION_ALIASES[c.name])).toBe(true);
   const ids=new Set(project.animationClips.map(c=>c.id));
   for(const e of project.entities) if(e.activeAnimationClipId) expect(ids.has(e.activeAnimationClipId),e.name).toBe(true);

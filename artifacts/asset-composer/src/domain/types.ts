@@ -189,6 +189,8 @@ export interface EntityVisual {
  * legacy_full_frame: the part uses a viewBox-sized full-frame overlay (v1.x compat).
  */
 export interface ItemPart {
+  rangedMotion?: import("@/lib/rangedAttachment").RangedMotion;
+  visibleInClips?: string[];
   /** Body silhouettes that cover this rigid part even when it is in front of the head. */
   occludedByBones?: string[];
   /** Depth owner can differ from the bone that physically carries the attachment. */
@@ -254,7 +256,7 @@ export type FaceFeatureKey = "eyes" | "mouth" | "brows" | "beard" | "hair";
 
 export interface CharacterAppearance {
   tokenAge?: "child" | "teen" | "adult" | "elder";
-  tokenFace?: { emotion: "auto" | "neutral" | "happy" | "angry" | "sad" | "surprised"; blink: boolean; mouthMotion: boolean };
+  tokenFace?: { emotion: "auto" | "neutral" | "happy" | "angry" | "sad" | "surprised" | "pain" | "disgust"; blink: boolean; mouthMotion: boolean; showMouth?:boolean; mouthPose?:import('@/data/chibiMouths').MouthPose|'auto' };
   view?: "front" | "right" | "left";
   projection?: "profile" | "authored";
   sex: "male" | "female";

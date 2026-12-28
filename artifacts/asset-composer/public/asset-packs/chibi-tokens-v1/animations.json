@@ -9459,10 +9459,10 @@
                 "timeMs": 280,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 8,
-                  "ty": -35,
+                  "tx": 18,
+                  "ty": -12,
                   "rotation": 0,
-                  "scaleX": 0.92,
+                  "scaleX": 1,
                   "scaleY": 1
                 }
               },
@@ -9470,10 +9470,10 @@
                 "timeMs": 532,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 12,
-                  "ty": -35,
+                  "tx": 18,
+                  "ty": -12,
                   "rotation": 0,
-                  "scaleX": 0.85,
+                  "scaleX": 1,
                   "scaleY": 1
                 }
               },
@@ -9481,10 +9481,10 @@
                 "timeMs": 728,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 12,
-                  "ty": -35,
+                  "tx": 18,
+                  "ty": -12,
                   "rotation": 0,
-                  "scaleX": 0.82,
+                  "scaleX": 1,
                   "scaleY": 1
                 }
               },
@@ -9492,10 +9492,10 @@
                 "timeMs": 1008,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 5,
-                  "ty": -35,
+                  "tx": 16,
+                  "ty": -12,
                   "rotation": 0,
-                  "scaleX": 1.08,
+                  "scaleX": 1,
                   "scaleY": 1
                 }
               },
@@ -9530,8 +9530,8 @@
                 "timeMs": 280,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 30.6128,
-                  "ty": -63,
+                  "tx": 39.24,
+                  "ty": -40,
                   "rotation": 90,
                   "scaleX": 1,
                   "scaleY": 1
@@ -9541,8 +9541,8 @@
                 "timeMs": 532,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 35.814,
-                  "ty": -63,
+                  "tx": 39.24,
+                  "ty": -40,
                   "rotation": 90,
                   "scaleX": 1,
                   "scaleY": 1
@@ -9552,8 +9552,8 @@
                 "timeMs": 728,
                 "easing": "ease_in_out",
                 "transform": {
-                  "tx": 36.3288,
-                  "ty": -63,
+                  "tx": 39.24,
+                  "ty": -40,
                   "rotation": 90,
                   "scaleX": 1,
                   "scaleY": 1
@@ -9564,7 +9564,7 @@
                 "easing": "ease_in_out",
                 "transform": {
                   "tx": 150,
-                  "ty": -63,
+                  "ty": -40,
                   "rotation": 90,
                   "scaleX": 1,
                   "scaleY": 1
@@ -9575,10 +9575,92 @@
                 "easing": "ease_in_out",
                 "transform": {
                   "tx": 260,
-                  "ty": -63,
+                  "ty": -40,
                   "rotation": 90,
                   "scaleX": 0,
                   "scaleY": 0
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_draw",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": -62,
+                  "ty": 24,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 252,
+                "easing": "linear",
+                "transform": {
+                  "tx": -17.16,
+                  "ty": -28,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 812,
+                "easing": "linear",
+                "transform": {
+                  "tx": -51.16,
+                  "ty": -28,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 868,
+                "easing": "linear",
+                "transform": {
+                  "tx": -51.16,
+                  "ty": -28,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 979.9999999999999,
+                "easing": "linear",
+                "transform": {
+                  "tx": -56.16,
+                  "ty": -26,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1162,
+                "easing": "linear",
+                "transform": {
+                  "tx": -56.16,
+                  "ty": -22,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1400,
+                "easing": "linear",
+                "transform": {
+                  "tx": -62,
+                  "ty": 24,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
                 }
               }
             ]
@@ -45956,6 +46038,2120 @@
       {
         "label": "Возврат",
         "timeMs": 1100
+      }
+    ]
+  },
+  {
+    "id": "token__longbow_shoot",
+    "name": "longbow_shoot",
+    "label": "Длинный лук · натяжение и выстрел",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1900,
+    "fps": 24,
+    "loops": false,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "token_weapon",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 342,
+                "easing": "linear",
+                "transform": {
+                  "tx": 14,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1102,
+                "easing": "linear",
+                "transform": {
+                  "tx": 14,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1178,
+                "easing": "linear",
+                "transform": {
+                  "tx": 14,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1330,
+                "easing": "linear",
+                "transform": {
+                  "tx": 12,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1577,
+                "easing": "linear",
+                "transform": {
+                  "tx": 14,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1900,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_draw",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": -62,
+                  "ty": 24,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 342,
+                "easing": "linear",
+                "transform": {
+                  "tx": -9.653225806451614,
+                  "ty": -36,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1102,
+                "easing": "linear",
+                "transform": {
+                  "tx": -43.653225806451616,
+                  "ty": -36,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1178,
+                "easing": "linear",
+                "transform": {
+                  "tx": -43.653225806451616,
+                  "ty": -36,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1330,
+                "easing": "linear",
+                "transform": {
+                  "tx": -48.653225806451616,
+                  "ty": -34,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1577,
+                "easing": "linear",
+                "transform": {
+                  "tx": -48.653225806451616,
+                  "ty": -30,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1900,
+                "easing": "linear",
+                "transform": {
+                  "tx": -62,
+                  "ty": 24,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "equipmentDepth": [
+      {
+        "slotId": "token_main",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_off",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 342,
+        "label": "Стрела"
+      },
+      {
+        "timeMs": 1102,
+        "label": "Полный натяг"
+      },
+      {
+        "timeMs": 1178,
+        "label": "Прицел"
+      },
+      {
+        "timeMs": 1330,
+        "label": "Спуск"
+      },
+      {
+        "timeMs": 1577,
+        "label": "Полёт"
+      },
+      {
+        "timeMs": 1900,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__crossbow_shoot_reload",
+    "name": "crossbow_shoot_reload",
+    "label": "Арбалет · выстрел и перезарядка",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 2600,
+    "fps": 24,
+    "loops": false,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "token_weapon",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 624,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 780,
+                "easing": "linear",
+                "transform": {
+                  "tx": -3,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 884.0000000000001,
+                "easing": "linear",
+                "transform": {
+                  "tx": -8,
+                  "ty": 0,
+                  "rotation": -3,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1144,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 8,
+                  "rotation": 12,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2028,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 8,
+                  "rotation": 12,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2340,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2600,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_draw",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 43,
+                  "ty": 3,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 624,
+                "easing": "linear",
+                "transform": {
+                  "tx": 43,
+                  "ty": 3,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 780,
+                "easing": "linear",
+                "transform": {
+                  "tx": 43,
+                  "ty": 3,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 884.0000000000001,
+                "easing": "linear",
+                "transform": {
+                  "tx": 43,
+                  "ty": 3,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1144,
+                "easing": "linear",
+                "transform": {
+                  "tx": 44,
+                  "ty": -13.6,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2028,
+                "easing": "linear",
+                "transform": {
+                  "tx": 10.1,
+                  "ty": -13.6,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2340,
+                "easing": "linear",
+                "transform": {
+                  "tx": 10.1,
+                  "ty": -13.6,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2600,
+                "easing": "linear",
+                "transform": {
+                  "tx": 43,
+                  "ty": 3,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "equipmentDepth": [
+      {
+        "slotId": "token_main",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_off",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Заряжен"
+      },
+      {
+        "timeMs": 624,
+        "label": "Прицел"
+      },
+      {
+        "timeMs": 780,
+        "label": "Выстрел"
+      },
+      {
+        "timeMs": 884.0000000000001,
+        "label": "Отдача"
+      },
+      {
+        "timeMs": 1144,
+        "label": "Перезарядка"
+      },
+      {
+        "timeMs": 2028,
+        "label": "Натяжение"
+      },
+      {
+        "timeMs": 2340,
+        "label": "Болт на ложе"
+      },
+      {
+        "timeMs": 2600,
+        "label": "Готов"
+      }
+    ]
+  },
+  {
+    "id": "token__drum_play",
+    "name": "drum_play",
+    "label": "Бубен · ритм",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1000,
+    "fps": 24,
+    "loops": true,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "token_weapon",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 250,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -4,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 500,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 750,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -4,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1000,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_draw",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": -112,
+                  "ty": 5,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 250,
+                "easing": "linear",
+                "transform": {
+                  "tx": -139,
+                  "ty": 5,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 500,
+                "easing": "linear",
+                "transform": {
+                  "tx": -112,
+                  "ty": 5,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 750,
+                "easing": "linear",
+                "transform": {
+                  "tx": -139,
+                  "ty": 5,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1000,
+                "easing": "linear",
+                "transform": {
+                  "tx": -112,
+                  "ty": 5,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "equipmentDepth": [
+      {
+        "slotId": "token_main",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_off",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 250,
+        "label": "Удар"
+      },
+      {
+        "timeMs": 500,
+        "label": "Отскок"
+      },
+      {
+        "timeMs": 750,
+        "label": "Удар"
+      },
+      {
+        "timeMs": 1000,
+        "label": "Отскок"
+      }
+    ]
+  },
+  {
+    "id": "token__wand_cast",
+    "name": "wand_cast",
+    "label": "Жезл · посыл заклинания",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1200,
+    "fps": 24,
+    "loops": false,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "token_weapon",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 240,
+                "easing": "linear",
+                "transform": {
+                  "tx": 6,
+                  "ty": -8,
+                  "rotation": 8,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 480,
+                "easing": "linear",
+                "transform": {
+                  "tx": 12,
+                  "ty": -15,
+                  "rotation": 15,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 600,
+                "easing": "linear",
+                "transform": {
+                  "tx": 32,
+                  "ty": -5,
+                  "rotation": 30,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 840,
+                "easing": "linear",
+                "transform": {
+                  "tx": 25,
+                  "ty": -5,
+                  "rotation": 20,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1200,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_draw",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 240,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 480,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 600,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 840,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 1200,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "equipmentDepth": [
+      {
+        "slotId": "token_main",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_off",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 240,
+        "label": "Подготовка"
+      },
+      {
+        "timeMs": 480,
+        "label": "Накопление"
+      },
+      {
+        "timeMs": 600,
+        "label": "Посыл"
+      },
+      {
+        "timeMs": 840,
+        "label": "Затухание"
+      },
+      {
+        "timeMs": 1200,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__sickle_harvest",
+    "name": "sickle_harvest",
+    "label": "Серп · срезает траву",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1500,
+    "fps": 24,
+    "loops": true,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "token_weapon",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 300,
+                "easing": "linear",
+                "transform": {
+                  "tx": 25,
+                  "ty": 0,
+                  "rotation": 20,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 600,
+                "easing": "linear",
+                "transform": {
+                  "tx": 60,
+                  "ty": 0,
+                  "rotation": 90,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 825.0000000000001,
+                "easing": "linear",
+                "transform": {
+                  "tx": 65,
+                  "ty": 10,
+                  "rotation": 155,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1125,
+                "easing": "linear",
+                "transform": {
+                  "tx": 30,
+                  "ty": 15,
+                  "rotation": 80,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1500,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_draw",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 300,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 600,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 825.0000000000001,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 1125,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              },
+              {
+                "timeMs": 1500,
+                "easing": "linear",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 0,
+                  "scaleY": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "equipmentDepth": [
+      {
+        "slotId": "token_main",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_off",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 300,
+        "label": "Подготовка"
+      },
+      {
+        "timeMs": 600,
+        "label": "Накопление"
+      },
+      {
+        "timeMs": 825.0000000000001,
+        "label": "Посыл"
+      },
+      {
+        "timeMs": 1125,
+        "label": "Затухание"
+      },
+      {
+        "timeMs": 1500,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__face_talk",
+    "name": "face_talk",
+    "label": "Рот · разговор",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 2100,
+    "fps": 24,
+    "loops": true,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "head",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 525,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -0.8,
+                  "rotation": 1.8,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1050,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -1.2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1575,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -0.5,
+                  "rotation": 0.8,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2100,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Речь 0 мс"
+      },
+      {
+        "timeMs": 105,
+        "label": "Речь 105 мс"
+      },
+      {
+        "timeMs": 210,
+        "label": "Речь 210 мс"
+      },
+      {
+        "timeMs": 315,
+        "label": "Речь 315 мс"
+      },
+      {
+        "timeMs": 420,
+        "label": "Речь 420 мс"
+      },
+      {
+        "timeMs": 525,
+        "label": "Речь 525 мс"
+      },
+      {
+        "timeMs": 735,
+        "label": "Речь 735 мс"
+      },
+      {
+        "timeMs": 945,
+        "label": "Речь 945 мс"
+      }
+    ]
+  },
+  {
+    "id": "token__face_angry",
+    "name": "face_angry",
+    "label": "Рот · злость",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1400,
+    "fps": 24,
+    "loops": true,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "head",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 350,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -1.2,
+                  "rotation": -2.2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 700,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -0.4,
+                  "rotation": 1.5,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1050,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -1,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 280,
+        "label": "Начало"
+      },
+      {
+        "timeMs": 560,
+        "label": "Выражение"
+      },
+      {
+        "timeMs": 840,
+        "label": "Акцент"
+      },
+      {
+        "timeMs": 1120,
+        "label": "Затухание"
+      },
+      {
+        "timeMs": 1400,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__face_surprised",
+    "name": "face_surprised",
+    "label": "Рот · удивление",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1600,
+    "fps": 24,
+    "loops": false,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "head",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -4,
+                  "rotation": -5,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 800,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -2,
+                  "rotation": -3,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1200,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -1,
+                  "rotation": -1,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1600,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 320,
+        "label": "Начало"
+      },
+      {
+        "timeMs": 640,
+        "label": "Выражение"
+      },
+      {
+        "timeMs": 960,
+        "label": "Акцент"
+      },
+      {
+        "timeMs": 1280,
+        "label": "Затухание"
+      },
+      {
+        "timeMs": 1600,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__face_pain",
+    "name": "face_pain",
+    "label": "Рот · боль",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1000,
+    "fps": 24,
+    "loops": false,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "head",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 250,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 2.4,
+                  "rotation": -6,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 500,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 1.5,
+                  "rotation": -3,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 750,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0.5,
+                  "rotation": -1.5,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 200,
+        "label": "Начало"
+      },
+      {
+        "timeMs": 400,
+        "label": "Выражение"
+      },
+      {
+        "timeMs": 600,
+        "label": "Акцент"
+      },
+      {
+        "timeMs": 800,
+        "label": "Затухание"
+      },
+      {
+        "timeMs": 1000,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__face_disgust",
+    "name": "face_disgust",
+    "label": "Рот · неприязнь",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 1800,
+    "fps": 24,
+    "loops": true,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "head",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 450,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0.7,
+                  "rotation": 4,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 900,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 1.2,
+                  "rotation": 6,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1350,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0.3,
+                  "rotation": 2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1800,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "timeMs": 0,
+        "label": "Покой"
+      },
+      {
+        "timeMs": 360,
+        "label": "Начало"
+      },
+      {
+        "timeMs": 720,
+        "label": "Выражение"
+      },
+      {
+        "timeMs": 1080,
+        "label": "Акцент"
+      },
+      {
+        "timeMs": 1440,
+        "label": "Затухание"
+      },
+      {
+        "timeMs": 1800,
+        "label": "Возврат"
+      }
+    ]
+  },
+  {
+    "id": "token__staff_walk",
+    "name": "staff_walk",
+    "label": "Посох · ходьба с опорой",
+    "skeletonFamily": "chibi_token_v1",
+    "durationMs": 2000,
+    "fps": 24,
+    "loops": true,
+    "layers": [
+      {
+        "mask": "full_body",
+        "tracks": [
+          {
+            "boneId": "root",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -3,
+                  "rotation": 2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 760,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -1,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1040,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -3,
+                  "rotation": -2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1440,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": -1,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "chest",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -3,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 760,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -5,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1040,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 7,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1440,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 3,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "head",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -3,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 760,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1040,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 5,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1440,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": -2,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_weapon",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 30,
+                  "ty": 25,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 23,
+                  "ty": 25,
+                  "rotation": -7,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 760,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 23,
+                  "ty": 25,
+                  "rotation": -7,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1040,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 40,
+                  "ty": 18,
+                  "rotation": 5,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1440,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 40,
+                  "ty": 25,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 30,
+                  "ty": 25,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_offhand",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 760,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1040,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1440,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          },
+          {
+            "boneId": "token_support",
+            "keyframes": [
+              {
+                "timeMs": 0,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 400,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 760,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1040,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 1440,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              },
+              {
+                "timeMs": 2000,
+                "easing": "ease_in_out",
+                "transform": {
+                  "tx": 0,
+                  "ty": 0,
+                  "rotation": 0,
+                  "scaleX": 1,
+                  "scaleY": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "equipmentDepth": [
+      {
+        "slotId": "token_main",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_off",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_projectile",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_cover",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_hook",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      },
+      {
+        "slotId": "token_support",
+        "keyframes": [
+          {
+            "timeMs": 0,
+            "slot": "EQUIPMENT_FRONT"
+          }
+        ]
+      }
+    ],
+    "reviewMarkers": [
+      {
+        "label": "Исходная",
+        "timeMs": 0
+      },
+      {
+        "label": "Замах",
+        "timeMs": 400
+      },
+      {
+        "label": "Вершина",
+        "timeMs": 760
+      },
+      {
+        "label": "Контакт",
+        "timeMs": 1040
+      },
+      {
+        "label": "Доводка",
+        "timeMs": 1440
+      },
+      {
+        "label": "Возврат",
+        "timeMs": 2000
       }
     ]
   }

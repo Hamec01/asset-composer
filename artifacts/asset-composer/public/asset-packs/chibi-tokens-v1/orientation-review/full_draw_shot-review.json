@@ -21,7 +21,7 @@
     "HAND_FRONT": "#FF737D",
     "EQUIPMENT_FRONT": "#DFA3FF"
   },
-  "entityId": "1b7752b1-5f5c-4dc0-a9b8-d533370c1779",
+  "entityId": "92dd56c6-0a69-4338-98e1-32bd4f5fb58a",
   "templateId": "chibi_token_skin_0",
   "clip": {
     "id": "chibi_token_skin_0__full_draw_shot",
@@ -80,9 +80,9 @@
     }
   ],
   "camera": {
-    "x": -469.19999999999993,
-    "y": -757.1402744678064,
-    "size": 938.3999999999999
+    "x": -414.38811428571427,
+    "y": -667.248781896378,
+    "size": 828.7762285714285
   },
   "warnings": [],
   "samples": [
@@ -116,6 +116,13 @@
         "token_weapon": {
           "x": 85,
           "y": -63,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 23,
+          "y": -39,
           "rotation": 0,
           "scaleX": 1,
           "scaleY": 1
@@ -320,11 +327,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             1,
             0,
@@ -356,36 +363,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            1,
             0,
             0,
-            0,
-            0,
-            85,
-            -63
+            1,
+            65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 85,
-            "minY": -63,
-            "maxX": 85,
-            "maxY": -63
+            "minX": 29.5,
+            "minY": -156,
+            "maxX": 104.5,
+            "maxY": -26
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 82.11699338020243,
+            "minY": -107.08443491696686,
+            "maxX": 114.01083035851448,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 2,
+            "minY": -60,
+            "maxX": 44,
+            "maxY": -18
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -464,11 +543,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             1,
             0,
@@ -500,36 +579,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            1,
             0,
             0,
-            0,
-            0,
-            85,
-            -63
+            1,
+            65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 85,
-            "minY": -63,
-            "maxX": 85,
-            "maxY": -63
+            "minX": 29.5,
+            "minY": -156,
+            "maxX": 104.5,
+            "maxY": -26
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 82.11699338020243,
+            "minY": -107.08443491696686,
+            "maxX": 114.01083035851448,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 2,
+            "minY": -60,
+            "maxX": 44,
+            "maxY": -18
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -567,10 +718,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": 93,
-          "y": -98,
+          "x": 103,
+          "y": -75,
           "rotation": 0,
-          "scaleX": 0.92,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 84.14,
+          "y": -103,
+          "rotation": 0,
+          "scaleX": 1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -581,8 +739,8 @@
           "scaleY": 1
         },
         "token_arrow": {
-          "x": 115.6128,
-          "y": -126,
+          "x": 124.24000000000001,
+          "y": -103,
           "rotation": 90,
           "scaleX": 1,
           "scaleY": 1
@@ -773,18 +931,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            0.92,
+            1,
             0,
             0,
             1,
-            75.06,
-            -191
+            83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -793,10 +951,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 75.06,
-            "minY": -191,
-            "maxX": 110.94,
-            "maxY": -61
+            "minX": 83.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -809,36 +967,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            155.6128,
-            -132
+            0,
+            0,
+            1,
+            83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 75.6128,
-            "minY": -132,
-            "maxX": 155.6128,
-            "maxY": -120
+            "minX": 47.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -1.3600000000000017,
+            "minY": 58,
+            "maxX": 78.64,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 82.14,
+            "minY": -110,
+            "maxX": 162.14,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 100.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 132.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            84.14,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 63.14,
+            "minY": -124,
+            "maxX": 105.14,
+            "maxY": -82
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -917,18 +1183,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            0.92,
+            1,
             0,
             0,
             1,
-            75.06,
-            -191
+            83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -937,10 +1203,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 75.06,
-            "minY": -191,
-            "maxX": 110.94,
-            "maxY": -61
+            "minX": 83.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -953,36 +1219,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            155.6128,
-            -132
+            0,
+            0,
+            1,
+            83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 75.6128,
-            "minY": -132,
-            "maxX": 155.6128,
-            "maxY": -120
+            "minX": 47.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -1.3600000000000017,
+            "minY": 58,
+            "maxX": 78.64,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 82.14,
+            "minY": -110,
+            "maxX": 162.14,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 100.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 132.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            84.14,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 63.14,
+            "minY": -124,
+            "maxX": 105.14,
+            "maxY": -82
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -1020,10 +1394,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": 97,
-          "y": -98,
+          "x": 103,
+          "y": -75,
           "rotation": 0,
-          "scaleX": 0.85,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 68.84,
+          "y": -103,
+          "rotation": 0,
+          "scaleX": 1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -1034,8 +1415,8 @@
           "scaleY": 1
         },
         "token_arrow": {
-          "x": 120.814,
-          "y": -126,
+          "x": 124.24000000000001,
+          "y": -103,
           "rotation": 90,
           "scaleX": 1,
           "scaleY": 1
@@ -1226,18 +1607,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            0.85,
+            1,
             0,
             0,
             1,
-            80.425,
-            -191
+            83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -1246,10 +1627,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 80.425,
-            "minY": -191,
-            "maxX": 113.57499999999999,
-            "maxY": -61
+            "minX": 83.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -1262,36 +1643,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            160.814,
-            -132
+            0,
+            0,
+            1,
+            83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 80.814,
-            "minY": -132,
-            "maxX": 160.814,
-            "maxY": -120
+            "minX": 47.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -16.66,
+            "minY": 58,
+            "maxX": 63.34,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 66.84,
+            "minY": -110,
+            "maxX": 146.84,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 100.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 132.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            68.84,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 47.84,
+            "minY": -124,
+            "maxX": 89.84,
+            "maxY": -82
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -1370,18 +1859,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            0.85,
+            1,
             0,
             0,
             1,
-            80.425,
-            -191
+            83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -1390,10 +1879,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 80.425,
-            "minY": -191,
-            "maxX": 113.57499999999999,
-            "maxY": -61
+            "minX": 83.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -1406,36 +1895,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            160.814,
-            -132
+            0,
+            0,
+            1,
+            83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 80.814,
-            "minY": -132,
-            "maxX": 160.814,
-            "maxY": -120
+            "minX": 47.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -16.66,
+            "minY": 58,
+            "maxX": 63.34,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 66.84,
+            "minY": -110,
+            "maxX": 146.84,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 100.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 132.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            68.84,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 47.84,
+            "minY": -124,
+            "maxX": 89.84,
+            "maxY": -82
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -1473,10 +2070,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": 97,
-          "y": -98,
+          "x": 103,
+          "y": -75,
           "rotation": 0,
-          "scaleX": 0.82,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 56.94,
+          "y": -103,
+          "rotation": 0,
+          "scaleX": 1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -1487,8 +2091,8 @@
           "scaleY": 1
         },
         "token_arrow": {
-          "x": 121.3288,
-          "y": -126,
+          "x": 124.24000000000001,
+          "y": -103,
           "rotation": 90,
           "scaleX": 1,
           "scaleY": 1
@@ -1679,18 +2283,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            0.82,
+            1,
             0,
             0,
             1,
-            81.01,
-            -191
+            83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -1699,10 +2303,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 81.01,
-            "minY": -191,
-            "maxX": 112.99000000000001,
-            "maxY": -61
+            "minX": 83.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -1715,36 +2319,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            161.3288,
-            -132
+            0,
+            0,
+            1,
+            83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 81.3288,
-            "minY": -132,
-            "maxX": 161.3288,
-            "maxY": -120
+            "minX": 47.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -28.56,
+            "minY": 58,
+            "maxX": 51.44,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 54.94,
+            "minY": -110,
+            "maxX": 134.94,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 100.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 132.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            56.94,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 35.94,
+            "minY": -124,
+            "maxX": 77.94,
+            "maxY": -82
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -1823,18 +2535,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            0.82,
+            1,
             0,
             0,
             1,
-            81.01,
-            -191
+            83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -1843,10 +2555,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 81.01,
-            "minY": -191,
-            "maxX": 112.99000000000001,
-            "maxY": -61
+            "minX": 83.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -1859,36 +2571,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            161.3288,
-            -132
+            0,
+            0,
+            1,
+            83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 81.3288,
-            "minY": -132,
-            "maxX": 161.3288,
-            "maxY": -120
+            "minX": 47.5,
+            "minY": -168,
+            "maxX": 122.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -28.56,
+            "minY": 58,
+            "maxX": 51.44,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 54.94,
+            "minY": -110,
+            "maxX": 134.94,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 100.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 132.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            56.94,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 35.94,
+            "minY": -124,
+            "maxX": 77.94,
+            "maxY": -82
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -1926,10 +2746,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": 90,
-          "y": -98,
+          "x": 101,
+          "y": -75,
           "rotation": 0,
-          "scaleX": 1.08,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": 44.84,
+          "y": -100.38461538461539,
+          "rotation": 0,
+          "scaleX": 1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -1941,7 +2768,7 @@
         },
         "token_arrow": {
           "x": 235,
-          "y": -126,
+          "y": -103,
           "rotation": 90,
           "scaleX": 1,
           "scaleY": 1
@@ -2132,18 +2959,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            1.08,
+            1,
             0,
             0,
             1,
-            68.94,
-            -191
+            81.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -2152,10 +2979,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 68.94,
-            "minY": -191,
-            "maxX": 111.06,
-            "maxY": -61
+            "minX": 81.5,
+            "minY": -168,
+            "maxX": 120.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -2168,36 +2995,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            275,
-            -132
+            0,
+            0,
+            1,
+            81.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 195,
-            "minY": -132,
-            "maxX": 275,
-            "maxY": -120
+            "minX": 45.5,
+            "minY": -168,
+            "maxX": 120.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            81.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": 143.19714285714286,
+            "minY": 58,
+            "maxX": 223.19714285714286,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 224.69714285714286,
+            "minY": -110,
+            "maxX": 304.69714285714286,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            100.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 98.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 130.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            44.84,
+            -100.38461538461539
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 23.840000000000003,
+            "minY": -121.38461538461539,
+            "maxX": 65.84,
+            "maxY": -79.38461538461539
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -2276,18 +3211,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            1.08,
+            1,
             0,
             0,
             1,
-            68.94,
-            -191
+            81.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -2296,10 +3231,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": 68.94,
-            "minY": -191,
-            "maxX": 111.06,
-            "maxY": -61
+            "minX": 81.5,
+            "minY": -168,
+            "maxX": 120.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -2312,36 +3247,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            6.123233995736766e-17,
             1,
-            -1,
-            6.123233995736766e-17,
-            275,
-            -132
+            0,
+            0,
+            1,
+            81.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 195,
-            "minY": -132,
-            "maxX": 275,
-            "maxY": -120
+            "minX": 45.5,
+            "minY": -168,
+            "maxX": 120.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            81.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": 143.19714285714286,
+            "minY": 58,
+            "maxX": 223.19714285714286,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": 224.69714285714286,
+            "minY": -110,
+            "maxX": 304.69714285714286,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            100.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 98.11699338020243,
+            "minY": -119.08443491696686,
+            "maxX": 130.01083035851448,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            44.84,
+            -100.38461538461539
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 23.840000000000003,
+            "minY": -121.38461538461539,
+            "maxX": 65.84,
+            "maxY": -79.38461538461539
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -2385,6 +3428,13 @@
           "scaleX": 1,
           "scaleY": 1
         },
+        "token_draw": {
+          "x": 23,
+          "y": -39,
+          "rotation": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
         "token_offhand": {
           "x": -54,
           "y": -58,
@@ -2394,7 +3444,7 @@
         },
         "token_arrow": {
           "x": 345,
-          "y": -126,
+          "y": -103,
           "rotation": 90,
           "scaleX": 0,
           "scaleY": 0
@@ -2585,11 +3635,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             1,
             0,
@@ -2621,36 +3671,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            1,
             0,
             0,
-            0,
-            0,
-            345,
-            -126
+            1,
+            65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 345,
-            "minY": -126,
-            "maxX": 345,
-            "maxY": -126
+            "minX": 29.5,
+            "minY": -156,
+            "maxX": 104.5,
+            "maxY": -26
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 82.11699338020243,
+            "minY": -107.08443491696686,
+            "maxX": 114.01083035851448,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 2,
+            "minY": -60,
+            "maxX": 44,
+            "maxY": -18
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -2729,11 +3851,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             1,
             0,
@@ -2765,36 +3887,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            1,
             0,
             0,
-            0,
-            0,
-            345,
-            -126
+            1,
+            65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": 345,
-            "minY": -126,
-            "maxX": 345,
-            "maxY": -126
+            "minX": 29.5,
+            "minY": -156,
+            "maxX": 104.5,
+            "maxY": -26
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            -0.020045820831961395,
+            -0.2291247805611015,
+            0.2291247805611015,
+            -0.020045820831961395,
+            84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": 82.11699338020243,
+            "minY": -107.08443491696686,
+            "maxX": 114.01083035851448,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            1,
+            0,
+            0,
+            1,
+            23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": 2,
+            "minY": -60,
+            "maxX": 44,
+            "maxY": -18
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -2834,6 +4028,13 @@
         "token_weapon": {
           "x": -85,
           "y": -63,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -23,
+          "y": -39,
           "rotation": 0,
           "scaleX": -1,
           "scaleY": 1
@@ -3038,11 +4239,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             -1,
             0,
@@ -3074,36 +4275,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            -1,
             0,
             0,
-            0,
-            0,
-            -85,
-            -63
+            1,
+            -65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -85,
-            "minY": -63,
-            "maxX": -85,
-            "maxY": -63
+            "minX": -104.5,
+            "minY": -156,
+            "maxX": -29.5,
+            "maxY": -26
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -114.01083035851448,
+            "minY": -107.08443491696686,
+            "maxX": -82.11699338020243,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -44,
+            "minY": -60,
+            "maxX": -2,
+            "maxY": -18
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -3182,11 +4455,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             -1,
             0,
@@ -3218,36 +4491,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            -1,
             0,
             0,
-            0,
-            0,
-            -85,
-            -63
+            1,
+            -65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -85,
-            "minY": -63,
-            "maxX": -85,
-            "maxY": -63
+            "minX": -104.5,
+            "minY": -156,
+            "maxX": -29.5,
+            "maxY": -26
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -114.01083035851448,
+            "minY": -107.08443491696686,
+            "maxX": -82.11699338020243,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -44,
+            "minY": -60,
+            "maxX": -2,
+            "maxY": -18
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -3285,10 +4630,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": -93,
-          "y": -98,
+          "x": -103,
+          "y": -75,
           "rotation": 0,
-          "scaleX": -0.92,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -84.14,
+          "y": -103,
+          "rotation": 0,
+          "scaleX": -1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -3299,8 +4651,8 @@
           "scaleY": 1
         },
         "token_arrow": {
-          "x": -115.6128,
-          "y": -126,
+          "x": -124.24000000000001,
+          "y": -103,
           "rotation": -90,
           "scaleX": -1,
           "scaleY": 1
@@ -3491,18 +4843,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -0.92,
+            -1,
             0,
             0,
             1,
-            -75.06,
-            -191
+            -83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -3511,10 +4863,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -110.94,
-            "minY": -191,
-            "maxX": -75.06,
-            "maxY": -61
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -83.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -3527,36 +4879,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -155.6128,
-            -132
+            -83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -155.6128,
-            "minY": -132,
-            "maxX": -75.6128,
-            "maxY": -120
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -47.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -1.3600000000000017,
+            "minY": 58,
+            "maxX": 78.64,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -162.14,
+            "minY": -110,
+            "maxX": -82.14,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -132.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -100.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -84.14,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -105.14,
+            "minY": -124,
+            "maxX": -63.14,
+            "maxY": -82
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -3635,18 +5095,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -0.92,
+            -1,
             0,
             0,
             1,
-            -75.06,
-            -191
+            -83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -3655,10 +5115,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -110.94,
-            "minY": -191,
-            "maxX": -75.06,
-            "maxY": -61
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -83.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -3671,36 +5131,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -155.6128,
-            -132
+            -83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -155.6128,
-            "minY": -132,
-            "maxX": -75.6128,
-            "maxY": -120
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -47.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -1.3600000000000017,
+            "minY": 58,
+            "maxX": 78.64,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -162.14,
+            "minY": -110,
+            "maxX": -82.14,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -132.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -100.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -84.14,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -105.14,
+            "minY": -124,
+            "maxX": -63.14,
+            "maxY": -82
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -3738,10 +5306,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": -97,
-          "y": -98,
+          "x": -103,
+          "y": -75,
           "rotation": 0,
-          "scaleX": -0.85,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -68.84,
+          "y": -103,
+          "rotation": 0,
+          "scaleX": -1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -3752,8 +5327,8 @@
           "scaleY": 1
         },
         "token_arrow": {
-          "x": -120.814,
-          "y": -126,
+          "x": -124.24000000000001,
+          "y": -103,
           "rotation": -90,
           "scaleX": -1,
           "scaleY": 1
@@ -3944,18 +5519,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -0.85,
+            -1,
             0,
             0,
             1,
-            -80.425,
-            -191
+            -83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -3964,10 +5539,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -113.57499999999999,
-            "minY": -191,
-            "maxX": -80.425,
-            "maxY": -61
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -83.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -3980,36 +5555,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -160.814,
-            -132
+            -83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -160.814,
-            "minY": -132,
-            "maxX": -80.814,
-            "maxY": -120
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -47.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -16.66,
+            "minY": 58,
+            "maxX": 63.34,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -146.84,
+            "minY": -110,
+            "maxX": -66.84,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -132.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -100.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -68.84,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -89.84,
+            "minY": -124,
+            "maxX": -47.84,
+            "maxY": -82
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -4088,18 +5771,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -0.85,
+            -1,
             0,
             0,
             1,
-            -80.425,
-            -191
+            -83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -4108,10 +5791,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -113.57499999999999,
-            "minY": -191,
-            "maxX": -80.425,
-            "maxY": -61
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -83.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -4124,36 +5807,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -160.814,
-            -132
+            -83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -160.814,
-            "minY": -132,
-            "maxX": -80.814,
-            "maxY": -120
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -47.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -16.66,
+            "minY": 58,
+            "maxX": 63.34,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -146.84,
+            "minY": -110,
+            "maxX": -66.84,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -132.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -100.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -68.84,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -89.84,
+            "minY": -124,
+            "maxX": -47.84,
+            "maxY": -82
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -4191,10 +5982,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": -97,
-          "y": -98,
+          "x": -103,
+          "y": -75,
           "rotation": 0,
-          "scaleX": -0.82,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -56.94,
+          "y": -103,
+          "rotation": 0,
+          "scaleX": -1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -4205,8 +6003,8 @@
           "scaleY": 1
         },
         "token_arrow": {
-          "x": -121.3288,
-          "y": -126,
+          "x": -124.24000000000001,
+          "y": -103,
           "rotation": -90,
           "scaleX": -1,
           "scaleY": 1
@@ -4397,18 +6195,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -0.82,
+            -1,
             0,
             0,
             1,
-            -81.01,
-            -191
+            -83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -4417,10 +6215,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -112.99000000000001,
-            "minY": -191,
-            "maxX": -81.01,
-            "maxY": -61
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -83.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -4433,36 +6231,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -161.3288,
-            -132
+            -83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -161.3288,
-            "minY": -132,
-            "maxX": -81.3288,
-            "maxY": -120
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -47.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -28.56,
+            "minY": 58,
+            "maxX": 51.44,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -134.94,
+            "minY": -110,
+            "maxX": -54.94,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -132.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -100.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -56.94,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -77.94,
+            "minY": -124,
+            "maxX": -35.94,
+            "maxY": -82
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -4541,18 +6447,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -0.82,
+            -1,
             0,
             0,
             1,
-            -81.01,
-            -191
+            -83.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -4561,10 +6467,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -112.99000000000001,
-            "minY": -191,
-            "maxX": -81.01,
-            "maxY": -61
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -83.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -4577,36 +6483,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -161.3288,
-            -132
+            -83.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -161.3288,
-            "minY": -132,
-            "maxX": -81.3288,
-            "maxY": -120
+            "minX": -122.5,
+            "minY": -168,
+            "maxX": -47.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -83.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": -28.56,
+            "minY": 58,
+            "maxX": 51.44,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -134.94,
+            "minY": -110,
+            "maxX": -54.94,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -102.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -132.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -100.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -56.94,
+            -103
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -77.94,
+            "minY": -124,
+            "maxX": -35.94,
+            "maxY": -82
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -4644,10 +6658,17 @@
           "scaleY": 1
         },
         "token_weapon": {
-          "x": -90,
-          "y": -98,
+          "x": -101,
+          "y": -75,
           "rotation": 0,
-          "scaleX": -1.08,
+          "scaleX": -1,
+          "scaleY": 1
+        },
+        "token_draw": {
+          "x": -44.84,
+          "y": -100.38461538461539,
+          "rotation": 0,
+          "scaleX": -1,
           "scaleY": 1
         },
         "token_offhand": {
@@ -4659,7 +6680,7 @@
         },
         "token_arrow": {
           "x": -235,
-          "y": -126,
+          "y": -103,
           "rotation": -90,
           "scaleX": -1,
           "scaleY": 1
@@ -4850,18 +6871,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -1.08,
+            -1,
             0,
             0,
             1,
-            -68.94,
-            -191
+            -81.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -4870,10 +6891,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -111.06,
-            "minY": -191,
-            "maxX": -68.94,
-            "maxY": -61
+            "minX": -120.5,
+            "minY": -168,
+            "maxX": -81.5,
+            "maxY": -38
           },
           "zIndex": 4,
           "depth": {
@@ -4886,36 +6907,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -275,
-            -132
+            -81.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -275,
-            "minY": -132,
-            "maxX": -195,
-            "maxY": -120
+            "minX": -120.5,
+            "minY": -168,
+            "maxX": -45.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -81.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": 143.19714285714286,
+            "minY": 58,
+            "maxX": 223.19714285714286,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -304.69714285714286,
+            "minY": -110,
+            "maxX": -224.69714285714286,
+            "maxY": -96
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -100.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -130.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -98.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -44.84,
+            -100.38461538461539
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -65.84,
+            "minY": -121.38461538461539,
+            "maxX": -23.840000000000003,
+            "maxY": -79.38461538461539
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -4994,18 +7123,18 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
-            -1.08,
+            -1,
             0,
             0,
             1,
-            -68.94,
-            -191
+            -81.5,
+            -168
           ],
           "localBounds": {
             "minX": 0,
@@ -5014,10 +7143,10 @@
             "maxY": 130
           },
           "worldBounds": {
-            "minX": -111.06,
-            "minY": -191,
-            "maxX": -68.94,
-            "maxY": -61
+            "minX": -120.5,
+            "minY": -168,
+            "maxX": -81.5,
+            "maxY": -38
           },
           "zIndex": 5,
           "depth": {
@@ -5030,36 +7159,144 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
-            -6.123233995736766e-17,
+            -1,
+            0,
+            0,
             1,
-            1,
-            6.123233995736766e-17,
-            -275,
-            -132
+            -81.5,
+            -168
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -275,
-            "minY": -132,
-            "maxX": -195,
-            "maxY": -120
+            "minX": -120.5,
+            "minY": -168,
+            "maxX": -45.5,
+            "maxY": -38
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-projectile",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-projectile",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -81.5,
+            -168
+          ],
+          "localBounds": {
+            "minX": 143.19714285714286,
+            "minY": 58,
+            "maxX": 223.19714285714286,
+            "maxY": 72
+          },
+          "worldBounds": {
+            "minX": -304.69714285714286,
+            "minY": -110,
+            "maxX": -224.69714285714286,
+            "maxY": -96
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -100.68285844669349,
+            -87.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -130.01083035851448,
+            "minY": -119.08443491696686,
+            "maxX": -98.11699338020243,
+            "maxY": -87.1905979386548
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -44.84,
+            -100.38461538461539
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -65.84,
+            "minY": -121.38461538461539,
+            "maxX": -23.840000000000003,
+            "maxY": -79.38461538461539
+          },
+          "zIndex": 9,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -5103,6 +7340,13 @@
           "scaleX": -1,
           "scaleY": 1
         },
+        "token_draw": {
+          "x": -23,
+          "y": -39,
+          "rotation": 0,
+          "scaleX": -1,
+          "scaleY": 1
+        },
         "token_offhand": {
           "x": 54,
           "y": -58,
@@ -5112,7 +7356,7 @@
         },
         "token_arrow": {
           "x": -345,
-          "y": -126,
+          "y": -103,
           "rotation": -90,
           "scaleX": 0,
           "scaleY": 0
@@ -5303,11 +7547,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             -1,
             0,
@@ -5339,36 +7583,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            -1,
             0,
             0,
-            0,
-            0,
-            -345,
-            -126
+            1,
+            -65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -345,
-            "minY": -126,
-            "maxX": -345,
-            "maxY": -126
+            "minX": -104.5,
+            "minY": -156,
+            "maxX": -29.5,
+            "maxY": -26
           },
           "zIndex": 5,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -114.01083035851448,
+            "minY": -107.08443491696686,
+            "maxX": -82.11699338020243,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 6,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -44,
+            "minY": -60,
+            "maxX": -2,
+            "maxY": -18
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },
@@ -5447,11 +7763,11 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_main__token_item_weapons_0__part_weapons_0",
+          "id": "slot__token_main__token_item_weapons_0__ranged-body",
           "sourceKind": "item-part",
           "anatomicalBody": false,
           "itemId": "token_item_weapons_0",
-          "partId": "part_weapons_0",
+          "partId": "ranged-body",
           "worldMatrix": [
             -1,
             0,
@@ -5483,36 +7799,108 @@
           "occludedBy": []
         },
         {
-          "id": "slot__token_projectile__token_item_weapons_7__part_weapons_7",
+          "id": "slot__token_main__token_item_weapons_0__ranged-string",
           "sourceKind": "item-part",
           "anatomicalBody": false,
-          "itemId": "token_item_weapons_7",
-          "partId": "part_weapons_7",
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-string",
           "worldMatrix": [
+            -1,
             0,
             0,
-            0,
-            0,
-            -345,
-            -126
+            1,
+            -65.5,
+            -156
           ],
           "localBounds": {
-            "minX": 0,
+            "minX": -36,
             "minY": 0,
-            "maxX": 12,
-            "maxY": 80
+            "maxX": 39,
+            "maxY": 130
           },
           "worldBounds": {
-            "minX": -345,
-            "minY": -126,
-            "maxX": -345,
-            "maxY": -126
+            "minX": -104.5,
+            "minY": -156,
+            "maxX": -29.5,
+            "maxY": -26
           },
           "zIndex": 6,
           "depth": {
             "slot": "EQUIPMENT_FRONT",
-            "boneId": "token_arrow",
-            "depthBoneId": "token_arrow",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-grip-hand",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-grip-hand",
+          "worldMatrix": [
+            0.020045820831961395,
+            -0.2291247805611015,
+            -0.2291247805611015,
+            -0.020045820831961395,
+            -84.68285844669349,
+            -75.1905979386548
+          ],
+          "localBounds": {
+            "minX": 0,
+            "minY": 0,
+            "maxX": 128,
+            "maxY": 128
+          },
+          "worldBounds": {
+            "minX": -114.01083035851448,
+            "minY": -107.08443491696686,
+            "maxX": -82.11699338020243,
+            "maxY": -75.1905979386548
+          },
+          "zIndex": 7,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_weapon",
+            "depthBoneId": "token_weapon",
+            "source": "clip",
+            "occlusion": "none"
+          },
+          "occludedBy": []
+        },
+        {
+          "id": "slot__token_main__token_item_weapons_0__ranged-support",
+          "sourceKind": "item-part",
+          "anatomicalBody": false,
+          "itemId": "token_item_weapons_0",
+          "partId": "ranged-support",
+          "worldMatrix": [
+            -1,
+            0,
+            0,
+            1,
+            -23,
+            -39
+          ],
+          "localBounds": {
+            "minX": -21,
+            "minY": -21,
+            "maxX": 21,
+            "maxY": 21
+          },
+          "worldBounds": {
+            "minX": -44,
+            "minY": -60,
+            "maxX": -2,
+            "maxY": -18
+          },
+          "zIndex": 8,
+          "depth": {
+            "slot": "EQUIPMENT_FRONT",
+            "boneId": "token_draw",
+            "depthBoneId": "token_draw",
             "source": "clip",
             "occlusion": "none"
           },

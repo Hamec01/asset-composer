@@ -37,8 +37,10 @@ describe('age groups and occupation animations', () => {
       const e = tokenEntity(age.label, 0, {}, 'idle', {}, 'male', age.value);
       for (const c of clips) {
         const scene = evaluateExportScene(e, t, clips, items, [], { key: 'age', clip: c, frame: 12, timeMs: c.durationMs / 2 });
-        expect(scene.visuals.some(v => v.itemId), `${age.value}/${c.name}`).toBe(false);
-        expect(scene.visuals.length).toBe(2);
+        const body = scene.visuals.filter(v => v.slotId !== 'token_mouth' && !v.id.startsWith('part__token_palm_'));
+        expect(body.some(v => v.itemId), `${age.value}/${c.name}`).toBe(false);
+        expect(body.length).toBe(2);
+        expect(scene.visuals.some(v => v.slotId === 'token_mouth')).toBe(true);
         expect([...scene.skeleton.bones.values()].every(b => Number.isFinite(b.x + b.y + b.rotation))).toBe(true);
       }
       const still = evaluateExportScene(e, t, clips, items, [], { key: 'still', clip: null, frame: 0, timeMs: 0 });

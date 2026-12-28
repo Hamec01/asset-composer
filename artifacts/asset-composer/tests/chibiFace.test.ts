@@ -61,7 +61,7 @@ describe("chibi facial fitting and animation", () => {
     const head = render(e).visuals.find(v => v.anatomicalBody && v.boneId === "head")!;
     expect(head.occlusionMasks?.some(m => m.id.includes("hat-aperture"))).toBe(true);
   });
-  it("animates the chosen brows, mouth and eyelids deterministically and never invents missing parts", () => {
+  it("animates the chosen brows, mouth and eyelids deterministically and supplies only a default mouth on bare faces", () => {
     const e = subject(); e.slots.find(s => s.slotId === "token_beard")!.itemId = null;
     const start = render(e, "dance", 0), happy = render(e, "dance", 325);
     expect(happy.visuals.find(v => v.slotId === "token_mouth")!.content).not.toEqual(start.visuals.find(v => v.slotId === "token_mouth")!.content);
@@ -69,6 +69,8 @@ describe("chibi facial fitting and animation", () => {
     expect(render(e, "idle", 1100).visuals.find(v => v.slotId === "token_eyes")!.content?.kind).toBe("vector");
     expect(render(e, "dance", 325).visuals).toEqual(happy.visuals);
     const bare = tokenEntity("Без лица", 0, {});
+    expect(render(bare, "dance", 325).visuals.filter(v => v.slotId).map(v=>v.slotId)).toEqual(['token_mouth']);
+    bare.appearance!.tokenFace={emotion:'neutral',blink:false,mouthMotion:true,showMouth:false};
     expect(render(bare, "dance", 325).visuals.some(v => v.slotId)).toBe(false);
     e.appearance!.tokenFace = { emotion: "neutral", blink: false, mouthMotion: false };
     expect(render(e, "idle", 1100).visuals.find(v => v.slotId === "token_eyes")!.content?.kind).toBe("composite");

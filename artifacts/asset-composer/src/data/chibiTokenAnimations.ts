@@ -1,3 +1,6 @@
+import { TOKEN_RANGED_ANIMATIONS, bowHand } from "./tokenRangedAnimations";
+import { TOKEN_FACE_ANIMATIONS } from './tokenFaceAnimations';
+import { RANGED_HAND_REST } from "../lib/rangedAttachment";
 import type { AnimationClip, BoneTransform } from "@/domain/types";
 import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
 import { deduplicateAnimations } from "../lib/animationDuplicates";
@@ -117,8 +120,8 @@ for (const running of [false, true]) generatedAnimations.push(clip(`axe_chop${ru
 }));
 generatedAnimations.push(clip("bow_attack", "Лук · выстрел", 1400, false, {
   chest: [{}, { rotation: -3 }, { rotation: -5 }, { rotation: -6 }, { rotation: 3 }, {}],
-  token_weapon: [{}, { tx: 8, ty: -35, rotation: 0, scaleX: .92 }, { tx: 12, ty: -35, scaleX: .85 }, { tx: 12, ty: -35, scaleX: .82 }, { tx: 5, ty: -35, scaleX: 1.08 }, {}],
-  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:8,ty:-35,scaleX:.92}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.85}), tokenNockedArrowPose({tx:12,ty:-35,scaleX:.82}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -63 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -63 }],
+  token_weapon: [{}, { tx: 18, ty: -12 }, { tx: 18, ty: -12 }, { tx: 18, ty: -12 }, { tx: 16, ty: -12 }, {}],
+  token_arrow: [{ scaleX: 0, scaleY: 0 }, tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), tokenNockedArrowPose({tx:18,ty:-12,scaleX:1}), { scaleX: 1, scaleY: 1, rotation: 90, tx: 150, ty: -40 }, { scaleX: 0, scaleY: 0, rotation: 90, tx: 260, ty: -40 }],
 }));
 
 // Repeated spring steps continue underneath each running weapon action.
@@ -134,6 +137,15 @@ for (const c of generatedAnimations.filter(c => c.name.endsWith("_run"))) {
 
 generatedAnimations.push(...createTokenWorkAnimations(clip, generatedAnimations));
 generatedAnimations.push(...createTokenWeaponCombat(clip));
+generatedAnimations.push(...TOKEN_RANGED_ANIMATIONS);
+generatedAnimations.push(...TOKEN_FACE_ANIMATIONS);
+const staffWalk=structuredClone(generatedAnimations.find(c=>c.name==='walk_with_staff')!);
+Object.assign(staffWalk,{id:'token__staff_walk',name:'staff_walk',label:'Посох · ходьба с опорой'});
+for(const track of staffWalk.layers.flatMap(l=>l.tracks).filter(t=>t.boneId==='token_weapon'))for(const k of track.keyframes)k.transform.tx+=35;
+generatedAnimations.push(staffWalk);
+for(const c of generatedAnimations.filter(c=>['bow_attack','bow_aim_shoot','full_draw_shot'].includes(c.name))){
+  c.layers[0].tracks.push({boneId:'token_draw',keyframes:bowHand(-17.16,-28,RANGED_HAND_REST.shortbow).map(([f,p])=>({timeMs:f*c.durationMs,easing:'linear',transform:{...neutral,...p}}))});
+}
 
 /** Legacy definitions only recognize saved projects and document removed aliases. */
 export const TOKEN_LEGACY_ANIMATIONS = generatedAnimations;
@@ -151,13 +163,18 @@ export const TOKEN_ANIMATIONS = deduplicated.unique.map(c=>({...c,label:sharedLa
 export const TOKEN_ANIMATION_ALIASES: Record<string, string> = { ...deduplicated.aliases, forge_work: "anvil_hammer", forge_craft: "anvil_hammer" };
 export const canonicalTokenAnimationName = (name: string) => TOKEN_ANIMATION_ALIASES[name] ?? name;
 export function tokenWeaponAnimationName(itemId: string): string | null {
-  const name = TOKEN_WEAPON_ANIMATIONS[itemId.replace(/^token_item_/, "")];
+  const key=itemId.replace(/^token_item_/, "");
+  const tool=({work_tools_0:'mine',work_tools_3:'hammer_strike',work_tools_14:'scrape_hide',weapons_6:'shield_block'} as Record<string,string>)[key];
+  if(tool)return canonicalTokenAnimationName(tool);
+  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key];
   return name ? canonicalTokenAnimationName(name) : null;
 }
 export const tokenAnimationTaskMatches = (name: string, task: string) =>
   [name, ...Object.keys(TOKEN_ANIMATION_ALIASES).filter(alias => TOKEN_ANIMATION_ALIASES[alias] === name)].some(n => tokenTaskMatches(n, task));
 
 export function tokenRecommendedItem(name: string): string | null {
+  const equipment=({crossbow_shoot_reload:'materials_crossbow',longbow_shoot:'materials_long_bow',drum_play:'materials_drum',wand_cast:'materials_wand',sickle_harvest:'materials_sickle',staff_walk:'materials_staff'} as Record<string,string>)[name];
+  if(equipment)return equipment;
   const combat = TOKEN_WEAPON_COMBAT.find(c => c.name === name);
   if (combat) return combat.recommended;
   const action = tokenAction(name);

@@ -138,6 +138,8 @@ const SkinMeshSchema = z.object({
 const DepthSlotSchema = z.enum(["FAR_BACK","FAR_LIMB","BODY_BACK","BODY","CROSS_BODY","BODY_FRONT","NEAR_LIMB","HAND_FRONT","EQUIPMENT_FRONT"]);
 
 const ItemPartSchema = z.object({
+  rangedMotion:z.object({kind:z.enum(["crossbow","longbow","shortbow"]),role:z.enum(["body","string","projectile","support"]),width:z.number().positive(),height:z.number().positive(),clips:z.array(z.string())}).optional(),
+  visibleInClips:z.array(z.string()).optional(),
   occludedByBones: z.array(z.string().min(1)).optional(),
   depthBinding: z.object({boneId:z.string(),nearSlot:DepthSlotSchema,farSlot:DepthSlotSchema}).optional(),
   mesh: SkinMeshSchema.optional(),
@@ -371,7 +373,7 @@ export const EntitySchema = z.object({
   bodyMorphPresetId: z.string().nullable().optional(),
   appearance: z.object({
     tokenAge: z.enum(["child", "teen", "adult", "elder"]).optional(),
-    tokenFace: z.object({ emotion: z.enum(["auto", "neutral", "happy", "angry", "sad", "surprised"]), blink: z.boolean(), mouthMotion: z.boolean() }).optional(),
+    tokenFace: z.object({ emotion: z.enum(["auto", "neutral", "happy", "angry", "sad", "surprised","pain","disgust"]), blink: z.boolean(), mouthMotion: z.boolean(),showMouth:z.boolean().optional(),mouthPose:z.enum(['auto','rest','m','a','e','o','f','clench','shout','surprise','gasp','pain','disgust']).optional() }).optional(),
     view: z.enum(["front", "right", "left"]).optional(),
     projection: z.enum(["profile", "authored"]).optional(),
     sex: z.enum(["male", "female"]),

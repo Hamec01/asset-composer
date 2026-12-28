@@ -156,7 +156,11 @@ export function TimelinePanel() {
         { group: "Бытовые действия", match: (name: string) => ["work", "trade", "carry", "pickup", "hang", "plough", "hide"].includes(name) },
         { group: "Бой и инструменты", match: (name: string) => /attack|block|chop/.test(name) },
       ];
-      return categories.map(({ group, match }) => ({ group, clips: familyClips.filter(c => match(c.name)) })).filter(g => g.clips.length);
+      const groups=categories.map(({ group, match }) => ({ group, clips: familyClips.filter(c => match(c.name)) })).filter(g => g.clips.length);
+      const used=new Set(groups.flatMap(g=>g.clips.map(c=>c.id)));
+      const other=familyClips.filter(c=>!used.has(c.id));
+      if(other.length)groups.push({group:'Другие',clips:other});
+      return groups;
     }
     const groups: { group: string; clips: typeof familyClips }[] = [];
     const usedIds = new Set<string>();

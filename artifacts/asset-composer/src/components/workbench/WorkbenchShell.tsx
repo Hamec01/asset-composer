@@ -27,6 +27,10 @@ import { loadMetallurgyPack } from "@/data/metallurgyPack";
 import { loadTerrainPack } from "@/data/terrainPack";
 import { loadNatureBrush, loadNatureExpansion } from "@/data/natureExpansion";
 import { loadFantasyVillage } from "@/data/fantasyVillage";
+import { THEEND_GAME, THEEND_GAME_SECTIONS } from "@/data/theEndGame";
+import {loadChibiWolves} from '@/data/chibiWolves';
+import {loadChibiBeasts} from '@/data/chibiBeasts';
+import { ensureEnvironmentAsset } from "@/lib/theEndEnvironment";
 import { studioCommit } from "@/lib/studioActions";
 
 export function WorkbenchShell({ children, dashboard = false }: { children: ReactNode; dashboard?: boolean }) {
@@ -54,8 +58,11 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   const [natureBusy,setNatureBusy]=useState(false);
   const [natureBrushBusy, setNatureBrushBusy] = useState(false);
   const [villageBusy,setVillageBusy]=useState(false);
+  const [gameBusy, setGameBusy] = useState(false);
   const [terrainReview,setTerrainReview]=useState(false);
   const [forestryPeopleBusy,setForestryPeopleBusy]=useState(false);
+  const [wolvesBusy,setWolvesBusy]=useState(false);
+  const [beastsBusy,setBeastsBusy]=useState(false);
   const [settlementBusy,setSettlementBusy]=useState(false);
   const [settlementUpgradesBusy,setSettlementUpgradesBusy]=useState(false);
   const target = exportEntityFor(project, ui.activeAsset);
@@ -84,6 +91,19 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     } finally {
       setNatureBrushBusy(false);
     }
+  }
+  /** The game's own sprites, one section of them in the library. */
+  async function showGameSprites(section: string) {
+    setGameBusy(true);
+    try {
+      const have = new Set(useStore.getState().project.entities.map(e => e.id));
+      const absent = THEEND_GAME.assets.find(a => !have.has(a.id));
+      if (absent) await ensureEnvironmentAsset(absent.id);
+      showLibrary("environment");
+      useWorkbench.setState({ libraryQuery: section });
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Не удалось загрузить спрайты игры");
+    } finally { setGameBusy(false); }
   }
   async function importWoundSheets() {
     setWoundsBusy(true);
@@ -133,6 +153,11 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
         <button disabled={resourcesBusy} title="Добавить или обновить рисованный набор в стиле деревьев" onClick={async()=>{setResourcesBusy(true);try{const edit=await loadPaintedResourcePack();studioCommit('Обновить ресурсы в стиле деревьев',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить ресурсы');}finally{setResourcesBusy(false);}}}><Trees size={18}/><span>{resourcesBusy?'Загрузка ресурсов…':'Костёр, ягоды, камни'}</span></button>
         <button disabled={treesBusy} title="Добавить дуб, сосну и берёзу с анимациями рубки" onClick={async()=>{setTreesBusy(true);setSettingsError('');try{const edit=await addTreePack();studioCommit('Добавить три дерева с анимациями',edit);showLibrary('environment');}catch(e){setSettingsError(e instanceof Error?e.message:'Не удалось загрузить деревья');}finally{setTreesBusy(false);}}}><Trees size={18}/><span>{treesBusy?'Загрузка деревьев…':'Три дерева'}</span></button>
             </details>
+            <details><summary>Спрайты игры · {THEEND_GAME.assets.length}</summary>
+              {THEEND_GAME_SECTIONS.map(({ name, count }) => <button key={name} disabled={gameBusy} title={`Спрайты THE END: ${name}`} onClick={() => { void showGameSprites(name); }}>
+                <Layers size={18}/><span>{gameBusy ? "Загрузка…" : `${name} · ${count}`}</span>
+              </button>)}
+            </details>
             <details><summary>Дома и поселения</summary>
           <button disabled={villageBusy} title="Фэнтезийные дома, магазины, украшения, дороги и отдельные вывески" onClick={async()=>{setVillageBusy(true);try{const edit=await loadFantasyVillage();studioCommit('Добавить дома и улицы',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить дома и улицы');}finally{setVillageBusy(false);}}}><Home size={18}/><span>{villageBusy?'Загрузка домов…':'Дома и улицы'}</span></button>
           <button disabled={metallurgyBusy} title="Кузница, угольная яма, факелы и предметы — 16 октября" onClick={async()=>{setMetallurgyBusy(true);try{const edit=await loadMetallurgyPack();studioCommit('Добавить металлургию и факелы',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить металлургию');}finally{setMetallurgyBusy(false);}}}><Paintbrush size={18}/><span>{metallurgyBusy?'Загрузка…':'Кузница и факелы'}</span></button>
@@ -146,6 +171,8 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
             <button onClick={() => showLibrary('character')}><LibraryBig size={18}/><span>Библиотека персонажей</span></button>
         <button disabled={forestryPeopleBusy} title="Добавить шесть профессий, одежду и лесные инструменты" onClick={async()=>{setForestryPeopleBusy(true);try{const edit=await loadForestryPeople();studioCommit('Добавить работников лесного хозяйства',edit);showLibrary('character');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить работников');}finally{setForestryPeopleBusy(false);}}}><UserRound size={18}/><span>{forestryPeopleBusy?'Загрузка работников…':'Лесные профессии'}</span></button>
         <button title="Чиби-пак" onClick={() => useWorkbench.setState({ chibiPackOpen: true })}><UserRound size={18} /><span>Чиби-пак</span></button>
+        <button disabled={wolvesBusy} title="Чёрный, белый и серый волк: стояние, шаг, бег, сон, атака, защита, вой, смерть, боль и еда" onClick={async()=>{setWolvesBusy(true);try{studioCommit('Добавить волков чиби',await loadChibiWolves());showLibrary('character');useWorkbench.setState({libraryQuery:'Волк'});}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить волков');}finally{setWolvesBusy(false);}}}><UserRound size={18}/><span>{wolvesBusy?'Загрузка волков…':'Волки · чиби'}</span></button>
+        <button disabled={beastsBusy} title="Новые дикие звери с покадровыми действиями вправо и влево" onClick={async()=>{setBeastsBusy(true);try{studioCommit('Добавить диких зверей чиби',await loadChibiBeasts());showLibrary('character');useWorkbench.setState({libraryQuery:''});}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить зверей');}finally{setBeastsBusy(false);}}}><UserRound size={18}/><span>{beastsBusy?'Загрузка зверей…':'Звери · чиби'}</span></button>
         <button title="Жесты кистей для чиби, шесть палитр и оба направления" onClick={() => setHandGallery(true)}><Paintbrush size={18} /><span>Ладони и жесты · 96</span></button>
         <button disabled={woundsBusy} title="Десять редактируемых листов, по шесть следов боя в каждом" onClick={() => { void importWoundSheets(); }}><Paintbrush size={18} /><span>{woundsBusy ? "Загрузка следов…" : "Следы боя · 60"}</span></button>
           </details>
@@ -170,7 +197,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     <CreateAssetWizard /><HelpDialog />
     <Dialog open={terrainReview} onOpenChange={setTerrainReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Чиби-ландшафт · 56 элементов</DialogTitle><DialogDescription>Поверхности, берега, реки и рельеф. Первая художественная партия; швы ещё требуют подгонки.</DialogDescription><iframe title="Каталог ландшафта" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/terrain-pack-v1/index.html`}/></DialogContent></Dialog>
     <Dialog open={buildingReview} onOpenChange={setBuildingReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Лагерь · проверка входа</DialogTitle><DialogDescription>Дверь, проход под крышей и обход здания. Тестовая сцена редактора, не изменение игры.</DialogDescription><iframe title="Взаимодействие чиби со зданием" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/forestry-buildings-v1/interaction.html`}/></DialogContent></Dialog>
-    <Dialog open={handGallery} onOpenChange={setHandGallery}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Ладони и жесты чиби · 96 спрайтов</DialogTitle><DialogDescription>Восемь жестов, четыре цвета кожи, кожаная перчатка и стальная рукавица. Показаны оба направления.</DialogDescription><iframe title="Спрайты ладоней чиби" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/chibi-hands-v1/index.html`}/></DialogContent></Dialog>
+    <Dialog open={handGallery} onOpenChange={setHandGallery}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Ладони и жесты чиби</DialogTitle><DialogDescription>Восемь жестов, четыре цвета кожи, тканевая и кожаная перчатки, стальная рукавица. Показаны оба направления.</DialogDescription><iframe title="Спрайты ладоней чиби" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/chibi-hands-v1/index.html`}/></DialogContent></Dialog>
     <ChibiPackDialog open={ui.chibiPackOpen} onClose={() => useWorkbench.setState({ chibiPackOpen: false })} />
     <ImportDialog />
     {target ? <ExportDialog entityId={target.id} objectName={ui.activeAsset?.kind === "item" && !project.editorMeta.spriteEditorDocuments.some(d => d.studioEntityId === target.id) ? project.items.find(i => i.id === ui.activeAsset?.id)?.name : undefined} /> : <Dialog open={editor.isExportOpen} onOpenChange={v => { if (!v) useStore.getState().closeExport(); }}><DialogContent><DialogTitle>Что можно экспортировать?</DialogTitle><DialogDescription>Экспорт создаёт изображения и данные выбранного объекта. Сохранение проекта доступно для всех рисунков.</DialogDescription><p>{ui.activeAsset?.kind === "item" ? "Наденьте предмет на персонажа в разделе «Подгонка к персонажу». Экспорт будет содержать персонажа с этим предметом. Для объекта окружения можно создать собственный скелет." : "Откройте персонажа либо создайте скелет рисунка в разделе «Скелет». Достаточно одной корневой кости для экспорта неподвижного рисунка."}</p><div className="dialog-actions"><button className="action-primary" onClick={() => { useStore.getState().closeExport(); if (ui.activeAsset) switchWorkspace(ui.activeAsset.kind === "item" && !project.items.find(i => i.id === ui.activeAsset?.id)?.tags.some(t => t.startsWith("world_")) ? "fit" : "rig"); else showLibrary(); }}>Перейти к объекту</button><button className="action-secondary" onClick={() => { void saveProjectFile(); }}>Сохранить проект</button><button onClick={() => useWorkbench.setState({ helpTopic: "export" })}>Инструкция по экспорту</button></div></DialogContent></Dialog>}

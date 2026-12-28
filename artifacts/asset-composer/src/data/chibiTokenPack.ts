@@ -1,3 +1,6 @@
+import { rangedParts } from "./tokenRangedEquipment";
+import paintedMouths from '../../public/asset-packs/chibi-tokens-v1/mouths-v1.json';
+import materialsEquipment from "../../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
 import atlasData from "../../public/asset-packs/chibi-tokens-v1/atlases.json";
 import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategory, LicenseMeta, Project, Template, VisualAsset, VisualContent } from "@/domain/types";
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
@@ -59,6 +62,8 @@ export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((nam
   id: `${g.atlas}_${index}`, name, atlas: g.atlas, index, slot: g.slot, bone: g.bone, category: g.category,
   width: g.width, height: g.height, x: g.x ?? 0, y: g.y ?? 0,
 })));
+TOKEN_MODULES.push(...materialsEquipment as TokenModule[]);
+TOKEN_MODULES.push(...paintedMouths as TokenModule[]);
 // Each arsenal sprite has its own atlas and motion. Keep painted proportions.
 for (const [atlas, name, height] of [
   ["arsenal_halberd", "Алебарда", 190],
@@ -232,8 +237,9 @@ export function tokenTemplate(skin = 0): Template {
     id, name: `Чиби-токен · ${TOKEN_SKINS[skin]}`, description: "Рисованный чиби без рук и ног. Модульное лицо, одежда и плавающее оружие.",
     skeletonFamily: "chibi_token_v1", rigFamilyId: "chibi_token_v1", viewProfile: "side_view", defaultFacing: "east", entityTypes: ["character"],
     bones: [bone("root", "Весь персонаж", null, 0, 0), bone("chest", "Корпус", "root", 0, -42), bone("head", "Голова", "chest", 0, -30),
-      bone("token_weapon", "Предмет справа", "root", 85, -63), bone("token_offhand", "Щит у корпуса", "chest", -54, -16),
-      bone("token_arrow", "Стрела", "root", 85, -63), bone("token_cover", "Укрытие", "root", 0, 0), bone("token_hook", "Крючок", "root", 105, -153), bone("token_base", "Подставка", "root", 0, 0), bone("token_support", "Второй рабочий предмет", "root", -75, -70), bone("token_station", "Рабочее место", "root", 140, 0)],
+      bone("token_weapon", "Предмет справа", "root", 85, -63), bone("token_draw", "Кисть натяжения / перезарядки", "token_weapon",0,0), bone("token_offhand", "Щит у корпуса", "chest", -54, -16),
+      bone("token_arrow", "Стрела", "root", 85, -63), bone("token_cover", "Укрытие", "root", 0, 0), bone("token_hook", "Крючок", "root", 105, -153), bone("token_base", "Подставка", "root", 0, 0), bone("token_support", "Второй рабочий предмет", "root", -75, -70), bone("token_station", "Рабочее место", "root", 140, 0),
+      bone("token_palm_main", "Правая ладонь · посадка", "chest", 0, 0), bone("token_palm_off", "Левая ладонь · посадка", "chest", 0, 0)],
     slots: Object.entries(slotLabels).map(([slot, name]) => {
       const modules = TOKEN_MODULES.filter(m => m.slot === slot);
       return { id: slot, name, boneId: modules[0].bone, zIndex: depths[slot], allowedCategories: [...new Set(modules.map(m => m.category))], required: false, defaultItemId: null };
@@ -245,7 +251,7 @@ export function tokenTemplate(skin = 0): Template {
   };
 }
 export function tokenItems(): Item[] {
-  return TOKEN_MODULES.map(m => ({
+  const items:Item[] = TOKEN_MODULES.map(m => ({
     id: `token_item_${m.id}`, name: m.name, description: "Чиби-токены v1 · отдельный модуль рисованного атласа", category: m.category,
     compatibility: { skeletonFamilies: ["chibi_token_v1"], species: [], viewProfiles: ["side_view"] }, allowedSlots: [m.slot], fitProfile: "standard",
     paletteChannels: [], hasOwnAnimation: false, animationClipId: null, anchorRules: {}, svgLayers: [], coordinateMode: "bone_local",
@@ -256,6 +262,11 @@ export function tokenItems(): Item[] {
       ...(tokenWeaponAnimationName(m.id) ? [`token-weapon-animation:${tokenWeaponAnimationName(m.id)}`] : []),
       ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
   }));
+  for(const item of items){
+    const m=TOKEN_MODULES.find(m=>item.id===`token_item_${m.id}`)!;item.parts=rangedParts(item,m)??item.parts;
+    if(m.id==='materials_drum')item.parts!.push({id:'drum-striking-hand',boneId:'token_draw',content:{kind:'raster',assetId:'token_atlas_ranged_hand_open'},metrics:{viewBoxX:0,viewBoxY:0,viewBoxWidth:128,viewBoxHeight:128,visualMinX:0,visualMinY:0,visualWidth:128,visualHeight:128},pivot:{x:0,y:0,preset:'custom'},localTransform:{x:-14.49,y:-16.1,rotation:0,scaleX:.23,scaleY:.23},coordinateMode:'bone_local',zOffset:10,visibleInClips:['drum_play']});
+  }
+  return items;
 }
 export function tokenClips(templateId: string, includeLegacyAliases = false): AnimationClip[] {
   return (includeLegacyAliases ? TOKEN_LEGACY_ANIMATIONS : TOKEN_ANIMATIONS).map(c => ({ ...structuredClone(c), id: `${templateId}__${c.name}`, templateId }));

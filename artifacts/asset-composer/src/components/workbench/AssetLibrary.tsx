@@ -24,6 +24,10 @@ export function AssetThumbnail({ entry }: { entry: AssetEntry }) {
   }, [entity, template, project.animationClips, project.items, project.assets, project.editorMeta.spriteEditorDocuments]);
   if (tokenSvg) return <span className="asset-svg" role="img" aria-label={`Предпросмотр ${entry.name}`} dangerouslySetInnerHTML={{ __html: tokenSvg }} />;
   if (entry.documentId) return <VisualThumbnail visual={{ content: { kind: "document", documentId: entry.documentId } }} />;
+  // An object of the surroundings that is one drawing is shown as that drawing, not as an icon of its category.
+  const layers = entity && !tokenSvg ? project.editorMeta.spriteEditorDocuments.find(d => d.id === entity.visuals?.[0]?.editorDocumentId)?.layers : undefined;
+  const picture = layers?.length === 1 && layers[0].kind === "raster" ? layers[0].assetId : undefined;
+  if (picture) return <VisualThumbnail visual={{ content: { kind: "raster", assetId: picture } }} />;
   if (item?.svgLayers[0]) return <VisualThumbnail visual={item.svgLayers[0]} />;
   if (item?.parts?.[0]) return <VisualThumbnail visual={item.parts[0]} />;
   if (template?.thumbnailSvg) return <span className="asset-svg" dangerouslySetInnerHTML={{ __html: sanitizeSvg(template.thumbnailSvg) }} />;
@@ -33,7 +37,8 @@ export function AssetThumbnail({ entry }: { entry: AssetEntry }) {
 export function AssetLibrary() {
   const project = useStore(s => s.project);
   const category = useWorkbench(s => s.libraryCategory);
-  const [query, setQuery] = useState("");
+  const query = useWorkbench(s => s.libraryQuery);
+  const setQuery = (libraryQuery: string) => useWorkbench.setState({ libraryQuery });
   const [view, setView] = useState<"grid" | "list">("grid");
   const [source, setSource] = useState("mine");
   const [remove, setRemove] = useState<AssetEntry | null>(null);

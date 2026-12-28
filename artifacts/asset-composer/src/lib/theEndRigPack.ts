@@ -10,6 +10,7 @@ import { tokenExpressionAt } from "./chibiFace";
 import { isTokenTwoHanded } from "./chibiEquipment";
 import { createSvgAssetRegistry, visualSvg } from "./visualRenderer";
 import type { VisualResources } from "./visualContent";
+import {buildRigMouthSheet,rigFaceFrameKey} from './theEndRigMouths';
 
 /**
  * Pack for the THE END engine: everything except the head is assembled at runtime from the shared atlases and
@@ -17,7 +18,7 @@ import type { VisualResources } from "./visualContent";
  * The head (face, hair, hat, masks) is rendered here per look, hat and expression, exactly as the editor draws it.
  */
 export const RIG_AGES = ["child", "teen", "adult", "elder"] as const;
-export const RIG_EXPRESSIONS = ["neutral", "happy", "angry", "sad", "surprised", "blink"] as const;
+export const RIG_EXPRESSIONS = ["neutral", "happy", "angry", "sad", "surprised", "pain", "disgust", "blink"] as const;
 /** Head cell in head-bone units. Wide enough for plumes and long hair. */
 export const RIG_HEAD_RECT = [-140, -260, 280, 320] as const;
 const HEAD_CELL = { width: 560, height: 640 };
@@ -40,6 +41,8 @@ function moduleLocals(template: Template, items: Item[], resources: VisualResour
   const headSlots = new Set(template.slots.filter(s => s.boneId === "head").map(s => s.id));
   const modules: Record<string, unknown> = {};
   for (const m of TOKEN_MODULES) {
+    // Inventory-only jewellery has its own Composer template, outside the character rig.
+    if (!template.slots.some(slot => slot.id === m.slot)) continue;
     // A closed helmet and two-handed rules are read by the engine; here each module stands alone.
     const entity = tokenEntity("rest", 0, { [m.slot]: m.id }, "idle");
     const scene = evaluateExportScene(entity, template, clips, items, [], spec, undefined, resources);
@@ -79,7 +82,7 @@ export function buildRigAnimations(age: typeof RIG_AGES[number], onlyClips?: str
       const timeMs = frame * 1000 / clip.fps;
       const skeleton = evaluateSkeleton(template.bones, resolveClipPose(clip, timeMs), entity.bodyMorphs, entity.appearance);
       const expression = tokenExpressionAt(entity, { clip, timeMs } as never);
-      faces.push(expression.dead || expression.blink < .5 ? "blink" : expression.emotion);
+      faces.push(rigFaceFrameKey(expression));
       return Object.fromEntries([...skeleton.bones].map(([id, bone]) => [id, round(worldBoneToMatrix(bone))]));
     });
     result[clip.name] = { label: clip.label, fps: clip.fps, durationMs: clip.durationMs, loops: clip.loops, frames, faces,
@@ -100,7 +103,7 @@ export function buildRigLookSheet(request: RigLookRequest, items: Item[], resour
   let index = 0;
   for (const hat of hats) for (const expression of RIG_EXPRESSIONS) {
     const entity: Entity = structuredClone(original);
-    entity.appearance = { ...entity.appearance!, tokenFace: { emotion: expression === "blink" ? "neutral" : expression, blink: expression === "blink", mouthMotion: true } as never };
+    entity.appearance = { ...entity.appearance!,view:'right', tokenFace: { emotion: expression === "blink" ? "neutral" : expression, blink: expression === "blink", mouthMotion: true,showMouth:false } as never };
     entity.slots = entity.slots.map(s => s.slotId === "token_headgear" ? { ...s, itemId: hat ? `token_item_${hat}` : null } : s);
     const timeMs = expression === "blink" ? Math.min(1100, idle.durationMs * .6) : 325;
     const scene = evaluateExportScene(entity, template, [idle], items, [], { key: "head", clip: idle, frame: 0, timeMs }, undefined, resources);
@@ -113,10 +116,12 @@ export function buildRigLookSheet(request: RigLookRequest, items: Item[], resour
   const width = columns * HEAD_CELL.width, height = Math.ceil(cells.length / columns) * HEAD_CELL.height;
   const [hx, hy, hw, hh] = RIG_HEAD_RECT;
   const body = cells.map(c => `<svg x="${c.x}" y="${c.y}" width="${HEAD_CELL.width}" height="${HEAD_CELL.height}" viewBox="${hx} ${hy} ${hw} ${hh}">${c.svg}</svg>`).join("");
+  const mouths=buildRigMouthSheet(original,hats,items,resources);
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${registry.definitions()}${body}</svg>`,
     heads: Object.fromEntries(cells.map(c => [c.key, [c.x, c.y, HEAD_CELL.width, HEAD_CELL.height]])),
     width, height,
+    mouthSvg:mouths.svg,mouthWidth:mouths.width,mouthHeight:mouths.height,mouths:mouths.frames,
     slots: Object.fromEntries(original.slots.filter(s => s.itemId).map(s => [s.slotId, s.itemId!.replace("token_item_", "")])),
     skin, sex: original.appearance?.sex ?? "male", age: original.appearance?.tokenAge ?? "adult", name: original.name, id: request.id,
   };
@@ -133,7 +138,7 @@ export function buildRigManifest(items: Item[], resources: VisualResources, look
     modules: Object.fromEntries(Object.entries(allModules).filter(([, m]) => atlases.includes(m.atlas))),
     bodies: bodies(items, resources),
     ages: Object.fromEntries(RIG_AGES.map(age => [age, `animations-${age}.json`])),
-    looks: looks.map(l => ({ id: l.id, name: l.name, age: l.age, sex: l.sex, skin: l.skin, slots: l.slots, sheet: `looks/${l.id}.png`, sheetSize: [l.width, l.height], heads: l.heads })),
+    looks: looks.map(l => ({ id: l.id, name: l.name, age: l.age, sex: l.sex, skin: l.skin, slots: l.slots, sheet: `looks/${l.id}.png`, sheetSize: [l.width, l.height], heads: l.heads,mouthSheet:`looks/${l.id}-mouths.png`,mouthSheetSize:[l.mouthWidth,l.mouthHeight],mouths:l.mouths })),
   };
 }
 

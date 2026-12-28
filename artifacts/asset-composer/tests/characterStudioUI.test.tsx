@@ -25,7 +25,7 @@ describe("character studio workflow", () => {
       await act(async () => root.render(<Workflow />));
       await act(async () => (host.querySelector('[data-testid="dashboard-new"]') as HTMLButtonElement).click());
       expect(useStore.getState().editor.appState).toBe("ide");
-      expect(document.body.textContent).toContain("Телосложение");
+      expect(document.body.textContent).toContain("Выберите персонажа");
       await act(async () => (document.querySelector('[data-testid="wizard-template-biped_profile_base_v1"]') as HTMLButtonElement).click());
       await act(async () => (document.querySelector('[data-testid="wizard-create-btn"]') as HTMLButtonElement).click());
       expect(useStore.getState().project.entities).toHaveLength(1);

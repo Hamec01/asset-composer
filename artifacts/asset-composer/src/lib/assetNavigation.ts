@@ -80,7 +80,7 @@ export function showLibrary(category: AssetCategory | "all" = "all") {
   animController.pause();
   useStore.getState().setPlaybackPlaying(false);
   useStore.getState().setAppState("ide");
-  useWorkbench.setState({ screen: "library", libraryCategory: category });
+  useWorkbench.setState({ screen: "library", libraryCategory: category, libraryQuery: "" });
 }
 export function beginCreation(category: AssetCategory | null = null, newProject = false) {
   if (newProject) { void saveLocalCopy(); useStore.getState().newProject(); useWorkbench.setState({ activeAsset: null, contexts: {}, screen: "library" }); }

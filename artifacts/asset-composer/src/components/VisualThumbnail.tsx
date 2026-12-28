@@ -40,6 +40,8 @@ export function VisualThumbnail({
       <img
         src={contentUri(content, { assets: assets ?? {}, documents })}
         alt="Предпросмотр рисунка"
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-contain"
       />
     );

@@ -348,6 +348,24 @@ export function contentSvg(
   assets = getVisualResources().assets,
   registry?: SvgAssetRegistry,
 ): string {
+  if(registry && content.kind==='vector' && /<image\b/.test(content.svgData)){
+    let svg=scaleSvgToFit(content.svgData,width,height,'v2_vector');
+    const ids=new Map<string,string>();
+    svg=svg.replace(/\bid="([^"]+)"/g,(_,id)=>{const unique=registry.uniqueId(id);ids.set(id,unique);return `id="${unique}"`;});
+    svg=svg.replace(/url\(#([^\)]+)\)/g,(_,id)=>`url(#${ids.get(id)??id})`);
+    svg=svg.replace(/href="#([^"]+)"/g,(_,id)=>`href="#${ids.get(id)??id}"`);
+    // Keep uploaded painted artwork shared across phases instead of embedding it in every SVG data URL.
+    svg=svg.replace(/<image\b([^>]*?)\/?\s*>/g,(_,attrs:string)=>{
+      const get=(name:string)=>attrs.match(new RegExp('(?:^|\\s)'+name+'="([^"]*)"'))?.[1];
+      const href=get('href');if(!href)return `<image${attrs}/>`;
+      const uri=href.replaceAll('&amp;','&'),asset=Object.values(assets).find(a=>a.dataUri===uri);
+      if(!asset)return `<image${attrs}/>`;
+      const x=get('x')??'0',y=get('y')??'0',w=get('width')??'1',h=get('height')??'1';
+      const rest=attrs.replace(/(?:^|\s)(?:href|x|y|width|height|preserveAspectRatio)="[^"]*"/g,'').replace(/\/$/,'');
+      return `<g ${rest}><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${asset.width} ${asset.height}" preserveAspectRatio="${get('preserveAspectRatio')??'xMidYMid meet'}"><use href="#${registry.reference(uri)}" transform="scale(${asset.width} ${asset.height})"/></svg></g>`;
+    });
+    return svg;
+  }
   // Collapse an axis-aligned crop + placement into ONE SVG viewport. Nested
   // viewport clips can incorrectly cut the translated tail of a wide atlas in
   // resvg. The outer clip is redundant only when the whole window fits inside.

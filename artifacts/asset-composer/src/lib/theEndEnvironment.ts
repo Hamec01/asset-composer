@@ -1,6 +1,7 @@
 import type { Project } from "@/domain/types";
 import { NATURE_BRUSH, NATURE_EXPANSION, loadNatureBrush, loadNatureExpansion } from "@/data/natureExpansion";
 import { VILLAGE_PACK, loadFantasyVillage } from "@/data/fantasyVillage";
+import { THEEND_GAME, loadTheEndGame } from "@/data/theEndGame";
 import { useStore } from "@/store";
 import { studioCommit } from "./studioActions";
 
@@ -9,6 +10,7 @@ const packs = [
   { ids: NATURE_EXPANSION.assets.map(a => a.id), load: loadNatureExpansion },
   { ids: NATURE_BRUSH.assets.map(a => a.id), load: loadNatureBrush },
   { ids: VILLAGE_PACK.assets.map(a => a.id), load: loadFantasyVillage },
+  { ids: THEEND_GAME.assets.map(a => a.id), load: loadTheEndGame },
 ];
 export const THEEND_ENVIRONMENT_IDS = packs.flatMap(pack => pack.ids);
 export function missingEnvironmentPacks(project: Project) {

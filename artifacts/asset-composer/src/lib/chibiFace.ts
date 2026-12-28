@@ -2,9 +2,10 @@ import type { CharacterAppearance, Entity, EvaluatedVisual, Item, Matrix2D } fro
 import type { AnimationContext } from "./animationContext";
 import { identity, inverse, multiply, translation, transformAABB, transformPoint } from "./matrixUtils";
 import { eyeOpennessAt } from "./faceAnimation";
+import {animatedMouthPose,paintedMouthContent} from '@/data/chibiMouths';
 
-export const DEFAULT_TOKEN_FACE: NonNullable<CharacterAppearance["tokenFace"]> = { emotion: "auto", blink: true, mouthMotion: true };
-export const TOKEN_EMOTIONS = [{ value: "auto", label: "По анимации" }, { value: "neutral", label: "Спокойствие" }, { value: "happy", label: "Радость" }, { value: "angry", label: "Злость" }, { value: "sad", label: "Грусть" }, { value: "surprised", label: "Удивление" }] as const;
+export const DEFAULT_TOKEN_FACE: NonNullable<CharacterAppearance["tokenFace"]> = { emotion: "auto", blink: true, mouthMotion: true,showMouth:true,mouthPose:'auto' };
+export const TOKEN_EMOTIONS = [{ value: "auto", label: "По анимации" }, { value: "neutral", label: "Спокойствие" }, { value: "happy", label: "Радость" }, { value: "angry", label: "Злость" }, { value: "sad", label: "Грусть" }, { value: "surprised", label: "Удивление" },{value:'pain',label:'Боль'},{value:'disgust',label:'Неприязнь'}] as const;
 
 /** Mouth sockets measured inside the transparent opening of each original atlas crop. */
 export const TOKEN_BEARD_MOUTHS: Record<string, { x: number; y: number; w: number; h: number }> = {
@@ -23,16 +24,18 @@ export function tokenExpressionAt(entity: Entity, context?: AnimationContext) {
   const name = context?.clip.name ?? "";
   const speaking = /trade|talk|teach|stories|shout|dispute|care_gathering|alarm_horn/.test(name);
   const emotion = config.emotion !== "auto" ? config.emotion : !context ? "neutral"
-    : /dance|child_run_play|rock_baby/.test(name) ? "happy" : /indignation|attack|chop|block|slash_combo|spear_thrust|spear_throw|punch/.test(name) ? "angry"
-    : /fall|jump/.test(name) ? "surprised" : /death|hide|cower|mourn/.test(name) ? "sad" : "neutral";
+    : /pain|hurt|^hit$/.test(name)?'pain':/disgust|dislike|aversion/.test(name)?'disgust'
+    : /dance|child_run_play|rock_baby/.test(name) ? "happy" : /angry|indignation|attack|chop|block|slash_combo|spear_thrust|spear_throw|punch/.test(name) ? "angry"
+    : /surprised|fall|jump/.test(name) ? "surprised" : /death|hide|cower|mourn/.test(name) ? "sad" : "neutral";
   const time = context?.timeMs ?? 0;
   const pulse = context && config.mouthMotion ? Math.sin(Math.PI * time / (speaking ? 420 : 650)) ** 2 : 0;
   const dead = name === "death" && !!context && time > context.clip.durationMs * .3;
   const blink = config.blink && !!context && context.clip.durationMs >= 1200 && !dead
     ? eyeOpennessAt({ blink: { enabled: true, intervalMs: 2600, durationMs: 180 } }, context) : dead ? 0 : 1;
   const mouth = dead ? 0 : config.mouthMotion && context && (emotion === "happy" || emotion === "angry" || emotion === "surprised" || speaking || /^(eat|drink)/.test(name)) ? pulse : 0;
-  const brow = emotion === "happy" ? -2 - pulse * 1.5 : emotion === "angry" ? 2 + pulse : emotion === "surprised" ? -5 - pulse : emotion === "sad" ? -1 : 0;
-  return { emotion, blink, mouth, brow, dead };
+  const brow = emotion === "happy" ? -2 - pulse * 1.5 : emotion === "angry" || emotion==='pain' ? 2 + pulse : emotion === "surprised" ? -5 - pulse : emotion === "sad" || emotion==='disgust' ? -1 : 0;
+  const mouthPose=config.mouthPose&&config.mouthPose!=='auto'?config.mouthPose:animatedMouthPose(emotion,speaking,config.mouthMotion,time,dead);
+  return { emotion, blink, mouth, brow, dead,mouthPose };
 }
 
 function around(v: EvaluatedVisual, sx: number, sy: number, dy = 0, rotation = 0) {
@@ -54,18 +57,22 @@ export function applyTokenFace(visuals: EvaluatedVisual[], entity: Entity, items
   const expression = tokenExpressionAt(entity, context);
   if (brows) around(brows, 1, expression.emotion === "angry" ? 1.12 : 1, expression.brow);
   if (mouth) {
+    const painted=paintedMouthContent(mouth.itemId?.replace('token_item_','')??'',expression.mouthPose);
     const poseMouth = expression.emotion === "happy" ? "face_extra_16" : expression.emotion === "angry" ? "face_plus_19" : expression.emotion === "sad" ? "face_plus_20" : expression.emotion === "surprised" ? "face_plus_21" : null;
     const mouthId = expression.mouth > .25 ? expression.emotion === "happy" ? "face_plus_18" : expression.emotion === "angry" ? "face_extra_21" : "face_plus_21" : poseMouth;
     const replacement = mouthId ? items.find(i => i.id === `token_item_${mouthId}`)?.parts?.[0] : undefined;
-    if (replacement?.content) mouth.content = replacement.content;
-    around(mouth, 1, 1 + expression.mouth * .9);
+    if(painted)mouth.content=painted;
+    else {
+      if (replacement?.content) mouth.content = replacement.content;
+      around(mouth, 1, 1 + expression.mouth * .9);
+    }
     const socket = beard && TOKEN_BEARD_MOUTHS[beard.itemId?.replace("token_item_", "") ?? ""];
     if (beard && socket) {
       const b = beard.localBounds, mb = mouth.localBounds;
       const w = b.maxX - b.minX, h = b.maxY - b.minY;
       const point = transformPoint(beard.worldMatrix, b.minX + w * socket.x, b.minY + h * socket.y);
       const current = transformPoint(mouth.worldMatrix, (mb.minX + mb.maxX) / 2, (mb.minY + mb.maxY) / 2);
-      const origin = transformPoint(headMatrix, 12, -29);
+      const origin = transformPoint(headMatrix, 12, painted ? -24 : -29);
       const manual = entity.slots.find(s => s.slotId === "token_mouth")?.attachmentOverride;
       // Keep the user's mouth adjustment as a delta from the automatic mouth socket.
       const mouthDefault = items.find(i => i.id === mouth.itemId)?.parts?.[0];

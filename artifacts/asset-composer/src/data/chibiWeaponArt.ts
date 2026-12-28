@@ -7,15 +7,22 @@ export interface TokenWeaponArt {
   grip: readonly [number, number];
   edge?: readonly [number, number];
   string?: readonly [number, number];
+  nock?: readonly [number, number];
 }
 export const TOKEN_WEAPON_ART: Record<string, TokenWeaponArt> = {
+  materials_crossbow: { kind:"point", grip:[50/132,49/65], nock:[62.075/132,24.375/65] },
+  materials_long_bow: { kind:"bow", grip:[.93,.5], string:[.025,.5],nock:[.025,.5] },
+  materials_sickle: { kind:"blade", grip:[.4,.82], edge:[.9,.08] },
+  materials_dagger: { kind:"point", grip:[.5,.81] },
+  materials_staff: { kind:"point", grip:[.5,.80] },
+  materials_wand: { kind:"point", grip:[.5,.80] },
   arsenal_halberd_0: { kind:"axe", grip:[.4003,.78], edge:[.9,.22] },
   arsenal_morningstar_0: { kind:"balanced", grip:[.5,.82] },
   arsenal_zweihander_0: { kind:"balanced", grip:[.5,.85] },
   arsenal_estoc_0: { kind:"point", grip:[.5,.85] },
   arsenal_yatagan_0: { kind:"blade", grip:[.338,.85], edge:[.8,.3] },
   arsenal_flamberge_0: { kind:"balanced", grip:[.5,.85] },
-  weapons_0: { kind:"bow", grip:[.15,.5], string:[.94,.5] },
+  weapons_0: { kind:"bow", grip:[.15,.5], string:[.94,.5],nock:[.94,.5] },
   weapons_1: { kind:"point", grip:[.5,.8] },
   weapons_2: { kind:"balanced", grip:[.5,.82] },
   weapons_3: { kind:"balanced", grip:[.5,.85] },

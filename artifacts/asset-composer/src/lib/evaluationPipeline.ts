@@ -1,6 +1,8 @@
+import { rangedAttachmentSvg, rangedAttachmentBounds } from "./rangedAttachment";
 import { contentOf, getVisualResources, type VisualResources } from "./visualContent";
 import { tokenSlotVisible } from "./chibiEquipment";
 import { applyTokenFace } from "./chibiFace";
+import {defaultMouthId} from '@/data/chibiMouths';
 import { automaticTokenBeardOverride } from "@/data/chibiBeardFits";
 import { evaluateArtDocument } from "./artDocument";
 import { vectorSource } from "@/lib/visualContent";
@@ -799,7 +801,7 @@ export function evaluateScene(
 
   const fw = template.previewWidth;
   const fh = template.previewHeight;
-  const bodyParts = getCharacterBodyParts(template, entity).map(part=>boneAttachmentAt(part,getAnimationContext(skeleton)));
+  const bodyParts = getCharacterBodyParts(template, entity, getAnimationContext(skeleton)?.clip.name).map(part=>boneAttachmentAt(part,getAnimationContext(skeleton)));
   const neutralParts = entity.appearance ? getCharacterBodyParts(template, { ...entity, appearance: { ...entity.appearance, sex: "male", slimness: 0, muscle: 0, fat: 0 } }) : bodyParts;
 
   // ── 1. Entity visuals (full-vector body, v2.0) ─────────────────────────────
@@ -933,7 +935,10 @@ export function evaluateScene(
     visuals.push(faceVisual);
   }
 
-  for (const originalSlotAssign of entity.slots) {
+  const defaultMouth=effectiveItems.find(i=>i.id==='token_item_'+defaultMouthId(entity.appearance?.sex))??effectiveItems.find(i=>i.id==='token_item_face_plus_16');
+  const missingMouth=template.skeletonFamily==='chibi_token_v1'&&entity.appearance?.tokenFace?.showMouth!==false&&!entity.slots.some(s=>s.slotId==='token_mouth'&&s.itemId)&&defaultMouth;
+  const assignments=missingMouth?[...entity.slots,{slotId:'token_mouth',itemId:defaultMouth!.id,paletteOverride:{},attachmentOverride:{}}]:entity.slots;
+  for (const originalSlotAssign of assignments) {
     let slotAssign = originalSlotAssign;
     if (!slotAssign.itemId) continue;
     if (!tokenSlotVisible(entity, slotAssign.slotId) && !(options.includeCoveredBody && slotAssign.slotId === "token_headshape")) continue;
@@ -948,6 +953,7 @@ export function evaluateScene(
     if (item.parts && item.parts.length > 0) {
       // v2.0: multi-bone item parts
       for (const part of item.parts) {
+        if(part.visibleInClips&&!part.visibleInClips.includes(getAnimationContext(skeleton)?.clip.name??''))continue;
         const continuousShirt = item.tags.includes("rig-depth") && item.category === "torso"
           && !item.parts.some(piece => piece.editorDocumentId || piece.source)
           && !Object.keys(slotAssign.attachmentOverride ?? {}).length
@@ -1051,7 +1057,13 @@ export function evaluateScene(
           const stringPalm = stringHand?.gripSocket ?? stringHand?.grip;
           const stringTarget = stringBone ? transformPoint(worldBoneToMatrix(stringBone), stringPalm?.x ?? 0, stringPalm?.y ?? 0) : undefined;
           svgData = deformAttachmentLine(svgData,part,worldM,stringTarget,getAnimationContext(skeleton));
-          const localBounds = makeMetricBounds(part.metrics, piv.x, piv.y);
+          svgData = rangedAttachmentSvg(svgData,part,getAnimationContext(skeleton),(options.resources??getVisualResources()).assets);
+          const localBounds = part.rangedMotion ? rangedAttachmentBounds(part,getAnimationContext(skeleton)) : makeMetricBounds(part.metrics, piv.x, piv.y);
+          if(!localBounds)continue;
+          if(part.rangedMotion){
+            const {minX,minY,maxX,maxY}=localBounds;
+            svgData=svgData.replace(/<svg\b[^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" width="${maxX-minX}" height="${maxY-minY}" viewBox="${minX} ${minY} ${maxX-minX} ${maxY-minY}">`);
+          }
           const worldBounds = transformAABB(worldM, localBounds);
           const partWidth = part.metrics.visualWidth;
           const partHeight = part.metrics.visualHeight;

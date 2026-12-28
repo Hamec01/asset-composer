@@ -1,3 +1,6 @@
+import materialsEquipment from "../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
+import {PAINTED_MOUTHS} from '../src/data/chibiMouths';
+import {TOKEN_FACE_ANIMATIONS} from '../src/data/tokenFaceAnimations';
 // @vitest-environment jsdom
 import { afterAll, describe, expect, it } from "vitest";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
@@ -38,7 +41,7 @@ function subject(name = "idle", skin = 0) {
 }
 describe("modular chibi token pack", () => {
   it("keeps all modules, four bases and requested clips portable through project validation", () => {
-    expect(TOKEN_MODULES).toHaveLength(367); expect(TOKEN_ANIMATIONS).toHaveLength(110);
+    expect(TOKEN_MODULES).toHaveLength(367 + materialsEquipment.length + PAINTED_MOUTHS.length); expect(TOKEN_ANIMATIONS).toHaveLength(116 + TOKEN_FACE_ANIMATIONS.length);
     expect(new Set(TOKEN_MODULES.map(m => m.id)).size).toBe(TOKEN_MODULES.length);
     const project = structuredClone(useStore.getState().project);
     for (let skin = 0; skin < 4; skin++) addTokenToProject(project, subject("idle", skin), assets);
@@ -59,7 +62,7 @@ describe("modular chibi token pack", () => {
     }
     for (const clip of clips) {
       const bare = tokenEntity("Без предметов", 0, {}, clip.name);
-      expect(evaluateExportScene(bare, template, clips, items, [], { key: "no-props", clip, frame: 0, timeMs: clip.durationMs / 2 }, undefined, resources).visuals.some(v => v.itemId)).toBe(false);
+      expect(evaluateExportScene(bare, template, clips, items, [], { key: "no-props", clip, frame: 0, timeMs: clip.durationMs / 2 }, undefined, resources).visuals.some(v => v.itemId && v.slotId !== 'token_mouth')).toBe(false);
       expect(exportFramePlan(entity, template, clips, [clip.id]).length).toBe(Math.ceil(clip.durationMs * clip.fps / 1000));
       for (const track of clip.layers.flatMap(l => l.tracks)) {
         expect(template.bones.some(b => b.id === track.boneId)).toBe(true);

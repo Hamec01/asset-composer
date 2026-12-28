@@ -9,6 +9,7 @@ import { isTokenTwoHanded } from "@/lib/chibiEquipment";
 import { randomTokenAppearance } from "@/lib/chibiAppearance";
 import { tokenModuleAllowed, tokenSelectionForSex, type TokenSex } from "@/lib/chibiGender";
 import { DEFAULT_TOKEN_FACE, TOKEN_EMOTIONS } from "@/lib/chibiFace";
+import {MOUTH_POSES,MOUTH_POSE_LABELS} from '@/data/chibiMouths';
 import { tokenDefaultBeardFit, isAutomaticTokenBeardFit } from "@/data/chibiBeardFits";
 import { evaluateExportScene, composeFrameSvg } from "@/lib/exportFrames";
 import { studioCommit } from "@/lib/studioActions";
@@ -176,7 +177,9 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       <button type="button" className="action-secondary" onClick={undress}>Снять одежду и предметы</button>
       <label className="field-label">Эмоция<select value={face.emotion} onChange={e => setFace(old => ({ ...old, emotion: e.target.value as typeof face.emotion }))}>{TOKEN_EMOTIONS.map(e => <option key={e.value} value={e.value}>{e.label}</option>)}</select></label>
       <div className="dialog-actions"><label><input type="checkbox" checked={face.blink} onChange={e => setFace(old => ({ ...old, blink: e.target.checked }))} /> Моргание</label><label><input type="checkbox" checked={face.mouthMotion} onChange={e => setFace(old => ({ ...old, mouthMotion: e.target.checked }))} /> Движение рта</label></div>
-      <p className="context-note">«По анимации»: танец — радость, возмущение — злость, падение — удивление, торговля — разговор. Двигаются только выбранные глаза, брови и рот. Настройки сохраняются вместе с персонажем и работают при экспорте.</p>
+      <label className="field-label"><span><input type="checkbox" checked={face.showMouth!==false} onChange={e=>setFace(old=>({...old,showMouth:e.target.checked}))}/> Показывать рот</span></label>
+      <label className="field-label">Форма рта<select value={face.mouthPose??'auto'} onChange={e=>setFace(old=>({...old,mouthPose:e.target.value as typeof face.mouthPose}))}><option value="auto">По анимации</option>{MOUTH_POSES.map(p=><option key={p} value={p}>{MOUTH_POSE_LABELS[p]}</option>)}</select></label>
+      <p className="context-note">Речь, злость, удивление, боль и неприязнь используют нарисованные кадры выбранного рта. Без выбранного модуля появляется естественный рот по умолчанию. «Показывать рот» позволяет явно скрыть его. Настройки сохраняются вместе с персонажем и работают при экспорте.</p>
       <div className="dialog-actions"><button className="action-secondary" onClick={() => setPlaying(p => !p)}>{playing ? "Пауза" : "Сначала / воспроизвести"}</button><button className="action-secondary" onClick={() => setLeft(v => !v)}>{left ? "← Влево" : "Вправо →"}</button><button className="action-secondary" onClick={() => { setTime(0); setPlaying(false); }}>Исходная поза</button></div>
       <input aria-label="Время анимации" type="range" min={0} max={clip.durationMs} value={time} onChange={e => { setPlaying(false); setTime(Number(e.target.value)); }} />
       <p className="context-note">Анимация двигает только выбранные детали. Оружие, стрелу, переносимый предмет и укрытие выбирайте справа. Движение — на месте; перекат содержит смещение.</p>

@@ -6,6 +6,21 @@ import type { EvaluatedVisual } from "../src/domain/types";
 
 afterEach(() => vi.restoreAllMocks());
 
+it('preserves painted SVG masks, transforms and image aspect when sharing repeated source art',()=>{
+ const png=new Resvg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"><path d="M0 0H10V10H0Z" fill="#df9244"/><path d="M10 0H20V10H10Z" fill="#556677"/></svg>').render().asPng();
+ const uri='data:image/png;base64,'+png.toString('base64'),assets={paint:{id:'paint',name:'paint',width:20,height:10,mimeType:'image/png' as const,dataUri:uri}};
+ const content={kind:'vector' as const,svgData:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><defs><clipPath id="limb"><path d="M3 2H30V46H3Z"/></clipPath></defs><g transform="translate(7 5) rotate(9)"><image href="${uri}" x="0" y="0" width="36" height="50" clip-path="url(#limb)"/><image href="${uri}" x="10" y="25" width="25" height="12" opacity=".5" preserveAspectRatio="none"/></g></svg>`};
+ const registry=createSvgAssetRegistry('paint');
+ const shared=contentSvg(content,60,60,assets,registry);
+ contentSvg(content,60,60,assets,registry);
+ expect(registry.definitions().match(/data:image\/png;base64/g)).toHaveLength(1);
+ const render=(body:string)=>new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60">${body}</svg>`).render().pixels;
+ // Compare directly with the editable source. resvg intentionally strips raster images from nested SVG image URLs.
+ const a=render(registry.definitions()+shared),b=render(content.svgData);
+ // Extra SVG viewport sampling may change antialiased edge pixels by less than one channel level on average.
+ let diff=0;for(let i=0;i<a.length;i++)diff+=Math.abs(a[i]-b[i]);expect(diff/a.length).toBeLessThan(.25);
+});
+
 it("isolates image and mask IDs across simultaneous inline previews", () => {
   const main = createSvgAssetRegistry(), dialog = createSvgAssetRegistry();
   expect(main.reference("forestry.png")).not.toBe(dialog.reference("anatomy.png"));

@@ -11,6 +11,7 @@ import { createSvgAssetRegistry, contentSvg } from "../src/lib/visualRenderer";
 import atlases from "../public/asset-packs/chibi-tokens-v1/atlases.json";
 
 const folder = resolve("public/asset-packs/chibi-tokens-v1");
+const reviewIds = new Set((process.env.CHIBI_ORIENTATION_IDS ?? "").split(",").filter(Boolean));
 // Also audit old saved-project bow tempo variants during migration.
 const template = tokenTemplate(), clips = tokenClips(template.id, true), items = tokenItems();
 const assets = tokenPreviewAssets(), resources = { assets, documents: [] };
@@ -55,7 +56,7 @@ it("upgrades bundled legacy arrows while preserving authored arrow tracks",()=>{
 it.skipIf(!process.env.CHIBI_VALIDATE_PACKAGE)("matches portable PNG/SVG artwork to the editor after packaging",()=>{
   embedAssets();
   const metadata=JSON.parse(readFileSync(resolve(folder,"modules.json"),"utf8"));
-  for(const id of Object.keys(TOKEN_WEAPON_ART)) {
+  for(const id of Object.keys(TOKEN_WEAPON_ART).filter(id=>!reviewIds.size||reviewIds.has(id))) {
     const m=TOKEN_MODULES.find(m=>m.id===id)!, atlas=atlases[m.atlas], [,,w,h]=atlas.rects[m.index];
     expect(metadata.find((v:{id:string})=>v.id===id).mirror).toBe(!!m.mirror);
     const png=readFileSync(resolve(folder,`modules/${id}.png`)).toString("base64");
@@ -116,38 +117,60 @@ it("audits every weapon crop and points primary blades away from the face in bot
   }
 });
 
-it("keeps arrow nocks on the actual string throughout the draw and sends the tip forward in both profiles",()=>{
-  for(const name of animations) for(const facing of ["right","left"] as const) {
-    const start = name==="draw_quiver"?.72:.2, end=name==="draw_quiver"?1:.52;
-    for(let f=start;f<=end+.00001;f+=.02) {
-      const scene=sceneAt("weapons_0",facing,name,f);
-      const bow=scene.visuals.find(v=>v.slotId==="token_main")!;
-      const arrow=scene.visuals.find(v=>v.slotId==="token_projectile")!;
-      expect(arrow,`${name}/${f}`).toBeDefined();
-      const string=point(bow.worldMatrix,39,130,tokenWeaponArtPoint("weapons_0",TOKEN_WEAPON_ART.weapons_0.string!));
-      const nock=point(arrow.worldMatrix,12,80,TOKEN_BOW_METRICS.nock);
-      expect(Math.hypot(string.x-nock.x,string.y-nock.y),`${name}/${facing}/${f}`).toBeLessThan(.15);
-      const tip=point(arrow.worldMatrix,12,80,TOKEN_BOW_METRICS.tip);
-      expect((tip.x-nock.x)*(facing==="right"?1:-1)).toBeGreaterThan(50);
+it("keeps projectile nocks on the deforming string and sends the tip forward in both profiles",()=>{
+  const at=(v:{worldMatrix:number[]},x:number,y:number)=>point(v.worldMatrix,1,1,[x,y]);
+  const projectile=(scene:ReturnType<typeof sceneAt>)=>{
+    const v=scene.visuals.find(v=>v.partId==='ranged-projectile')!;
+    expect(v).toBeDefined();
+    const xy=v.svgData!.match(/id="ranged-projectile" transform="translate\(([-.0-9e]+) ([-.0-9e]+)\)/)!;
+    return {v,x:Number(xy[1]),y:Number(xy[2])};
+  };
+  for(const [id,names] of [['weapons_0',['bow_attack','bow_aim_shoot','full_draw_shot']],['materials_long_bow',['longbow_shoot']],['materials_crossbow',['crossbow_shoot_reload']]] as const)for(const name of names)for(const facing of ['right','left'] as const){
+    const fire=id==='materials_crossbow'?.30:.62;
+    for(let f=.2;f<fire;f+=.03){
+      const scene=sceneAt(id,facing,name,f),q=projectile(scene);
+      expect(scene.visuals.some(v=>v.slotId==='token_projectile')).toBe(false);
+      const rope=scene.visuals.find(v=>v.partId==='ranged-string')!;
+      const xy=rope.svgData!.match(/id="ranged-string-rope" d="M[^L]+L([-.0-9e]+) ([-.0-9e]+)/)!;
+      const nock=at(q.v,q.x,q.y),string=at(rope,Number(xy[1]),Number(xy[2]));
+      expect(Math.hypot(nock.x-string.x,nock.y-string.y),id+'/'+name+'/'+facing+'/'+f).toBeLessThan(.01);
+      const tip=at(q.v,q.x+(id==='materials_crossbow'?40:75.2),q.y);
+      expect((tip.x-nock.x)*(facing==='right'?1:-1)).toBeGreaterThan(30);
+      expect(scene.visuals.some(v=>v.partId==='ranged-grip-hand')).toBe(true);
+      if(id!=='materials_crossbow'){
+        const hand=scene.skeleton.bones.get('token_draw')!;
+        expect(Math.hypot(hand.x-nock.x,hand.y-nock.y),id+'/draw hand/'+f).toBeLessThan(.02);
+      }
     }
-    if(name!=="draw_quiver") {
-      const flight=[.56,.6,.64,.68,.72].map(f=>sceneAt("weapons_0",facing,name,f).visuals.find(v=>v.slotId==="token_projectile")!);
-      for(let i=1;i<flight.length;i++) expect((flight[i].worldMatrix[4]-flight[i-1].worldMatrix[4])*(facing==="right"?1:-1)).toBeGreaterThan(0);
-    }
+    const flight=[fire+.02,fire+.04,fire+.06,fire+.08].map(f=>{const q=projectile(sceneAt(id,facing,name,f));return at(q.v,q.x,q.y);});
+    for(let i=1;i<flight.length;i++)expect((flight[i].x-flight[i-1].x)*(facing==='right'?1:-1)).toBeGreaterThan(0);
+  }
+  // The separate quiver arrow remains compatible with existing saved draw-quiver clips.
+  for(const facing of ['right','left'] as const)for(let f=.72;f<=1;f+=.04){
+    const scene=sceneAt('weapons_0',facing,'draw_quiver',f),bow=scene.visuals.find(v=>v.partId==='ranged-body')!,arrow=scene.visuals.find(v=>v.slotId==='token_projectile')!;
+    const string=point(bow.worldMatrix,39,130,tokenWeaponArtPoint('weapons_0',TOKEN_WEAPON_ART.weapons_0.string!)),nock=point(arrow.worldMatrix,12,80,TOKEN_BOW_METRICS.nock);
+    expect(Math.hypot(string.x-nock.x,string.y-nock.y)).toBeLessThan(.15);
   }
 });
 
 it.skipIf(!process.env.CHIBI_ORIENTATION_REVIEW)("exports the complete weapon orientation audit and bow animation reviews",()=>{
   const out=resolve(folder,"orientation-review");mkdirSync(out,{recursive:true});
   embedAssets();
-  const ids=Object.keys(TOKEN_WEAPON_ART), registry=createSvgAssetRegistry("orientation");
+  for (const id of reviewIds) {
+    const clip=clips.find(c=>c.name==='idle')!;
+    const entity=tokenEntity(id,0,{...face,token_main:id},'idle');
+    const review=buildAnimationReview({entity,template,clips,clip,items,markers:[{label:'Rest',timeMs:0},{label:'Mid',timeMs:clip.durationMs/2},{label:'End',timeMs:clip.durationMs}],options:{mode:'rig',showEquipment:true,markers:true,depthShading:true}});
+    for (const sheet of review.sheets) writeFileSync(resolve(out,id+'-'+sheet.facing+'-review.png'),new Resvg(sheet.svg,{fitTo:{mode:'width',value:960}}).render().asPng());
+    writeFileSync(resolve(out,id+'-review.json'),JSON.stringify(review.report,null,2));
+  }
+  const ids=Object.keys(TOKEN_WEAPON_ART).filter(id=>!reviewIds.size||reviewIds.has(id)), registry=createSvgAssetRegistry("orientation");
   const cells=ids.flatMap((id,i)=>(["right","left"] as const).map((view,j)=>{
     const scene=sceneAt(id,view),camera={x:-220,y:-280,size:440};
     return `<g transform="translate(${(i%4*2+j)*180} ${Math.floor(i/4)*205})">${composeFrameSvg(scene,camera,180,registry)}<text x="5" y="196" fill="#eee" font-size="10">${id} / ${view}</text></g>`;
   })).join("");
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="${Math.ceil(ids.length/4)*205}"><rect width="100%" height="100%" fill="#252729"/>${registry.definitions()}${cells}</svg>`;
   writeFileSync(resolve(out,"weapons-both-profiles.png"),new Resvg(svg).render().asPng());
-  for(const name of animations) {
+  for(const name of (reviewIds.size ? [] : animations)) {
     const clip=clips.find(c=>c.name===name)!;
     const entity=tokenEntity(name,0,{...face,token_main:"weapons_0",token_projectile:"weapons_7"},name);
     const review=buildAnimationReview({entity,template,clips,clip,items,options:{mode:"rig",showEquipment:true,markers:true,depthShading:true}});

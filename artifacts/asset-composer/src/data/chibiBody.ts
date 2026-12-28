@@ -1,5 +1,6 @@
 import { vectorSource } from "@/lib/visualContent";
 import { createChibiSideBody } from "./chibiSideBody";
+import { tokenSeatedPalms } from './chibiSeatedPalms';
 import type { Bone, BonePart, PaletteTokens, CharacterAppearance, Entity, Template } from "@/domain/types";
 
 export type ChibiBuild = "classic" | "slim" | "sturdy";
@@ -84,7 +85,8 @@ export function createChibiBody(palette: PaletteTokens, build: ChibiBuild, appea
   return parts.sort((a, b) => a.zOffset - b.zOffset);
 }
 
-export function getCharacterBodyParts(template: Template, entity: Entity): BonePart[] {
+export function getCharacterBodyParts(template: Template, entity: Entity, clipName?: string): BonePart[] {
+  if (template.skeletonFamily === 'chibi_token_v1') return [...(template.boneParts ?? []), ...tokenSeatedPalms(entity, clipName)];
   if (!template.id.startsWith("biped_profile_") || !entity.appearance) return template.boneParts ?? [];
   const build = template.id.includes("slim") ? "slim" : template.id.includes("sturdy") ? "sturdy" : "classic";
   const authored = template.id.startsWith("biped_profile_reference_");

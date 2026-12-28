@@ -10,7 +10,7 @@ export const NATURE_EXPANSION = manifest;
 export const NATURE_BRUSH = brushManifest;
 export const NATURE_PATH = `${import.meta.env.BASE_URL}asset-packs/nature-expansion-v1/`;
 const NATURE_BRUSH_PATH = `${import.meta.env.BASE_URL}asset-packs/nature-brush-v2/`;
-type NatureAsset = typeof manifest.assets[number];
+export type NatureAsset = Pick<typeof manifest.assets[number], 'id' | 'name' | 'group' | 'file' | 'imageWidth' | 'imageHeight' | 'sourceRect' | 'pivot' | 'composerHeight'>;
 
 /** Add-only: repeated imports retain authored templates, entities and PNGs. */
 export function addNatureExpansion(project: Project, images: Record<string, string>) {
@@ -21,7 +21,9 @@ export function addNatureBrush(project: Project, images: Record<string, string>)
   addNatureAssets(project, images, NATURE_BRUSH.assets, true);
 }
 
-function addNatureAssets(project: Project, images: Record<string, string>, assets: readonly NatureAsset[], editable = false) {
+/** `section`: what the library may be searched by, for a pack that holds more than nature. */
+export function addNatureAssets(project: Project, images: Record<string, string>, assets: readonly NatureAsset[], editable = false,
+  section?: (asset: NatureAsset) => string) {
   // Validate everything before mutating even when used without studioCommit.
   for (const asset of assets) {
     if (!images[asset.id]) throw new Error(`Не найден рисунок: ${asset.name}`);
@@ -37,7 +39,7 @@ function addNatureAssets(project: Project, images: Record<string, string>, asset
     const clips = natureWindClips(asset.id, asset.group, index);
     const template: Template = {
       ...tokenTemplate(), id: asset.id, name: asset.name,
-      description: `THE END · Природа. ${clips.length ? 'Покой и порыв ветра; опора закреплена.' : 'Статичный объект окружения.'}`,
+      description: `THE END · ${section?.(asset) ?? 'Природа'}. ${clips.length ? 'Покой и порыв ветра; опора закреплена.' : 'Статичный объект окружения.'}`,
       skeletonFamily: 'custom_2d_v1', rigFamilyId: undefined, entityTypes: ['static_object'], slots: [],
       bones: [{ id: 'root', name: 'Опора', parentId: null, length: 0,
         restPose: { tx: 0, ty: 0, rotation: 0, scaleX: 1, scaleY: 1 } }],
@@ -50,7 +52,7 @@ function addNatureAssets(project: Project, images: Record<string, string>, asset
     project.templates.push(template);
     project.animationClips.push(...clips);
     const entity: Entity = { ...tokenEntity(asset.name, 0, {}), id: asset.id, templateId: asset.id,
-      entityType: 'static_object', species: asset.id, appearance: undefined, slots: [], activeAnimationClipId: clips[0]?.id ?? null };
+      entityType: 'static_object', species: section?.(asset) ?? asset.id, appearance: undefined, slots: [], activeAnimationClipId: clips[0]?.id ?? null };
     if (editable) addBrushDrawing(project, entity, asset, imageId, scale);
     project.entities.push(entity);
   }
@@ -89,7 +91,7 @@ export async function loadNatureBrush() {
   return (project: Project) => addNatureBrush(project, images);
 }
 
-async function loadNatureImages(assets: readonly NatureAsset[], path: string) {
+export async function loadNatureImages(assets: readonly NatureAsset[], path: string) {
   const images: Record<string, string> = {};
   for (let offset = 0; offset < assets.length; offset += 4) {
     await Promise.all(assets.slice(offset, offset + 4).map(async asset => {

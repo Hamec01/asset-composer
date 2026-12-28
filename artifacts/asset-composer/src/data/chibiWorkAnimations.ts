@@ -26,8 +26,8 @@ export const TOKEN_WORK_ACTIONS: TokenAction[] = [
   action('hit', 'Получает урон', 'hero', 'recoil', 750, false),
   action('eat', 'Ест', 'hero', 'read', 1800, true, ['work_stations_23']),
   action('drink', 'Пьёт', 'hero', 'read', 2100, true, ['work_tools_11']),
-  action('rest', 'Отдыхает', 'hero', 'sit', 2600, true),
-  action('sit', 'Садится', 'hero', 'sit', 1300, false),
+  action('rest', 'Сидит · покой', 'hero', 'sit', 2800, true),
+  action('sit', 'Садится', 'hero', 'sit', 700, false),
   action('talk', 'Разговаривает', 'hero', 'talk', 2100, true),
   action('give', 'Передаёт подарок', 'hero', 'offer', 1700, false, ['work_stations_17']),
   action('idle_hunter', 'Охотник · настороженный покой', 'food', 'wait', 2200, true, ['weapons_0']),
@@ -176,7 +176,7 @@ function poses(m: Motion, name: string): Record<string, Pose[]> {
     off.splice(0,6,...tool.map(p=>({...p,tx:12})));
   }
   if (m === 'read') { const mouth = /eat|drink|horn/.test(name); tool = [{ tx: -15 }, { tx: -38, ty: mouth ? -45 : -20 }, { tx: -48, ty: mouth ? -65 : -30, rotation: mouth ? -25 : -8 }, { tx: -48, ty: mouth ? -65 : -30, rotation: mouth ? -35 : 8 }, { tx: -38, ty: -20 }, { tx: -15 }]; }
-  if (m === 'sit') { root.forEach(p => { p.ty = 14; p.scaleY = .9; }); chest.forEach((p, i) => { p.rotation = i % 2 ? 3 : -2; }); tool = Array(6).fill({ tx: -35, ty: -10 }); }
+  if (m === 'sit') return seatedPoses(name);
   if (m === 'talk') { tool = [{}, { tx: -25, ty: -30, rotation: -15 }, { tx: 5, ty: -10, rotation: 15 }, { tx: -25, ty: -35, rotation: -25 }, { tx: 10, ty: -10 }, {}]; off.splice(0, 6, {}, { ty: -15 }, {}, { tx: -8, ty: -25 }, {}, {}); }
   if (m === 'raise') { tool = [{}, { tx: -10, ty: -55, rotation: -10 }, { tx: -25, ty: -120, rotation: -20 }, { tx: -25, ty: -120, rotation: 5 }, { tx: -10, ty: -55 }, {}]; head.splice(0, 6, {}, { rotation: -5 }, { rotation: -10 }, { rotation: -8 }, { rotation: -3 }, {}); }
   if (m === 'recoil') root.splice(0, 6, {}, { tx: -6, rotation: -5 }, { tx: name === 'punch' ? 15 : -14, rotation: name === 'punch' ? 10 : -12 }, { tx: -6, rotation: -5 }, { tx: 2 }, {});
@@ -188,6 +188,28 @@ function poses(m: Motion, name: string): Record<string, Pose[]> {
   if (name === 'anvil_hammer') off.forEach(p => Object.assign(p, { tx: 110, ty: 20, rotation: 65 }));
   if (name === 'draw_quiver') return { root, chest, head, token_weapon: Array(6).fill({}), token_arrow: [{}, { tx: -120, ty: -95, rotation: -30 }, { tx: -110, ty: -115, rotation: 30 }, { tx: -35, ty: -65, rotation: 65 }, tokenNockedArrowPose({tx:0,ty:0,scaleX:1}), tokenNockedArrowPose({tx:0,ty:0,scaleX:1})] };
   return { root, chest, head, token_weapon: tool, token_offhand: off, token_support: off };
+}
+
+/** Fixed seat contact; only the torso breathes. The head keeps its authored shape. */
+function seatedPoses(name: string): Record<string, Pose[]> {
+  const settle = name === 'sit';
+  const root = settle
+    ? [{}, { tx: 2 }, { tx: 1, ty: 8 }, { tx: -2, ty: 19 }, { tx: -4, ty: 22 }, { tx: -4, ty: 22 }]
+    : Array.from({ length: 6 }, () => ({ tx: -4, ty: 22 }));
+  const chest = settle
+    ? [{}, { rotation: 8 }, { rotation: 11 }, { rotation: 0 }, { rotation: -7 }, { rotation: -7 }]
+    : [0, .8, 1, .2, .5, 0].map(breath => ({ rotation: -7, ty: -breath * .8 }));
+  const head = settle
+    ? [{}, { rotation: -4 }, { rotation: -5 }, { rotation: 1 }, { rotation: 3 }, { rotation: 3 }]
+    : [3, 3, 2, -1, 2, 3].map(rotation => ({ rotation }));
+  const main = settle
+    ? [{ tx: 62, ty: 12 }, { tx: 58, ty: 15 }, { tx: 45, ty: 20 }, { tx: 32, ty: 25 }, { tx: 28, ty: 27 }, { tx: 28, ty: 27 }]
+    : Array.from({ length: 6 }, () => ({ tx: 28, ty: 27 }));
+  const off = settle
+    ? [{ tx: -62, ty: 12 }, { tx: -58, ty: 15 }, { tx: -42, ty: 20 }, { tx: -27, ty: 25 }, { tx: -24, ty: 27 }, { tx: -24, ty: 27 }]
+    : Array.from({ length: 6 }, () => ({ tx: -24, ty: 27 }));
+  return { root, chest, head, token_palm_main: main, token_palm_off: off.map(p => ({ ...p, scaleX: -1 })),
+    token_weapon: Array(6).fill({}), token_offhand: Array(6).fill({}), token_support: Array(6).fill({}) };
 }
 export function createTokenWorkAnimations(factory: Factory, existing: AnimationClip[]): AnimationClip[] {
   return TOKEN_WORK_ACTIONS.map(a => {
@@ -216,6 +238,12 @@ export function createTokenWorkAnimations(factory: Factory, existing: AnimationC
       token_weapon: [{ rotation: 15 }, { ty: -60, rotation: -60 }, { tx: 20, rotation: 55 }, { tx: 15, rotation: 35 }, { tx: 15, rotation: 35 }, { tx: -15, ty: -65, rotation: -30 }, { rotation: 15 }],
     }, [0,.15,.3,.4,.75,.88,1]);
     const result = factory(a.name, a.label, a.duration, a.loop, poses(a.motion, a.name));
+    if (a.motion === 'sit') {
+      result.reviewMarkers = (a.name === 'sit'
+        ? ['Стоит', 'Наклон', 'Опускается', 'Касание сиденья', 'К спинке', 'Покой']
+        : ['Покой', 'Вдох', 'Вершина вдоха', 'Поворот головы', 'Выдох', 'Покой'])
+        .map((label, i) => ({ label, timeMs: Math.round(a.duration * [0,.2,.38,.52,.72,1][i]) }));
+    }
     if (a.name === 'draw_quiver') {
       result.equipmentDepth!.find(d => d.slotId === 'token_projectile')!.keyframes = [
         { timeMs: 0, slot: 'BODY_BACK' }, { timeMs: Math.round(a.duration * .72), slot: 'EQUIPMENT_FRONT' },
