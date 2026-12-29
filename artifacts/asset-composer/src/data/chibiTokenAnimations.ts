@@ -4,7 +4,7 @@ import { RANGED_HAND_REST } from "../lib/rangedAttachment";
 import type { AnimationClip, BoneTransform } from "@/domain/types";
 import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
 import { deduplicateAnimations } from "../lib/animationDuplicates";
-import { createTokenWeaponCombat, TOKEN_WEAPON_COMBAT, TOKEN_WEAPON_ANIMATIONS } from "./chibiWeaponCombat";
+import { createTokenWeaponCombat, TOKEN_WEAPON_COMBAT, TOKEN_WEAPON_ANIMATIONS, SOUTHERN_WEAPON_ANIMATIONS } from "./chibiWeaponCombat";
 import { tokenNockedArrowPose } from "./chibiWeaponArt";
 
 type Pose = Partial<BoneTransform>;
@@ -166,7 +166,7 @@ export function tokenWeaponAnimationName(itemId: string): string | null {
   const key=itemId.replace(/^token_item_/, "");
   const tool=({work_tools_0:'mine',work_tools_3:'hammer_strike',work_tools_14:'scrape_hide',weapons_6:'shield_block'} as Record<string,string>)[key];
   if(tool)return canonicalTokenAnimationName(tool);
-  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key];
+  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key] ?? SOUTHERN_WEAPON_ANIMATIONS[key];
   return name ? canonicalTokenAnimationName(name) : null;
 }
 export const tokenAnimationTaskMatches = (name: string, task: string) =>

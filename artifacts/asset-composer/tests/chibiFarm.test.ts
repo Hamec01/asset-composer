@@ -17,19 +17,22 @@ import {XRAY_UNSUPPORTED} from '../src/lib/animationXRay';
 import type {Template,Entity,AnimationClip,VisualAsset} from '../src/domain/types';
 
 const engine='C:/theend/engine';
-function nativeProject(beast?:string){
+function nativeProject(beast?:string|string[]){
  const p=structuredClone(useStore.getState().project);Object.assign(p,{assets:{},templates:[],entities:[],animationClips:[],items:[],stateMachines:[],itemFitProfiles:[],spriteDocuments:[]});
- const assets=farmPreviewAssets(beast);
+ const ids=Array.isArray(beast)?beast:beast?[beast]:undefined;
+ const assets=ids?Object.assign({},...ids.map(id=>farmPreviewAssets(id))):farmPreviewAssets();
  for(const a of Object.values(assets))a.dataUri='data:image/png;base64,'+readFileSync(resolve('public/asset-packs/chibi-farm-v1/frames',a.dataUri.split('/').at(-1)!)).toString('base64');
- addChibiFarm(p,assets,beast);p.activeEntityId=p.entities[0]?.id;return p;
+ if(ids)for(const id of ids)addChibiFarm(p,assets,id);else addChibiFarm(p,assets);p.activeEntityId=p.entities[0]?.id;return p;
 }
 
-it.skipIf(!process.env.FARM_REVIEW)('exports the seven pilot animals through native Composer',()=>{
- const p=nativeProject(),out=resolve(engine,'art-reviews/farm-pilot');mkdirSync(out,{recursive:true});
- p.name='THE END · Домашние животные · первая проба';ProjectSchema.parse(p);
+it.skipIf(!process.env.FARM_REVIEW)('exports selected farm animals through native Composer',()=>{
+ const ids=process.env.FARM_REVIEW_SPECIES?.split(',').filter(Boolean);
+ if(ids)for(const id of ids)expect(CHIBI_FARM.species.some(s=>s.id===id)).toBe(true);
+ const p=nativeProject(ids),out=resolve(process.env.FARM_REVIEW_OUT||resolve(engine,'art-reviews/farm-pilot'));mkdirSync(out,{recursive:true});
+ p.name='THE END · Домашние животные · проверка';ProjectSchema.parse(p);
  writeFileSync(resolve(out,'asset-composer-project.json'),JSON.stringify(p));
  setVisualResources({assets:p.assets!,documents:[]});
- for(const s of CHIBI_FARM.species){
+ for(const s of CHIBI_FARM.species.filter(s=>!ids||ids.includes(s.id))){
   const t=farmTemplate(s.id),clips=farmClips(s.id),unit=100/s.pixelsPerMetre;
   for(const c of clips){
   const action=c.id.split('__').at(-1)!;
@@ -48,13 +51,13 @@ it.skipIf(!process.env.FARM_REVIEW)('exports the seven pilot animals through nat
 },120000);
 
 it('holds the death pose and exports the last three cels without movement',()=>{
- expect(CHIBI_FARM.animations.filter(a=>a.action==='death')).toHaveLength(7);
+ expect(CHIBI_FARM.animations.filter(a=>a.action==='death')).toHaveLength(CHIBI_FARM.species.length);
  for(const s of CHIBI_FARM.species){
   const c=farmClips(s.id).find(c=>c.id.endsWith('__death'))!;
   expect(c.loops).toBe(false);expect(c.fps).toBe(10);expect(c.durationMs).toBe(800);
   for(const direction of ['right','left']){
    const bytes=(i:number)=>readFileSync(resolve('public/asset-packs/chibi-farm-v1/frames',s.id+'_death-'+direction+'-'+i+'.png'));
-   expect(bytes(6)).toEqual(bytes(5));expect(bytes(7)).toEqual(bytes(5));
+   const held=bytes(5);expect(bytes(6).equals(held)).toBe(true);expect(bytes(7).equals(held)).toBe(true);
   }
  }
 });

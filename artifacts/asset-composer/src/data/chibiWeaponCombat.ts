@@ -64,6 +64,12 @@ export const TOKEN_WEAPON_ANIMATIONS: Record<string, string> = {
   ...Object.fromEntries(TOKEN_WEAPON_COMBAT.filter(a => !a.block && (a.recommended.startsWith("axes_") || a.recommended.startsWith("arsenal_"))).map(a => [a.recommended, a.name])),
 };
 
+/** Weapons of Artalon and Tel'faren strike with the actions of the weapons they are closest to. */
+export const SOUTHERN_WEAPON_ANIMATIONS: Record<string, string> = {
+  artalon_weapons_0: "sword_attack_diagonal", artalon_weapons_1: "great_sword_attack_crash", artalon_weapons_2: "spear_attack", artalon_weapons_3: "pick_axe_attack_pierce",
+  artalon_weapons_4: "yatagan_attack_drawcut", artalon_weapons_5: "poleaxe_attack_drive", artalon_weapons_6: "shortsword_attack_cut", artalon_weapons_7: "falchion_attack_draw",
+};
+
 export function createTokenWeaponCombat(factory: Factory): AnimationClip[] {
   return TOKEN_WEAPON_COMBAT.map(action => {
     const fractions = action.block ? [0,.20,.34,.46,.70,1] : [0,.25,.40,.49,.68,1];

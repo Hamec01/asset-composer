@@ -6220,6 +6220,510 @@
    "sha256": "caddd2107694eb479a1a37b1733b4371618f053227ab196533344dbf3f88d219"
   },
   {
+   "id": "pic_cat_ginger_idle",
+   "name": "cat_ginger_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "49b8c2393692b03c4009a2e2dd8926a649b5e1241f1b516c01090ee4653074d4"
+  },
+  {
+   "id": "pic_cat_ginger_walk",
+   "name": "кошка рыжая: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "f28857048dd1202f0aa6256978da81fac819161512c154a0b7a09e0b48f58ff4"
+  },
+  {
+   "id": "pic_cat_ginger_run",
+   "name": "кошка рыжая: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "72d1c94ab5c24655659dd9b47b654fb0b02ae31e5b9615ec2b3f97a838591f9f"
+  },
+  {
+   "id": "pic_cat_ginger_eat",
+   "name": "cat_ginger_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "9b512df282550a4a40db3dfe434ede1606cba5bb6c2fd1d92fa93e6f35d62760"
+  },
+  {
+   "id": "pic_cat_ginger_sleep",
+   "name": "кошка рыжая: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "d1b12ea91ba8f95f9a3d7f571d782a578f943b3064928485424839b2d58c5687"
+  },
+  {
+   "id": "pic_cat_ginger_hurt",
+   "name": "cat_ginger_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "0a9c2e5df1e81e60f2bc92c1f9d445d0c98d271126d7a626c7e323c4ff161bf9"
+  },
+  {
+   "id": "pic_cat_ginger_death",
+   "name": "cat_ginger_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "6ebe52e4e4626f2afb9a8555c043480376996f4014c037a2ecf9ce0f750b7854"
+  },
+  {
+   "id": "pic_cat_ginger_sit",
+   "name": "кошка рыжая: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "94b957cf80493f4c596358985c78d3a0ece16a65fe71c65404ee128ca8cc2eca"
+  },
+  {
+   "id": "pic_cat_ginger_alert",
+   "name": "cat_ginger_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "0c60ee9a6d2da9ffdef4aed33085eb6d65e3559c4590935919e8cb4d63219a7b"
+  },
+  {
+   "id": "pic_cat_ginger_guard",
+   "name": "кошка рыжая: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "24ca0ad64a0de7a017ce152d6f7ecc2bef0dabce9985da44748d3c92c6c302e3"
+  },
+  {
+   "id": "pic_cat_ginger_attack",
+   "name": "кошка рыжая: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "0552c122b7dadbdb40fb8711926922b105e6af6fa31e75b610dc0a0a91f4bca7"
+  },
+  {
+   "id": "pic_cat_ginger_voice",
+   "name": "кошка рыжая: подаёт голос; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_ginger_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "8334a7ee614c42a402bbe18e267ddc27fcad9d19939d03d06a8048713b3ed4b2"
+  },
+  {
+   "id": "pic_cat_black_idle",
+   "name": "cat_black_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "f59ae3034695d0fbae68ac7173b53c309cfecfa283eb2a806eb15637b12a6de6"
+  },
+  {
+   "id": "pic_cat_black_walk",
+   "name": "кошка чёрная: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "ea7c6c6c1b9b08da111c9a28f4122d62423fa39374b7890245e7d5d59fdc0335"
+  },
+  {
+   "id": "pic_cat_black_run",
+   "name": "кошка чёрная: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "bbe00f73edee73fcf941d6982b1c7e33531bb07f40a8ba801134449983a10109"
+  },
+  {
+   "id": "pic_cat_black_eat",
+   "name": "cat_black_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "d9837ec78c0d6a6310182addedbbbbba0d614e97b979727cc7fa512599c578df"
+  },
+  {
+   "id": "pic_cat_black_sleep",
+   "name": "кошка чёрная: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "fbdbfd56ab40bae4bc89ea5acf0be5235878a5ebae50286bcb43e8f9ec2cd71e"
+  },
+  {
+   "id": "pic_cat_black_hurt",
+   "name": "cat_black_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "dce1d64f052ffcfb86191e8fc64030bd73e890a956dc44a25e7b19503ead33a0"
+  },
+  {
+   "id": "pic_cat_black_death",
+   "name": "cat_black_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "c56cd67e852811e25259fe8e4b6fd0e128aa29e6561b1920af02a9c42118b503"
+  },
+  {
+   "id": "pic_cat_black_sit",
+   "name": "кошка чёрная: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "ee2aedfb6c5823ac1f4055f9717c92500d825345da30d5448fa1b37cc0dad244"
+  },
+  {
+   "id": "pic_cat_black_alert",
+   "name": "cat_black_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "40b8591a6a61d4ab0d97c718e71f55776d945d6ad4d8cbfd60b2604f1632f591"
+  },
+  {
+   "id": "pic_cat_black_guard",
+   "name": "кошка чёрная: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "ea12e6ee40dd3ba9734a6eb96253fd90a104215efdb1ee810b60d0fe4076f94f"
+  },
+  {
+   "id": "pic_cat_black_attack",
+   "name": "кошка чёрная: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "5cae6e5425ad2001c6bd04f8d16da88d9978c1bb2cc14adcdb2d558917239d4b"
+  },
+  {
+   "id": "pic_cat_black_voice",
+   "name": "cat_black_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/cat_black_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "ea95a26b28a2d7a58dc6231717a97d48dd807c2d125a34fab0f17b291ebe892f"
+  },
+  {
    "id": "pic_dog_mutt_idle",
    "name": "дворняга: спокойно стоит; лента из 8 кадров, вправо и влево",
    "section": "Деревья, жилы и растения",
@@ -6470,6 +6974,762 @@
    ],
    "composerHeight": 120,
    "sha256": "6eb9e2a46dad4e2a765575471fb7d2f6504bf364cb8bd7704319f15cfea33d5d"
+  },
+  {
+   "id": "pic_dog_shepherd_idle",
+   "name": "dog_shepherd_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "f9e21edf8f3247ccd4df011843f9eeb2529e6ca34b7844a167c91cc32a450389"
+  },
+  {
+   "id": "pic_dog_shepherd_walk",
+   "name": "dog_shepherd_walk",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "046e62de9953bdc9d867d91610d830a96c6414c452f2f995995d519cdc3adcba"
+  },
+  {
+   "id": "pic_dog_shepherd_run",
+   "name": "пастушья собака: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "40aa555afe517fabf211c442c82bf666b23e410b954dcd4a509e7b35c0a0ff41"
+  },
+  {
+   "id": "pic_dog_shepherd_eat",
+   "name": "dog_shepherd_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "9ed1fe1fbfdda80c485556cd9539e2e5cf875ecda9c2792c0cc19373b16e1ba7"
+  },
+  {
+   "id": "pic_dog_shepherd_sleep",
+   "name": "dog_shepherd_sleep",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "51bafee4d7dacbf0bd53d2da90f3b4c1039e1f2177217788d9995e5e62be6ea4"
+  },
+  {
+   "id": "pic_dog_shepherd_hurt",
+   "name": "dog_shepherd_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "5e1fcc59a27da52ab3fd8f695cde7bbecdc1c3569ac1ca84fa3fbd90259aced5"
+  },
+  {
+   "id": "pic_dog_shepherd_death",
+   "name": "dog_shepherd_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "5f148c2f77857797135e147e160ad65c6d1fc27ac2da7e3bdb0aab5a05a3e1b6"
+  },
+  {
+   "id": "pic_dog_shepherd_sit",
+   "name": "пастушья собака: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "005b7b456a86a0027d5b1b37ad08a2edc4c916803a913251d243c7164bd70a68"
+  },
+  {
+   "id": "pic_dog_shepherd_alert",
+   "name": "dog_shepherd_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "e2895b306153530317314f6ef00368a5aa4c5f8740968a301c8e73fc1910c914"
+  },
+  {
+   "id": "pic_dog_shepherd_guard",
+   "name": "пастушья собака: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "79e137a4f041e40bd4cc369b45a46095b663488f5c50a7d7dcdedbf730c629f6"
+  },
+  {
+   "id": "pic_dog_shepherd_attack",
+   "name": "пастушья собака: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "f56d229bc092cd5526c3cf8670cbe568ea04ea40d1d522577b325a7b2ad739c0"
+  },
+  {
+   "id": "pic_dog_shepherd_voice",
+   "name": "dog_shepherd_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_shepherd_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "79aebb78bc0cdbf0b45aaed90ec06eed2af840088402215d78468be3c422aea7"
+  },
+  {
+   "id": "pic_dog_hound_idle",
+   "name": "гончая: спокойно стоит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "fd6f74aeb038c84662e71a8d9478cd519fd2e5712e50ce6938342161049b5d9e"
+  },
+  {
+   "id": "pic_dog_hound_walk",
+   "name": "гончая: идёт шагом; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "1f4d82731d16eec287b8cfef7ba3cda5058214bb540124879b101c2faae1142e"
+  },
+  {
+   "id": "pic_dog_hound_run",
+   "name": "гончая: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "f17d7e8925bdac1d5d44638e814a4a99f2f313e14b7c88c049f0dc303d47d4f0"
+  },
+  {
+   "id": "pic_dog_hound_eat",
+   "name": "dog_hound_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "56638413e31e67a9aec8a04526875825f53a6cc67ddbf5480f282ae75101237e"
+  },
+  {
+   "id": "pic_dog_hound_sleep",
+   "name": "гончая: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "d0de3a0a7361bcb7d79f92914fd8842df400b6412ab6042df12b4027d97753f8"
+  },
+  {
+   "id": "pic_dog_hound_hurt",
+   "name": "dog_hound_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "233d7edffc3797d6856a7dfdaf34ba672263534a56971c3e99ed9d6801337a8a"
+  },
+  {
+   "id": "pic_dog_hound_death",
+   "name": "dog_hound_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "2bcd3ec71a0c5c733540e7e06f75c89a16335846a5d58786fa46e9ea468548ad"
+  },
+  {
+   "id": "pic_dog_hound_sit",
+   "name": "гончая: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "094d351e2e4b79bc17d1ce284ead27e8fd954e53760a2fd84d18b51654a7d5bd"
+  },
+  {
+   "id": "pic_dog_hound_alert",
+   "name": "dog_hound_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "e6a7fea87b0badfd8bc37dc271bb213dcfe034c70d2ecae8f27e5987d82ae96c"
+  },
+  {
+   "id": "pic_dog_hound_guard",
+   "name": "гончая: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "81cf971c85649951431677d78d0ae09fa4e6ef4b8394d2cb59935b268462c340"
+  },
+  {
+   "id": "pic_dog_hound_attack",
+   "name": "гончая: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "299a9e116ce360d29c25f992bf4f9ee4aeaa6ccee8aeb855afd822ab7b9aa5d4"
+  },
+  {
+   "id": "pic_dog_hound_voice",
+   "name": "гончая: подаёт голос; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_hound_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "3ecde05b61afcb89bf4de4018b946928f1409e3a38d730a36c9f443fc24aa12e"
+  },
+  {
+   "id": "pic_dog_mastiff_idle",
+   "name": "dog_mastiff_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "5ef86154f65cbb26f9ca4f215cb285510aab908b047a7cc1de517665f57eb888"
+  },
+  {
+   "id": "pic_dog_mastiff_walk",
+   "name": "dog_mastiff_walk",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "95012bb8369005c498bb6e4c9c37d1d67831491d6a3539a84740765ea99f8ad5"
+  },
+  {
+   "id": "pic_dog_mastiff_run",
+   "name": "сторожевой пёс: бежит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "4ef82e8256d68585727579c7ae5a3c4c130f48d9bcb9b33e519d7595c4d59984"
+  },
+  {
+   "id": "pic_dog_mastiff_eat",
+   "name": "dog_mastiff_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "8cadbb68aac79700bb74610d955b2addcce211b7c3746edc983bb557c2eaf501"
+  },
+  {
+   "id": "pic_dog_mastiff_sleep",
+   "name": "сторожевой пёс: спит лёжа; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "ea7e28ece6224f69380663dfbce1ac59aacb4883471618f35bdfb746d477db3e"
+  },
+  {
+   "id": "pic_dog_mastiff_hurt",
+   "name": "dog_mastiff_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "48890529dce50188ec97810ecaf4f6c78e782b5abc2d4c4524aa760dae4f4bf7"
+  },
+  {
+   "id": "pic_dog_mastiff_death",
+   "name": "dog_mastiff_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "8f7458f4f4a9d7373c7d3e2451ead667ec4e163e908a825024f834e5fd65efe0"
+  },
+  {
+   "id": "pic_dog_mastiff_sit",
+   "name": "сторожевой пёс: сидит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "67b7cc0d4769e73974bea30d13114810cd8a48d33f7c643c6abd270bf9b93259"
+  },
+  {
+   "id": "pic_dog_mastiff_alert",
+   "name": "dog_mastiff_alert",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_alert-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "cb9c6d6f256bd6bdb262fd37fdaa57ea8c28cd5ab90754e3c7c466ff44a43bc1"
+  },
+  {
+   "id": "pic_dog_mastiff_guard",
+   "name": "сторожевой пёс: грозит; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_guard-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "55b5758de8b0cf972907ad2cacf8375a633d086675d7ce1dd92806f4c0221f7f"
+  },
+  {
+   "id": "pic_dog_mastiff_attack",
+   "name": "сторожевой пёс: бьёт; лента из 8 кадров, вправо и влево",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_attack-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "3ea981de9c01e3fb508590d12e803c4b8362f7cca66eef1764facff6e5b3b21f"
+  },
+  {
+   "id": "pic_dog_mastiff_voice",
+   "name": "dog_mastiff_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/dog_mastiff_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "574b303c823ad2c23d9f6b64c8f2f7d53dd997922905b568557f3b6361b6fb9e"
   },
   {
    "id": "pic_pig_pink_idle",
@@ -6827,6 +8087,195 @@
    ],
    "composerHeight": 120,
    "sha256": "3d40f0753f61470e2b413f7d781dc7ad1ce0a51bae5569620e46eaa530932198"
+  },
+  {
+   "id": "pic_hen_white_idle",
+   "name": "hen_white_idle",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_idle-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "87baf2a0236bf8b79631e00d4a4c9046cc5f5a4b2d2a9c0289ce1185300c2254"
+  },
+  {
+   "id": "pic_hen_white_walk",
+   "name": "hen_white_walk",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_walk-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "04b69f234f7af01cf47ceae9694c44e4c9d8dca35a242d495ba8dffc4bf05f66"
+  },
+  {
+   "id": "pic_hen_white_run",
+   "name": "hen_white_run",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_run-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "f162cc5fe4d7f2cf051c67c6b358f79e42fb3808a425de298ee080c706924e75"
+  },
+  {
+   "id": "pic_hen_white_eat",
+   "name": "hen_white_eat",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_eat-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "48a193c01a3f2c90ea78d62a5060aa3ad43e2add0e3587af8940cb741f71fd25"
+  },
+  {
+   "id": "pic_hen_white_sleep",
+   "name": "hen_white_sleep",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_sleep-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "d5a2e1f5f560569871efaa710627aed3361185accd66d6fcea0eff6e279267d9"
+  },
+  {
+   "id": "pic_hen_white_hurt",
+   "name": "hen_white_hurt",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_hurt-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "6dc0149040d7b62ff8d8fcfe024ce729fe0b31a81af6398ce4357e5a0a5f244d"
+  },
+  {
+   "id": "pic_hen_white_death",
+   "name": "hen_white_death",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_death-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "764f1057052315d62ef71ce3cec07049bdca434bba7bc13e72c38cc95453790f"
+  },
+  {
+   "id": "pic_hen_white_sit",
+   "name": "hen_white_sit",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_sit-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "942c64bc0b3d78726a9d60064a51c3d79eb0ebc1fd373af795aa08063213b028"
+  },
+  {
+   "id": "pic_hen_white_voice",
+   "name": "hen_white_voice",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "chibi-farm-v1/hen_white_voice-right.png",
+   "imageWidth": 4096,
+   "imageHeight": 384,
+   "sourceRect": [
+    0,
+    0,
+    4096,
+    384
+   ],
+   "pivot": [
+    2048.0,
+    384
+   ],
+   "composerHeight": 120,
+   "sha256": "660a458f8b8b8df688975d47bc3aa96c5ba880d071c10b64b18591b1e8ccfb4e"
   },
   {
    "id": "pic_rooster_red_idle",
@@ -11491,6 +12940,342 @@
    "sha256": "512c639696454739ae01df8e9f898b475375eff20326f4aa18573a5e5e07d4c4"
   },
   {
+   "id": "pic_potion_heal_small",
+   "name": "маленький флакон с красной жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_heal_small.png",
+   "imageWidth": 95,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    95,
+    128
+   ],
+   "pivot": [
+    47.5,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "8d2d74964209779f1f6e866549bbe8fafee33d702e61c875accb7db7b87855ef"
+  },
+  {
+   "id": "pic_potion_heal",
+   "name": "флакон с оранжево-красной жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_heal.png",
+   "imageWidth": 84,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    84,
+    128
+   ],
+   "pivot": [
+    42.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "98cf3ed57fa5ab81ccf75cb61810604cc3eca411fc7e156ae059b356c0c4c034"
+  },
+  {
+   "id": "pic_potion_heal_great",
+   "name": "большой флакон со светящейся золотой жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_heal_great.png",
+   "imageWidth": 96,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    96,
+    128
+   ],
+   "pivot": [
+    48.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "8a9986d201a677d4765f4faa44010b127bea0090eab53234b0fa4b98fa57745e"
+  },
+  {
+   "id": "pic_potion_stamina",
+   "name": "флакон с жёлто-зелёной жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_stamina.png",
+   "imageWidth": 86,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    86,
+    128
+   ],
+   "pivot": [
+    43.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "4f984fc40d82f60bbb031ffbc453d4dbfca42eb37451d53952eb6a25ce33ddaa"
+  },
+  {
+   "id": "pic_potion_mana",
+   "name": "флакон с синей жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_mana.png",
+   "imageWidth": 88,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    88,
+    128
+   ],
+   "pivot": [
+    44.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "21d783c483cc3d5a030e581b50724a481045ec96037239836d343e620768a6a7"
+  },
+  {
+   "id": "pic_potion_antidote",
+   "name": "флакон с мутно-белой жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_antidote.png",
+   "imageWidth": 87,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    87,
+    128
+   ],
+   "pivot": [
+    43.5,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "2045b19858efeedbce6718e32188e7b854c9509e0040c2796a9c0b720e6e22f3"
+  },
+  {
+   "id": "pic_potion_cold_ward",
+   "name": "флакон с тёплой янтарной жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_cold_ward.png",
+   "imageWidth": 88,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    88,
+    128
+   ],
+   "pivot": [
+    44.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "814ca4342f83bb2fdb25921e265912ab1a072be62a1fbeeb3eb336f78ed1c7a1"
+  },
+  {
+   "id": "pic_potion_heat_ward",
+   "name": "флакон с пурпурной жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_heat_ward.png",
+   "imageWidth": 92,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    92,
+    128
+   ],
+   "pivot": [
+    46.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "61c7527ed57614e41f5e890502b8d2d2950c7073f2c831d13a91b65b96197da6"
+  },
+  {
+   "id": "pic_potion_courage",
+   "name": "флакон с голубой жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_courage.png",
+   "imageWidth": 91,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    91,
+    128
+   ],
+   "pivot": [
+    45.5,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "95b77efabab34e82a37087573a29e471aa887480b217c103ab15bc1bdd0fa948"
+  },
+  {
+   "id": "pic_potion_sight",
+   "name": "флакон со светящимися зёрнами",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_sight.png",
+   "imageWidth": 92,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    92,
+    128
+   ],
+   "pivot": [
+    46.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "6aee6cc414856012af01926fa47745d1185c2c4cfeb1e2c6dbde0aee7c29f574"
+  },
+  {
+   "id": "pic_potion_berserk",
+   "name": "флакон с тёмно-синей жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_berserk.png",
+   "imageWidth": 84,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    84,
+    128
+   ],
+   "pivot": [
+    42.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "7d228d9a5f2756cdd8367bdbf2e8ab61a0e880596e1a090062489f21190d0f96"
+  },
+  {
+   "id": "pic_potion_sleep",
+   "name": "флакон с бледно-лиловой жидкостью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_sleep.png",
+   "imageWidth": 84,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    84,
+    128
+   ],
+   "pivot": [
+    42.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "4acfb43bc17c301a45e7155d5184f492d11abe96ea0b9bc03ad426f2ebb462c9"
+  },
+  {
+   "id": "pic_potion_poison",
+   "name": "плоская склянка с чёрно-зелёной мазью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_poison.png",
+   "imageWidth": 128,
+   "imageHeight": 118,
+   "sourceRect": [
+    0,
+    0,
+    128,
+    118
+   ],
+   "pivot": [
+    64.0,
+    118
+   ],
+   "composerHeight": 45,
+   "sha256": "7388fd5573047c615c812388e3e288c8a2bc611790d517e7a11f34faa35d0ff4"
+  },
+  {
+   "id": "pic_potion_hush_poison",
+   "name": "склянка с серой мазью",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_hush_poison.png",
+   "imageWidth": 91,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    91,
+    128
+   ],
+   "pivot": [
+    45.5,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "0f9a9e3da31d73dae8ed310436f2cecd6f8fae852aea801ca982884a19530c66"
+  },
+  {
+   "id": "pic_potion_wolf_oil",
+   "name": "склянка с серебристым маслом",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_wolf_oil.png",
+   "imageWidth": 88,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    88,
+    128
+   ],
+   "pivot": [
+    44.0,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "92aeb7d7160e6bc296b9eb6c72ea6d922546cb29d71c98466538c48ff56816e0"
+  },
+  {
+   "id": "pic_potion_vamp_oil",
+   "name": "склянка с бледно-жёлтым маслом",
+   "section": "Материалы и предметы",
+   "group": "items",
+   "file": "materials-v1/potion_vamp_oil.png",
+   "imageWidth": 83,
+   "imageHeight": 128,
+   "sourceRect": [
+    0,
+    0,
+    83,
+    128
+   ],
+   "pivot": [
+    41.5,
+    128
+   ],
+   "composerHeight": 45,
+   "sha256": "07feb599598bd011381e521ccfc1ac274e5c59d6414f76bf3614d7f5b7d13cc5"
+  },
+  {
    "id": "pic_ore_zeptirit",
    "name": "кусок руды размером с кулак: тяжёлый, тусклый жёлтый блеск",
    "section": "Материалы и предметы",
@@ -12854,6 +14639,2673 @@
    ],
    "composerHeight": 45,
    "sha256": "56b1c7a385af18122f1a7f188eb27b077d8a2af3fcd0cc7ddd23448ed9c88c23"
+  },
+  {
+   "id": "pic_vein_felendar",
+   "name": "vein_felendar",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_felendar.png",
+   "imageWidth": 256,
+   "imageHeight": 240,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    240
+   ],
+   "pivot": [
+    128.0,
+    240
+   ],
+   "composerHeight": 120,
+   "sha256": "4426ddca7ef2d0a1bfbae54103e30fe3b0e17ec0a7d11b13a72993c2e2c8290a"
+  },
+  {
+   "id": "pic_vein_luminium",
+   "name": "vein_luminium",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_luminium.png",
+   "imageWidth": 256,
+   "imageHeight": 241,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    241
+   ],
+   "pivot": [
+    128.0,
+    241
+   ],
+   "composerHeight": 120,
+   "sha256": "e8215f3257cc9e3e6bd3522c0f30f4ede2130cbc52f8a7212aa39213c2d73c1b"
+  },
+  {
+   "id": "pic_vein_miridian",
+   "name": "vein_miridian",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_miridian.png",
+   "imageWidth": 256,
+   "imageHeight": 244,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    244
+   ],
+   "pivot": [
+    128.0,
+    244
+   ],
+   "composerHeight": 120,
+   "sha256": "b0215f81f863d6e7d39b9e8b558654d092c24ba97ab74cbea98810be290dd5e2"
+  },
+  {
+   "id": "pic_vein_kelerit",
+   "name": "vein_kelerit",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_kelerit.png",
+   "imageWidth": 256,
+   "imageHeight": 242,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    242
+   ],
+   "pivot": [
+    128.0,
+    242
+   ],
+   "composerHeight": 120,
+   "sha256": "b2f60870915ba698154f476f87fa563677b5626327c6746908676c4047da5e62"
+  },
+  {
+   "id": "pic_vein_astarion",
+   "name": "vein_astarion",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_astarion.png",
+   "imageWidth": 256,
+   "imageHeight": 231,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    231
+   ],
+   "pivot": [
+    128.0,
+    231
+   ],
+   "composerHeight": 120,
+   "sha256": "036699ff7dc301ae9334bc6cb622fd22c5bd73229a3e8ae05637d5c34a846bf0"
+  },
+  {
+   "id": "pic_vein_mithril",
+   "name": "vein_mithril",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_mithril.png",
+   "imageWidth": 256,
+   "imageHeight": 191,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    191
+   ],
+   "pivot": [
+    128.0,
+    191
+   ],
+   "composerHeight": 120,
+   "sha256": "b47a5e64782d81773c5c5a883e16e1ebe3cf21d2422a1545e9552ab7cbc1f5a9"
+  },
+  {
+   "id": "pic_vein_sangrit",
+   "name": "vein_sangrit",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_sangrit.png",
+   "imageWidth": 256,
+   "imageHeight": 241,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    241
+   ],
+   "pivot": [
+    128.0,
+    241
+   ],
+   "composerHeight": 120,
+   "sha256": "c4849f954bfe37cf50f8045d73a702e5a0d17228b5f96d017e22ef81bd6e879b"
+  },
+  {
+   "id": "pic_vein_lead",
+   "name": "vein_lead",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_lead.png",
+   "imageWidth": 256,
+   "imageHeight": 214,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    214
+   ],
+   "pivot": [
+    128.0,
+    214
+   ],
+   "composerHeight": 120,
+   "sha256": "b879de3ad317c09068827c9556d4a3aceb90fcc6bb48f6aaddb9e093d4f527c5"
+  },
+  {
+   "id": "pic_vein_platinum",
+   "name": "vein_platinum",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_platinum.png",
+   "imageWidth": 256,
+   "imageHeight": 251,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    251
+   ],
+   "pivot": [
+    128.0,
+    251
+   ],
+   "composerHeight": 120,
+   "sha256": "83d7fb2a16db173a9ee2eab2b1a9ead067195b8d21471947b913ae4b7c20c579"
+  },
+  {
+   "id": "pic_vein_meteoric",
+   "name": "оплавленный тёмный метеорит в небольшой воронке",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_meteoric.png",
+   "imageWidth": 256,
+   "imageHeight": 216,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    216
+   ],
+   "pivot": [
+    128.0,
+    216
+   ],
+   "composerHeight": 120,
+   "sha256": "d44e3fb493e4a7ea768baa2c6d0afeb07aa773b77dae821ddddb320af074d969"
+  },
+  {
+   "id": "pic_vein_storm_copper",
+   "name": "vein_storm_copper",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_storm_copper.png",
+   "imageWidth": 256,
+   "imageHeight": 238,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    238
+   ],
+   "pivot": [
+    128.0,
+    238
+   ],
+   "composerHeight": 120,
+   "sha256": "7bab3421a03b06b34c726983c1cd0ae2a187b0523bc57589286127de9b121883"
+  },
+  {
+   "id": "pic_vein_mute_ore",
+   "name": "vein_mute_ore",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_mute_ore.png",
+   "imageWidth": 256,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    256
+   ],
+   "pivot": [
+    128.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "7b6e71dde9cb85713c8a7df4f447d3c307accc1cd383fdcbd1ff5edd04441d37"
+  },
+  {
+   "id": "pic_vein_bone_iron",
+   "name": "vein_bone_iron",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_bone_iron.png",
+   "imageWidth": 256,
+   "imageHeight": 252,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    252
+   ],
+   "pivot": [
+    128.0,
+    252
+   ],
+   "composerHeight": 120,
+   "sha256": "236ae1a40d6d0e358fa0c271ad69c434ff66b7e4b1c9e21c95d76f588168e04c"
+  },
+  {
+   "id": "pic_vein_rust_stone",
+   "name": "vein_rust_stone",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/vein_rust_stone.png",
+   "imageWidth": 256,
+   "imageHeight": 216,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    216
+   ],
+   "pivot": [
+    128.0,
+    216
+   ],
+   "composerHeight": 120,
+   "sha256": "de400c27567e6bc970ac7cc2bc6474522f8b66b0ef63078768e2aed21ab34384"
+  },
+  {
+   "id": "pic_tree_snow_sentinel",
+   "name": "tree_snow_sentinel",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_snow_sentinel.png",
+   "imageWidth": 408,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    408,
+    450
+   ],
+   "pivot": [
+    204.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "06aeb79ec467f04b37433808c485876b229c0b02aa094f1941177b73024b4521"
+  },
+  {
+   "id": "pic_tree_steelleaf",
+   "name": "tree_steelleaf",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_steelleaf.png",
+   "imageWidth": 450,
+   "imageHeight": 402,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    402
+   ],
+   "pivot": [
+    225.0,
+    402
+   ],
+   "composerHeight": 560,
+   "sha256": "01d3d5b20987f3b997af574da96516b33ba9fd0668b8869f2fc5097cc3b80f81"
+  },
+  {
+   "id": "pic_tree_mountain_guard",
+   "name": "tree_mountain_guard",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_mountain_guard.png",
+   "imageWidth": 354,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    354,
+    450
+   ],
+   "pivot": [
+    177.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "d69b3147f2e8a2f317d308bbfc662601a41ac80d063730154d2b78f5a06f3376"
+  },
+  {
+   "id": "pic_tree_gnome_heart",
+   "name": "tree_gnome_heart",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_gnome_heart.png",
+   "imageWidth": 450,
+   "imageHeight": 314,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    314
+   ],
+   "pivot": [
+    225.0,
+    314
+   ],
+   "composerHeight": 560,
+   "sha256": "60dfdce56c19a29480a99ffd0fd2403ad82ff93cbe6dfface6130451621d36b4"
+  },
+  {
+   "id": "pic_tree_sand_lord",
+   "name": "tree_sand_lord",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_sand_lord.png",
+   "imageWidth": 450,
+   "imageHeight": 429,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    429
+   ],
+   "pivot": [
+    225.0,
+    429
+   ],
+   "composerHeight": 560,
+   "sha256": "8e6ad23b15aef5c7508ad697e065fdfc0c289d8c6d05b2e61edf8305c5db497e"
+  },
+  {
+   "id": "pic_tree_sahara_shade",
+   "name": "tree_sahara_shade",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_sahara_shade.png",
+   "imageWidth": 450,
+   "imageHeight": 302,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    302
+   ],
+   "pivot": [
+    225.0,
+    302
+   ],
+   "composerHeight": 560,
+   "sha256": "14d4a068217b5484318cd8aa9cce8585d236a160b55f685b37456f794dcc02b2"
+  },
+  {
+   "id": "pic_tree_sunflame",
+   "name": "tree_sunflame",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_sunflame.png",
+   "imageWidth": 450,
+   "imageHeight": 411,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    411
+   ],
+   "pivot": [
+    225.0,
+    411
+   ],
+   "composerHeight": 560,
+   "sha256": "80de7839e62baa1082b1129f03d3f7e6cc1e2e8e574394db4e4df8e669f6f45a"
+  },
+  {
+   "id": "pic_tree_thorntrunk",
+   "name": "tree_thorntrunk",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_thorntrunk.png",
+   "imageWidth": 297,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    297,
+    450
+   ],
+   "pivot": [
+    148.5,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "3a2c4e149bd0dd036392da5adf5fbce55849de93afb4ce72501c90cc40caf4cb"
+  },
+  {
+   "id": "pic_tree_blood_root",
+   "name": "tree_blood_root",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_blood_root.png",
+   "imageWidth": 365,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    365,
+    450
+   ],
+   "pivot": [
+    182.5,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "c0e21f402c0ca9c87b1a342abc2d27c614b78a84dcaaf71a56bb2371bd17890f"
+  },
+  {
+   "id": "pic_tree_rain_palm",
+   "name": "tree_rain_palm",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_rain_palm.png",
+   "imageWidth": 300,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    300,
+    450
+   ],
+   "pivot": [
+    150.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "7f781cbce5f73a66fcaba8a93ce33784efa9aa213abcccbecda95e94d27326ac"
+  },
+  {
+   "id": "pic_tree_forest_star",
+   "name": "tree_forest_star",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_forest_star.png",
+   "imageWidth": 410,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    410,
+    450
+   ],
+   "pivot": [
+    205.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "506b6faa9a5112af420bbce067fb210aaa66d25b131c773acfda2f5d97b2449e"
+  },
+  {
+   "id": "pic_tree_stonewood",
+   "name": "tree_stonewood",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_stonewood.png",
+   "imageWidth": 409,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    409,
+    450
+   ],
+   "pivot": [
+    204.5,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "652d2b8fc03440a4e1edf27a5242206446c7206fe29fce6d3026c13f6bf3d4de"
+  },
+  {
+   "id": "pic_tree_green_whisper",
+   "name": "tree_green_whisper",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_green_whisper.png",
+   "imageWidth": 450,
+   "imageHeight": 438,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    438
+   ],
+   "pivot": [
+    225.0,
+    438
+   ],
+   "composerHeight": 560,
+   "sha256": "d04075b8efcd0c353098b441fff1fcf71eca936b812496c92bea75ab581cb5ed"
+  },
+  {
+   "id": "pic_tree_elven_song",
+   "name": "дерево целиком, без корней и земли: тонкие изогнутые ветви",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_elven_song.png",
+   "imageWidth": 450,
+   "imageHeight": 431,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    431
+   ],
+   "pivot": [
+    225.0,
+    431
+   ],
+   "composerHeight": 560,
+   "sha256": "6461d40ced2b3e3fb8ea4cd6d71637eea9334d691e82afb669b07f9bb8eacd49"
+  },
+  {
+   "id": "pic_tree_ingalad",
+   "name": "tree_ingalad",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_ingalad.png",
+   "imageWidth": 387,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    387,
+    450
+   ],
+   "pivot": [
+    193.5,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "e8f274a50bc58f42d91d0b887256e1d3fa0846586476c5e03c4acd28e5b64bec"
+  },
+  {
+   "id": "pic_tree_golden_reaper",
+   "name": "дерево целиком, без корней и земли: золотые плоды",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_golden_reaper.png",
+   "imageWidth": 450,
+   "imageHeight": 437,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    437
+   ],
+   "pivot": [
+    225.0,
+    437
+   ],
+   "composerHeight": 560,
+   "sha256": "e958b4237de29783fa9d822c70afd3376393305544bb7d8415c27e511e515359"
+  },
+  {
+   "id": "pic_tree_royal_doll",
+   "name": "tree_royal_doll",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_royal_doll.png",
+   "imageWidth": 450,
+   "imageHeight": 432,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    432
+   ],
+   "pivot": [
+    225.0,
+    432
+   ],
+   "composerHeight": 560,
+   "sha256": "7e95f9f618c4cf7d2b295bc47967672ee25f6ffb5da91a9da734bed2c6097b1f"
+  },
+  {
+   "id": "pic_tree_tirsillin",
+   "name": "tree_tirsillin",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_tirsillin.png",
+   "imageWidth": 450,
+   "imageHeight": 413,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    413
+   ],
+   "pivot": [
+    225.0,
+    413
+   ],
+   "composerHeight": 560,
+   "sha256": "87e8e11e75975a0a4b66dfadddb6c2426726ed8bb556cc5c6ad365f4d6a1c4ba"
+  },
+  {
+   "id": "pic_tree_flame_vortex",
+   "name": "tree_flame_vortex",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_flame_vortex.png",
+   "imageWidth": 374,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    374,
+    450
+   ],
+   "pivot": [
+    187.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "923156516615154ade08a90c822fb93e027fd3c8d2000721e8d02b18463d1944"
+  },
+  {
+   "id": "pic_tree_feralas_dance",
+   "name": "tree_feralas_dance",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_feralas_dance.png",
+   "imageWidth": 450,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    450
+   ],
+   "pivot": [
+    225.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "db61bbe4d19e97f8b439ccb1e9520e40d93557cde4238457897a9f750a0dc496"
+  },
+  {
+   "id": "pic_tree_tarhol_fire",
+   "name": "tree_tarhol_fire",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_tarhol_fire.png",
+   "imageWidth": 426,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    426,
+    450
+   ],
+   "pivot": [
+    213.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "21ae66be57c3cdc0077de422b1874621fe2eada00c619679289691209d005523"
+  },
+  {
+   "id": "pic_tree_luna_wind",
+   "name": "tree_luna_wind",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_luna_wind.png",
+   "imageWidth": 343,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    343,
+    450
+   ],
+   "pivot": [
+    171.5,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "26b36ee5800ee825e62e2b504cf6af6fc071dcfa49f4129a875c9d92f085ffb0"
+  },
+  {
+   "id": "pic_tree_terragon",
+   "name": "tree_terragon",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_terragon.png",
+   "imageWidth": 450,
+   "imageHeight": 400,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    400
+   ],
+   "pivot": [
+    225.0,
+    400
+   ],
+   "composerHeight": 560,
+   "sha256": "eede2210ddf9610585ac0307acbe34c5f6198709a9863f986714caca4c3ae5ec"
+  },
+  {
+   "id": "pic_tree_ivandres",
+   "name": "tree_ivandres",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_ivandres.png",
+   "imageWidth": 332,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    332,
+    450
+   ],
+   "pivot": [
+    166.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "d206d938a819b4ab552bee6da3e96fc1752ea7ce0851c2ee0c33452cc86f92ca"
+  },
+  {
+   "id": "pic_tree_aurelia",
+   "name": "tree_aurelia",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_aurelia.png",
+   "imageWidth": 290,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    290,
+    450
+   ],
+   "pivot": [
+    145.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "07d20b3186b0e04c23df97c1cce4d87208af718308602d7811450c650fd0ee81"
+  },
+  {
+   "id": "pic_tree_yew",
+   "name": "tree_yew",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_yew.png",
+   "imageWidth": 413,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    413,
+    450
+   ],
+   "pivot": [
+    206.5,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "a369fc381f078fe3ddf5d1d5c2f40eb83476e3ca9d23b3d106db43ec5e3b26e5"
+  },
+  {
+   "id": "pic_tree_ebony",
+   "name": "дерево целиком, без корней и земли: тонкий чёрный ствол",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_ebony.png",
+   "imageWidth": 336,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    336,
+    450
+   ],
+   "pivot": [
+    168.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "5665fcade12acd36769a2cc7a83e0fac1049b59a678e11f584ac13a99912d5e1"
+  },
+  {
+   "id": "pic_tree_bamboo",
+   "name": "дерево целиком, без корней и земли: пучок стеблей",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_bamboo.png",
+   "imageWidth": 328,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    328,
+    450
+   ],
+   "pivot": [
+    164.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "61f5370491afef06951271ec3a6d5423048f25a7536aea28fbeb58b675e052e1"
+  },
+  {
+   "id": "pic_tree_iron_boxwood",
+   "name": "tree_iron_boxwood",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_iron_boxwood.png",
+   "imageWidth": 450,
+   "imageHeight": 298,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    298
+   ],
+   "pivot": [
+    225.0,
+    298
+   ],
+   "composerHeight": 560,
+   "sha256": "2bf2ce976b6b003fcc64af635fd5fca0b80d7e588abc9ae6364b760eab241012"
+  },
+  {
+   "id": "pic_tree_weeper",
+   "name": "дерево целиком, без корней и земли: повислые бледные ветви",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_weeper.png",
+   "imageWidth": 358,
+   "imageHeight": 450,
+   "sourceRect": [
+    0,
+    0,
+    358,
+    450
+   ],
+   "pivot": [
+    179.0,
+    450
+   ],
+   "composerHeight": 560,
+   "sha256": "4a7be857cca079a1d707b31e4143c6157cce100e399a02eb19bd736513cabe69"
+  },
+  {
+   "id": "pic_tree_mushroom_trunk",
+   "name": "tree_mushroom_trunk",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_mushroom_trunk.png",
+   "imageWidth": 450,
+   "imageHeight": 301,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    301
+   ],
+   "pivot": [
+    225.0,
+    301
+   ],
+   "composerHeight": 560,
+   "sha256": "0959deb29fe04138834dc2c81a4ccf06f38f4dd66e3d8bda6b9dccf8259af3cc"
+  },
+  {
+   "id": "pic_tree_dead_oak",
+   "name": "tree_dead_oak",
+   "section": "Деревья, жилы и растения",
+   "group": "trees",
+   "file": "materials-v1/tree_dead_oak.png",
+   "imageWidth": 450,
+   "imageHeight": 339,
+   "sourceRect": [
+    0,
+    0,
+    450,
+    339
+   ],
+   "pivot": [
+    225.0,
+    339
+   ],
+   "composerHeight": 560,
+   "sha256": "4a84f6610f0cebbf173119d5ab8d5374cac60e6a3dc3ff31e5067cd07127c2f6"
+  },
+  {
+   "id": "pic_node_rock",
+   "name": "месторождение около метра, видно: серый обломок камня",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_rock.png",
+   "imageWidth": 256,
+   "imageHeight": 224,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    224
+   ],
+   "pivot": [
+    128.0,
+    224
+   ],
+   "composerHeight": 120,
+   "sha256": "1cb9cbd2b18f446f153ea9a47b11c7916f923949c0fc0d9bc987097ec6813c4c"
+  },
+  {
+   "id": "pic_node_hard_rock",
+   "name": "node_hard_rock",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_hard_rock.png",
+   "imageWidth": 254,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    254,
+    256
+   ],
+   "pivot": [
+    127.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "530d8ef816b80a2f7b6b473ab7f7ee695e9fd503b927fb4d34f973bc990c6577"
+  },
+  {
+   "id": "pic_node_granite",
+   "name": "месторождение около метра, видно: розово-серый с крапинами",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_granite.png",
+   "imageWidth": 256,
+   "imageHeight": 244,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    244
+   ],
+   "pivot": [
+    128.0,
+    244
+   ],
+   "composerHeight": 120,
+   "sha256": "6ea37e2276c152fc9b3ad24ba624712a6c68dc9c2c81e424df52d2809f4bb5a9"
+  },
+  {
+   "id": "pic_node_basalt",
+   "name": "месторождение около метра, видно: чёрный ровный камень",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_basalt.png",
+   "imageWidth": 256,
+   "imageHeight": 234,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    234
+   ],
+   "pivot": [
+    128.0,
+    234
+   ],
+   "composerHeight": 120,
+   "sha256": "3c6826e0f940af43ee5e3df45e7a12c4ea8e65ecb5aa1f709bd656827b97447d"
+  },
+  {
+   "id": "pic_node_flint",
+   "name": "месторождение около метра, видно: тёмный скол с острым краем",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_flint.png",
+   "imageWidth": 252,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    252,
+    256
+   ],
+   "pivot": [
+    126.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "04693dcf0486d8e9179ae9928b3c73f867639e0d86f9507f0904c685648a5a9b"
+  },
+  {
+   "id": "pic_node_marble",
+   "name": "месторождение около метра, видно: белый с прожилками",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_marble.png",
+   "imageWidth": 256,
+   "imageHeight": 251,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    251
+   ],
+   "pivot": [
+    128.0,
+    251
+   ],
+   "composerHeight": 120,
+   "sha256": "e7782597ff0f38e398782d18c27df249bc5cb22c6655ca5ef71849efd5a3dd78"
+  },
+  {
+   "id": "pic_node_sandstone",
+   "name": "месторождение около метра, видно: жёлтый слоистый",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_sandstone.png",
+   "imageWidth": 256,
+   "imageHeight": 252,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    252
+   ],
+   "pivot": [
+    128.0,
+    252
+   ],
+   "composerHeight": 120,
+   "sha256": "d6cbdd8c64fd2610d5b455bbd81cd0d1225f50e25e5ad2af73e2903418ab5cf4"
+  },
+  {
+   "id": "pic_node_limestone",
+   "name": "месторождение около метра, видно: светло-серый",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_limestone.png",
+   "imageWidth": 256,
+   "imageHeight": 232,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    232
+   ],
+   "pivot": [
+    128.0,
+    232
+   ],
+   "composerHeight": 120,
+   "sha256": "ca761313a4e15dd6ae41b202700e393703198066e282498bdd2bd02a389c865d"
+  },
+  {
+   "id": "pic_node_clay",
+   "name": "месторождение около метра, видно: ком рыжей глины",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_clay.png",
+   "imageWidth": 256,
+   "imageHeight": 228,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    228
+   ],
+   "pivot": [
+    128.0,
+    228
+   ],
+   "composerHeight": 120,
+   "sha256": "f3769249f224fafcc95dd53aadb5eb9d40ff4254b8b9516eee17bff35da4be05"
+  },
+  {
+   "id": "pic_node_inseralite",
+   "name": "node_inseralite",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_inseralite.png",
+   "imageWidth": 254,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    254,
+    256
+   ],
+   "pivot": [
+    127.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "e7f6d47cc7fdd8e6b60129cd5686a18ce5f873ea1698aaf5274a7daea635566c"
+  },
+  {
+   "id": "pic_node_pirraxite",
+   "name": "node_pirraxite",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_pirraxite.png",
+   "imageWidth": 256,
+   "imageHeight": 228,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    228
+   ],
+   "pivot": [
+    128.0,
+    228
+   ],
+   "composerHeight": 120,
+   "sha256": "be0894e7385878b23a8e4acdae8d29e0dd8bdaf32adc43d2e483a589a790ca0b"
+  },
+  {
+   "id": "pic_node_glass_spar",
+   "name": "node_glass_spar",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_glass_spar.png",
+   "imageWidth": 256,
+   "imageHeight": 245,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    245
+   ],
+   "pivot": [
+    128.0,
+    245
+   ],
+   "composerHeight": 120,
+   "sha256": "30fa109ac9e19a0fedab1ee0d9096fa298e3e86a87d7c615392d3757305d911c"
+  },
+  {
+   "id": "pic_node_aurishel",
+   "name": "node_aurishel",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_aurishel.png",
+   "imageWidth": 256,
+   "imageHeight": 252,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    252
+   ],
+   "pivot": [
+    128.0,
+    252
+   ],
+   "composerHeight": 120,
+   "sha256": "c649b97704bff469377488e61228a257de3020a0f67872ccd5ac12e23f88a5ae"
+  },
+  {
+   "id": "pic_node_dust_onyx",
+   "name": "месторождение около метра, видно: матовый чёрный камень",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_dust_onyx.png",
+   "imageWidth": 256,
+   "imageHeight": 240,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    240
+   ],
+   "pivot": [
+    128.0,
+    240
+   ],
+   "composerHeight": 120,
+   "sha256": "f7aa01ae5a00bcb13686daa81445e909918243ebda30c878dc83e1c3516b07e6"
+  },
+  {
+   "id": "pic_node_kvarrilite",
+   "name": "node_kvarrilite",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_kvarrilite.png",
+   "imageWidth": 256,
+   "imageHeight": 236,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    236
+   ],
+   "pivot": [
+    128.0,
+    236
+   ],
+   "composerHeight": 120,
+   "sha256": "180e28788a8d0444ffa9f78d009f562f435f98bfc190a62eeb3e5fe586202825"
+  },
+  {
+   "id": "pic_node_ash_crystal",
+   "name": "node_ash_crystal",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_ash_crystal.png",
+   "imageWidth": 256,
+   "imageHeight": 252,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    252
+   ],
+   "pivot": [
+    128.0,
+    252
+   ],
+   "composerHeight": 120,
+   "sha256": "a031536b3165d91b25ab2417b6e34917feb2e99c104222cc7ae4d1f49294e38c"
+  },
+  {
+   "id": "pic_node_fire_heart",
+   "name": "node_fire_heart",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_fire_heart.png",
+   "imageWidth": 255,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    255,
+    256
+   ],
+   "pivot": [
+    127.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "9802f376fd64a14ab97ad942ba1b942f182c0dba2bb539ebc6ecb36a7e599035"
+  },
+  {
+   "id": "pic_node_frost_crystal",
+   "name": "месторождение около метра, видно: голубые ледяные иглы",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_frost_crystal.png",
+   "imageWidth": 256,
+   "imageHeight": 251,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    251
+   ],
+   "pivot": [
+    128.0,
+    251
+   ],
+   "composerHeight": 120,
+   "sha256": "4121994182447cfdab39ff6f6a370e4adcdfe904f44259674f947ace110834f2"
+  },
+  {
+   "id": "pic_node_frost_core",
+   "name": "месторождение около метра, видно: плотный синий шар во льду",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_frost_core.png",
+   "imageWidth": 248,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    248,
+    256
+   ],
+   "pivot": [
+    124.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "6259fc6b569e37e7061e8617b8967cfe18574d04ce72b62752cba8db6b7de6e7"
+  },
+  {
+   "id": "pic_node_wind_crystal",
+   "name": "node_wind_crystal",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_wind_crystal.png",
+   "imageWidth": 240,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    240,
+    256
+   ],
+   "pivot": [
+    120.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "a27a68e7f0b44aadb93619d677a0dd6de6745b592ffc41fae20473a1db4fef7e"
+  },
+  {
+   "id": "pic_node_night_glass",
+   "name": "node_night_glass",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_night_glass.png",
+   "imageWidth": 254,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    254,
+    256
+   ],
+   "pivot": [
+    127.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "7486c5c80ae250622f16f9d412ee1e707720c2e794d4a403c5d86aa9037768b1"
+  },
+  {
+   "id": "pic_node_luna_shard",
+   "name": "месторождение около метра, видно: прозрачная веточка-осколок",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_luna_shard.png",
+   "imageWidth": 246,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    246,
+    256
+   ],
+   "pivot": [
+    123.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "36fcd3bcee82ada431ec98d511446b2004e65d098ee603ad8bba88349b10eca4"
+  },
+  {
+   "id": "pic_node_venom_crystal",
+   "name": "месторождение около метра, видно: зелёный мутный",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_venom_crystal.png",
+   "imageWidth": 256,
+   "imageHeight": 246,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    246
+   ],
+   "pivot": [
+    128.0,
+    246
+   ],
+   "composerHeight": 120,
+   "sha256": "f2a9e3e1e4ba0ec5285549c4222dce2fd2cf1a68dd959c2b8cbad1cfde92cee4"
+  },
+  {
+   "id": "pic_node_light_shard",
+   "name": "месторождение около метра, видно: тёплый белый осколок",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_light_shard.png",
+   "imageWidth": 256,
+   "imageHeight": 255,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    255
+   ],
+   "pivot": [
+    128.0,
+    255
+   ],
+   "composerHeight": 120,
+   "sha256": "ca7534a962fe5772669c31736db299de16a36d4f15f1fd6622052be0038a16f3"
+  },
+  {
+   "id": "pic_node_life_crystal",
+   "name": "месторождение около метра, видно: мягкий зелёно-голубой",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_life_crystal.png",
+   "imageWidth": 256,
+   "imageHeight": 255,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    255
+   ],
+   "pivot": [
+    128.0,
+    255
+   ],
+   "composerHeight": 120,
+   "sha256": "885d35689d93080bf6abf277a4dc85d6f9e37e84b2c67f17a3d74fdc931bcdad"
+  },
+  {
+   "id": "pic_node_death_obsidian",
+   "name": "node_death_obsidian",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_death_obsidian.png",
+   "imageWidth": 256,
+   "imageHeight": 240,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    240
+   ],
+   "pivot": [
+    128.0,
+    240
+   ],
+   "composerHeight": 120,
+   "sha256": "9d8332c01d078c6216937f2147fce0341eef47bdeecd0d0c9582bec685ca92b0"
+  },
+  {
+   "id": "pic_node_gravity_tear",
+   "name": "node_gravity_tear",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_gravity_tear.png",
+   "imageWidth": 246,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    246,
+    256
+   ],
+   "pivot": [
+    123.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "f2c9c0876b41a8a7b18ca52984d7554c8dbd4e2edfee85f89e31c04966661c25"
+  },
+  {
+   "id": "pic_node_black_flame_glass",
+   "name": "node_black_flame_glass",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_black_flame_glass.png",
+   "imageWidth": 248,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    248,
+    256
+   ],
+   "pivot": [
+    124.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "0534d965c5cae9103e786f4fe86bce55b681927d6eb30c3037a1c2b69b614e38"
+  },
+  {
+   "id": "pic_node_moss_stone",
+   "name": "месторождение около метра, видно: камень в светящемся мхе",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_moss_stone.png",
+   "imageWidth": 256,
+   "imageHeight": 250,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    250
+   ],
+   "pivot": [
+    128.0,
+    250
+   ],
+   "composerHeight": 120,
+   "sha256": "76325cb69a9416926d1478ab456bcefa34fc7e28eec375f1d148c6953463ad2e"
+  },
+  {
+   "id": "pic_node_rune_stone",
+   "name": "node_rune_stone",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_rune_stone.png",
+   "imageWidth": 248,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    248,
+    256
+   ],
+   "pivot": [
+    124.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "43274ca221dbf02c750aecbb176cf173e7efe7efa6b092c0032893ae9d3d4bb7"
+  },
+  {
+   "id": "pic_node_terragon_root_stone",
+   "name": "node_terragon_root_stone",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_terragon_root_stone.png",
+   "imageWidth": 210,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    210,
+    256
+   ],
+   "pivot": [
+    105.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "bc2f9b9f5dad135bb9158eb4aa780b0e98b00c76a9d9286c11b805844c237e7d"
+  },
+  {
+   "id": "pic_node_lumeari_tear",
+   "name": "месторождение около метра, видно: голубая капля в камне",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_lumeari_tear.png",
+   "imageWidth": 250,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    250,
+    256
+   ],
+   "pivot": [
+    125.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "8d1577bd9e7029b2c98a59994af6dea57be34a040ee48e1b5e182e2c17c36a18"
+  },
+  {
+   "id": "pic_node_nocturne_eye",
+   "name": "node_nocturne_eye",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_nocturne_eye.png",
+   "imageWidth": 256,
+   "imageHeight": 242,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    242
+   ],
+   "pivot": [
+    128.0,
+    242
+   ],
+   "composerHeight": 120,
+   "sha256": "f91c99e9c3abf0a032885b5075c61c934280ddb7939182655f6b28714e527dff"
+  },
+  {
+   "id": "pic_node_mist_stone",
+   "name": "node_mist_stone",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/node_mist_stone.png",
+   "imageWidth": 256,
+   "imageHeight": 242,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    242
+   ],
+   "pivot": [
+    128.0,
+    242
+   ],
+   "composerHeight": 120,
+   "sha256": "e9296c947c72d8a6bec7d3ac09c40159cb6e80c00bb8e0204797acf4511bdd34"
+  },
+  {
+   "id": "pic_plant_albos",
+   "name": "plant_albos",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_albos.png",
+   "imageWidth": 204,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    204,
+    256
+   ],
+   "pivot": [
+    102.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "ac5c5bc240746732e8b57e5f84da33ba0935ae3d2e7ff05b7f8132bc9274648c"
+  },
+  {
+   "id": "pic_plant_kalendra",
+   "name": "plant_kalendra",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_kalendra.png",
+   "imageWidth": 240,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    240,
+    256
+   ],
+   "pivot": [
+    120.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "07fba6bc83e74f1c230652eb42dc6d8b034c91e0eba7cd19c667dfa1b0e911b3"
+  },
+  {
+   "id": "pic_bush_feinora",
+   "name": "растение целиком на месте роста: светло-голубые цветы",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_feinora.png",
+   "imageWidth": 230,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    230,
+    256
+   ],
+   "pivot": [
+    115.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "54d0e96ffc116d6f9d69c450ca17c91559e9bfa3a2ea9779729bfff2d7b5d4bd"
+  },
+  {
+   "id": "pic_plant_artanvaar",
+   "name": "plant_artanvaar",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_artanvaar.png",
+   "imageWidth": 225,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    225,
+    256
+   ],
+   "pivot": [
+    112.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "babc40b095e2b7ec27da54ab7c1ffd5d41d4c91eb9830d478014d5ecc2eb5fa7"
+  },
+  {
+   "id": "pic_plant_lorfennis",
+   "name": "plant_lorfennis",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_lorfennis.png",
+   "imageWidth": 186,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    186,
+    256
+   ],
+   "pivot": [
+    93.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "60192442cd4a0609c7eb1a1b1d80ee9f249a10b0a6f5c242a6e69a1992a6b6b2"
+  },
+  {
+   "id": "pic_bush_nargullis",
+   "name": "растение целиком на месте роста: болотный куст с ягодами",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_nargullis.png",
+   "imageWidth": 256,
+   "imageHeight": 231,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    231
+   ],
+   "pivot": [
+    128.0,
+    231
+   ],
+   "composerHeight": 120,
+   "sha256": "68aa3066decfd63b0e3b4185274f729bfc3904d2f2ee9faf6ce512b9c8fa7983"
+  },
+  {
+   "id": "pic_plant_morduun",
+   "name": "растение целиком на месте роста: восковые листья",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_morduun.png",
+   "imageWidth": 255,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    255,
+    256
+   ],
+   "pivot": [
+    127.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "f0361faffc21597191005fc64b51984db69db051d0df020b4903db0c6eb23838"
+  },
+  {
+   "id": "pic_bush_fialaran",
+   "name": "растение целиком на месте роста: винные ягоды",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_fialaran.png",
+   "imageWidth": 256,
+   "imageHeight": 221,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    221
+   ],
+   "pivot": [
+    128.0,
+    221
+   ],
+   "composerHeight": 120,
+   "sha256": "0d137741576b2d841770585b5835400d1bb314432d8ee216273fde00ea0d840a"
+  },
+  {
+   "id": "pic_plant_galindras",
+   "name": "растение целиком на месте роста: пурпурные цветы",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_galindras.png",
+   "imageWidth": 203,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    203,
+    256
+   ],
+   "pivot": [
+    101.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "49f685bff38469cfd6ec4d140aac7f4710ef1c858d3b2b1dc879d7471965552e"
+  },
+  {
+   "id": "pic_plant_aelinsur",
+   "name": "растение целиком на месте роста: белые лепестки",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_aelinsur.png",
+   "imageWidth": 202,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    202,
+    256
+   ],
+   "pivot": [
+    101.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "66937f02c1ceba4fdb11e05bbb7c5a643851d5ccfabad0aaeea1bc53ef52086e"
+  },
+  {
+   "id": "pic_plant_silidora",
+   "name": "plant_silidora",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_silidora.png",
+   "imageWidth": 177,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    177,
+    256
+   ],
+   "pivot": [
+    88.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "f26e0809f82810ff27ce834d73996525fcd3e4c46d6bddecb9bab1abd86dd5aa"
+  },
+  {
+   "id": "pic_plant_arfellan",
+   "name": "растение целиком на месте роста: светло-розовый цветок",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_arfellan.png",
+   "imageWidth": 220,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    220,
+    256
+   ],
+   "pivot": [
+    110.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "b51a4f533c0dd8c643369e28f67e75d5c6afcec92623f4669360e90bf3ef33d6"
+  },
+  {
+   "id": "pic_bush_dunagalad",
+   "name": "растение целиком на месте роста: ягоды, светящиеся в темноте",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_dunagalad.png",
+   "imageWidth": 256,
+   "imageHeight": 252,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    252
+   ],
+   "pivot": [
+    128.0,
+    252
+   ],
+   "composerHeight": 120,
+   "sha256": "907d5aa413a305ae71a40c02aae0cf8bb60121c14ba098ab9e1aa724d4c669fd"
+  },
+  {
+   "id": "pic_plant_firkales",
+   "name": "растение целиком на месте роста: кристаллические листья",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_firkales.png",
+   "imageWidth": 214,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    214,
+    256
+   ],
+   "pivot": [
+    107.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "e7ae349d8c8344b5437e332c0060c28fc14c57752fe1654ce71c94ca96f32dd4"
+  },
+  {
+   "id": "pic_plant_lamiannor",
+   "name": "plant_lamiannor",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_lamiannor.png",
+   "imageWidth": 190,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    190,
+    256
+   ],
+   "pivot": [
+    95.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "7b1d7caef136d5aaed880f5121a958de8fdf3ec4c0327109b06eb11cdf5ccaad"
+  },
+  {
+   "id": "pic_plant_aiefellon",
+   "name": "plant_aiefellon",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_aiefellon.png",
+   "imageWidth": 202,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    202,
+    256
+   ],
+   "pivot": [
+    101.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "827e4f62a37e261ad4c8fbbae9a0564e69fd4bfd1555819b3ec41cb36c3b4d0e"
+  },
+  {
+   "id": "pic_plant_selinar",
+   "name": "растение целиком на месте роста: серебристые цветы",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_selinar.png",
+   "imageWidth": 201,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    201,
+    256
+   ],
+   "pivot": [
+    100.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "57aa8420f6033de959f9af224cb497ddb6a967e4265ed2dcc260668a834c9493"
+  },
+  {
+   "id": "pic_plant_galtana",
+   "name": "plant_galtana",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_galtana.png",
+   "imageWidth": 256,
+   "imageHeight": 238,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    238
+   ],
+   "pivot": [
+    128.0,
+    238
+   ],
+   "composerHeight": 120,
+   "sha256": "1ceb70082f4239bc32772227aaf19833dfe38b9d69e657e00d22cfc3576b5a48"
+  },
+  {
+   "id": "pic_plant_braigol_whisper",
+   "name": "растение целиком на месте роста: тонкие полые стебли",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_braigol_whisper.png",
+   "imageWidth": 180,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    180,
+    256
+   ],
+   "pivot": [
+    90.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "ae77afefea1c590b851a55b0ade062354bdd8c5fa554ce3e67ff9f0f85ffdfd7"
+  },
+  {
+   "id": "pic_plant_lumeari_light",
+   "name": "растение целиком на месте роста: крупный светящийся цветок",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_lumeari_light.png",
+   "imageWidth": 182,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    182,
+    256
+   ],
+   "pivot": [
+    91.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "43daff3472c931d530eed321fce753a906a7cdbdf67c17db6d9d1e80b91c493b"
+  },
+  {
+   "id": "pic_plant_mordakar_shade",
+   "name": "растение целиком на месте роста: чёрные матовые листья",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_mordakar_shade.png",
+   "imageWidth": 231,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    231,
+    256
+   ],
+   "pivot": [
+    115.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "4bdbe292c1c59989b75f9f98bde3181277b4c274605dc149bfb120dddf5185e4"
+  },
+  {
+   "id": "pic_plant_leortar_flower",
+   "name": "plant_leortar_flower",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_leortar_flower.png",
+   "imageWidth": 199,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    199,
+    256
+   ],
+   "pivot": [
+    99.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "b9f1b6bc6e3d74e2105f8f1f5a68177673449bca2170fef2b197c811b3b53576"
+  },
+  {
+   "id": "pic_cactus_pozhen_cactus",
+   "name": "cactus_pozhen_cactus",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/cactus_pozhen_cactus.png",
+   "imageWidth": 256,
+   "imageHeight": 201,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    201
+   ],
+   "pivot": [
+    128.0,
+    201
+   ],
+   "composerHeight": 120,
+   "sha256": "86848175aa2470923c0a7ec8192c64324abdfe3bba74c92982f2534d56c228b6"
+  },
+  {
+   "id": "pic_plant_mirakar_drops",
+   "name": "plant_mirakar_drops",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_mirakar_drops.png",
+   "imageWidth": 215,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    215,
+    256
+   ],
+   "pivot": [
+    107.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "5b5033823f8e1569021909b657bfec91b9beea0f8654f46388637fa8709fe8bc"
+  },
+  {
+   "id": "pic_moss_brogaar",
+   "name": "растение целиком на месте роста: тёплый рыжий мох на камне",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/moss_brogaar.png",
+   "imageWidth": 256,
+   "imageHeight": 219,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    219
+   ],
+   "pivot": [
+    128.0,
+    219
+   ],
+   "composerHeight": 120,
+   "sha256": "f4dd9de3dce51101ff57602ef17adaf2616f28fdcba17324b4841aad105e9e14"
+  },
+  {
+   "id": "pic_moss_silamar",
+   "name": "растение целиком на месте роста: светящийся мох",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/moss_silamar.png",
+   "imageWidth": 256,
+   "imageHeight": 174,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    174
+   ],
+   "pivot": [
+    128.0,
+    174
+   ],
+   "composerHeight": 120,
+   "sha256": "95937a3298b63b0ba8a2c359dc2afac165806cfdf33de84ef3e5ae5afd2c6b02"
+  },
+  {
+   "id": "pic_mushroom_belgalad",
+   "name": "растение целиком на месте роста: бледный лесной гриб",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/mushroom_belgalad.png",
+   "imageWidth": 196,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    196,
+    256
+   ],
+   "pivot": [
+    98.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "9fbf15b7a3b4adf3073ca880e29408ef2fed9a48e042de098ade2c757dcbd4dd"
+  },
+  {
+   "id": "pic_mushroom_fainkad",
+   "name": "растение целиком на месте роста: коренастый бурый гриб",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/mushroom_fainkad.png",
+   "imageWidth": 227,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    227,
+    256
+   ],
+   "pivot": [
+    113.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "3a9f744c5590cd15120537357b189d85bb484d1066289d339ee1bec4d01b7a6e"
+  },
+  {
+   "id": "pic_bush_stoneleaf",
+   "name": "растение целиком на месте роста: твёрдые серые листья",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_stoneleaf.png",
+   "imageWidth": 254,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    254,
+    256
+   ],
+   "pivot": [
+    127.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "8cb2ede32d28b1f0784349251505d5a61c9f825db6ced44923a49781fa6a234e"
+  },
+  {
+   "id": "pic_bush_flameseed",
+   "name": "bush_flameseed",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_flameseed.png",
+   "imageWidth": 251,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    251,
+    256
+   ],
+   "pivot": [
+    125.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "032cfb812b8a80f256a702368ee5e6a6773e8c42a0fcd4f06d63c12d99b267ce"
+  },
+  {
+   "id": "pic_cactus_moon_cactus",
+   "name": "cactus_moon_cactus",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/cactus_moon_cactus.png",
+   "imageWidth": 250,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    250,
+    256
+   ],
+   "pivot": [
+    125.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "4dbc4a7bf96c22b8a0b62fdfe4ad5aeb4cab1ecc170db4ea442129959e09298e"
+  },
+  {
+   "id": "pic_plant_stjohnswort",
+   "name": "растение целиком на месте роста: жёлтые цветы",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_stjohnswort.png",
+   "imageWidth": 220,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    220,
+    256
+   ],
+   "pivot": [
+    110.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "c47443dfbc7c0e023f0faacc28683ed21ea951e94c3a27da25182cc37d6ff26c"
+  },
+  {
+   "id": "pic_plant_plantain",
+   "name": "растение целиком на месте роста: широкие листья розеткой",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_plantain.png",
+   "imageWidth": 227,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    227,
+    256
+   ],
+   "pivot": [
+    113.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "c1afc209d9b1d2c6e55e7110fc8b6379bcd843f6acc6b6b9cbd1087ae38939c3"
+  },
+  {
+   "id": "pic_plant_thyme",
+   "name": "plant_thyme",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_thyme.png",
+   "imageWidth": 256,
+   "imageHeight": 213,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    213
+   ],
+   "pivot": [
+    128.0,
+    213
+   ],
+   "composerHeight": 120,
+   "sha256": "3b952e300676d2b2d5f17dbac49ecacc26c4a2b395368dcab97044755731ecef"
+  },
+  {
+   "id": "pic_plant_aconite",
+   "name": "растение целиком на месте роста: синие цветы-шлемы",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_aconite.png",
+   "imageWidth": 182,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    182,
+    256
+   ],
+   "pivot": [
+    91.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "2160903ffecbfef1d033e5f98df84da7adb75cc8b1805d8300eda070a3997a3b"
+  },
+  {
+   "id": "pic_plant_garlic",
+   "name": "растение целиком на месте роста: головка чеснока",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_garlic.png",
+   "imageWidth": 167,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    167,
+    256
+   ],
+   "pivot": [
+    83.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "8536f054e303399ba3f0b4637029f4eca44149c7695d70185617cf8675a7dc04"
+  },
+  {
+   "id": "pic_bush_belladonna",
+   "name": "растение целиком на месте роста: чёрные блестящие ягоды",
+   "section": "Деревья, жилы и растения",
+   "group": "bushes",
+   "file": "materials-v1/bush_belladonna.png",
+   "imageWidth": 256,
+   "imageHeight": 253,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    253
+   ],
+   "pivot": [
+    128.0,
+    253
+   ],
+   "composerHeight": 120,
+   "sha256": "cc208a4bf8611668f56b241fed8791b07ac63f9f87eba7f72da6bc6e3497281a"
+  },
+  {
+   "id": "pic_plant_hemlock",
+   "name": "plant_hemlock",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_hemlock.png",
+   "imageWidth": 187,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    187,
+    256
+   ],
+   "pivot": [
+    93.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "2d75d15811133e9ac78c142843ce0fc89e92a4e132bd73421802f5e8cc0c8dd8"
+  },
+  {
+   "id": "pic_plant_mandrake",
+   "name": "plant_mandrake",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_mandrake.png",
+   "imageWidth": 184,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    184,
+    256
+   ],
+   "pivot": [
+    92.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "9f3a02830f8dbe3c77fc70bcdf8e3f33169906694227a8c93dcef637a8e00d09"
+  },
+  {
+   "id": "pic_plant_nettle",
+   "name": "растение целиком на месте роста: зубчатые листья",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_nettle.png",
+   "imageWidth": 194,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    194,
+    256
+   ],
+   "pivot": [
+    97.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "28a75fbbcbcd7cc1386b306623547ed241f6761fcfc996043d769f7844ef9576"
+  },
+  {
+   "id": "pic_plant_hemp",
+   "name": "растение целиком на месте роста: высокие стебли, волокно",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_hemp.png",
+   "imageWidth": 192,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    192,
+    256
+   ],
+   "pivot": [
+    96.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "7ac496b8bece1169f291e8ed389708df9a0b69b82bb5c3f8792941d53e68c33c"
+  },
+  {
+   "id": "pic_plant_valerian",
+   "name": "растение целиком на месте роста: розовые мелкие соцветия",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_valerian.png",
+   "imageWidth": 189,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    189,
+    256
+   ],
+   "pivot": [
+    94.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "feca8c455759c403afd83dcb9c669fadfd740b0021eef36ff4bc2bd376e95772"
+  },
+  {
+   "id": "pic_plant_cinderwort",
+   "name": "растение целиком на месте роста: серый пушистый стебель",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_cinderwort.png",
+   "imageWidth": 206,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    206,
+    256
+   ],
+   "pivot": [
+    103.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "2ec90556eeb2ceecd767ca64777634b2f22721b347230e92e35741af4f2583a3"
+  },
+  {
+   "id": "pic_plant_forge_fern",
+   "name": "plant_forge_fern",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_forge_fern.png",
+   "imageWidth": 256,
+   "imageHeight": 213,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    213
+   ],
+   "pivot": [
+    128.0,
+    213
+   ],
+   "composerHeight": 120,
+   "sha256": "346416b149283e0a23f33cee83c358b69e5f7eb59520b1c4f760cdac116358dd"
+  },
+  {
+   "id": "pic_plant_weep_grass",
+   "name": "растение целиком на месте роста: тонкая трава с каплями",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_weep_grass.png",
+   "imageWidth": 217,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    217,
+    256
+   ],
+   "pivot": [
+    108.5,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "5da35b5461578cefd9aede9bc04f4b27c416b0d9154d01ed2abab7c7d00fc589"
+  },
+  {
+   "id": "pic_moss_star_lichen",
+   "name": "растение целиком на месте роста: лишайник с точками-искрами",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/moss_star_lichen.png",
+   "imageWidth": 256,
+   "imageHeight": 204,
+   "sourceRect": [
+    0,
+    0,
+    256,
+    204
+   ],
+   "pivot": [
+    128.0,
+    204
+   ],
+   "composerHeight": 120,
+   "sha256": "184fd192ab92f875ed8e754a3a4e4043b0882ebe48652bb3340d3740d18b09b0"
+  },
+  {
+   "id": "pic_plant_hush_root",
+   "name": "растение целиком на месте роста: узловатый тёмный корень",
+   "section": "Деревья, жилы и растения",
+   "group": "items",
+   "file": "materials-v1/plant_hush_root.png",
+   "imageWidth": 180,
+   "imageHeight": 256,
+   "sourceRect": [
+    0,
+    0,
+    180,
+    256
+   ],
+   "pivot": [
+    90.0,
+    256
+   ],
+   "composerHeight": 120,
+   "sha256": "33f0403e3d7c1746bfe94e82b3a69a8ed05fb70ec6827e7187847f1b041d3945"
   }
  ]
 }

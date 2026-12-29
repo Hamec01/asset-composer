@@ -29,16 +29,23 @@ export interface TokenModule {
 const groups: { atlas: AtlasName; names: string[]; slot: string; bone: string; category: ItemCategory; width: number; height: number; x?: number; y?: number }[] = [
   { atlas: "lips_fantasy", names: ["Розовая мягкая улыбка", "Терракотовые спокойные губы", "Лукавая усмешка", "Приоткрытые розовые губы", "Открытая добрая улыбка", "Надутые губки", "Тревожные губы", "Округлённые удивлённые губы"], slot: "token_mouth", bone: "head", category: "face", width: 23, height: 10, x: 12, y: -29 },
   { atlas: "lips_more_fantasy", names: ["Смех с языком", "Решительно сжатые губы", "Улыбка с зубками", "Озорной клычок", "Дрожащая нижняя губа", "Губы для поцелуя", "Скептическая усмешка", "Мягкие полные губы"], slot: "token_mouth", bone: "head", category: "face", width: 23, height: 10, x: 12, y: -29 },
+  { atlas: "telfaren_lips", names: ["Смуглые спокойные губы", "Тёплая терракотовая улыбка", "Сдержанная усмешка Арталона", "Бронзово-розовые губы", "Сжатые губы воина Тел'фарена", "Приоткрытые полные губы", "Хитрая улыбка Харроуделла", "Суровые южные губы"], slot: "token_mouth", bone: "head", category: "face", width: 23, height: 11, x: 12, y: -29 },
   { atlas: "axes_fantasy", names: ["Железная боевая секира", "Бронзовый топор-полумесяц", "Стальной топор с клевцом", "Двулезвийный топор гнома", "Боевой топор ворона", "Тяжёлая секира палача", "Северный резной топор", "Чернёная двойная секира"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 65, height: 125, x: 55, y: -42.5 },
   { atlas: "axes_more_fantasy", names: ["Двуручный датский топор", "Древковый полэкс", "Золотая солнечная секира", "Серебряный лунный топор", "Зазубренный топор орка", "Медный племенной топор", "Бирюзовая руническая секира", "Королевская двуручная секира"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 65, height: 145, x: 55, y: -52.5 },
   { atlas: "hair_fantasy", names: ["Каштановый волчий каскад", "Светлые короткие кудри", "Медные двойные пучки", "Чёрная низкая коса", "Серебристая пикси", "Каштановые низкие хвостики", "Рыжий полупучок", "Тёмные дреды до плеч"], slot: "token_hair", bone: "head", category: "hair", width: 153, height: 145, y: -88 },
+  { atlas: "telfaren_hair", names: ["Чёрные косы Тел'фарена с кольцами", "Тёмные пустынные кудри", "Зачёс воина Арталона", "Волны Оазиса с бирюзовой лентой", "Высокий пучок со шпилькой", "Песчаные пряди Ликериана", "Короткая стрижка с косичкой", "Пышные локоны Харроуделла"], slot: "token_hair", bone: "head", category: "hair", width: 153, height: 145, y: -88 },
   { atlas: "eyes_fantasy", names: ["Изумрудные с ресницами", "Ледяные строгие", "Ореховые любопытные", "Фиолетовые спокойные", "Янтарные кошачьи зрачки", "Серебристый прищур", "Карие радостные дуги", "Бирюзово-янтарная гетерохромия"], slot: "token_eyes", bone: "head", category: "eyes", width: 65, height: 25, x: 10, y: -66 },
+  { atlas: "telfaren_eyes", names: ["Тёмно-карие с сурьмой", "Янтарные глаза пустыни", "Оливковые глаза Оазиса", "Строгие глаза воина Арталона", "Медово-золотые с ресницами", "Бирюзовые глаза Арин'Тала", "Прищур следопыта Ликериана", "Глубокие карие мудрые"], slot: "token_eyes", bone: "head", category: "eyes", width: 65, height: 25, x: 10, y: -66 },
   { atlas: "brows_fantasy", names: ["Каштановые округлые", "Чёрные решительные", "Рыжие щетинистые", "Светлые тонкие дуги", "Седые мудрые", "Каштановые удивлённые", "Тёмные вопросительные", "Коричневые тревожные"], slot: "token_brows", bone: "head", category: "face", width: 67, height: 16, x: 10, y: -87 },
   { atlas: "clothes_fantasy", names: ["Льняная рубаха с зелёным жилетом", "Синий дорожный камзол", "Бордовый дворянский дублет", "Зелёное одеяние друида", "Сливовая мантия волшебника", "Бирюзовая куртка моряка", "Терракотовая туника барда", "Тёмный плащ плута"], slot: "token_torso", bone: "chest", category: "torso", width: 130, height: 91 },
+  { atlas: "telfaren_clothes", names: ["Одеяние кочевника Тел'фарена", "Туника караванщика Оазиса", "Кафтан купца Харроуделла", "Плащ следопыта Ликериана", "Мантия мага Четырёх Ветров", "Туника ремесленника Гильденфорта", "Куртка моряка Арин'Тала", "Камзол знати Арталона"], slot: "token_torso", bone: "chest", category: "torso", width: 132, height: 95 },
   { atlas: "armor_fantasy", names: ["Кольчуга с синим табардом", "Бронзовый чешуйчатый доспех", "Стальная кираса с бордовым плащом", "Кожаная бригантина", "Золотой доспех солнечного рыцаря", "Зелёный ламелляр следопыта", "Чернёная броня воеводы", "Серебряная броня лунного рыцаря"], slot: "token_torso", bone: "chest", category: "torso", width: 136, height: 95 },
+  { atlas: "artalon_armor", names: ["Броня стража Гильденфорта", "Ламелляр Южных Ветров", "Кираса кузниц Драккенхольма", "Кольчуга воина Тел'фарена", "Латы Железного Сердца", "Бригантина наёмника Ликериана", "Морская кираса Харроуделла", "Чешуя Храма Драконьего Клыка"], slot: "token_torso", bone: "chest", category: "torso", width: 136, height: 98 },
   { atlas: "helmets_fantasy", names: ["Стальная шапель", "Бронзовый коринфский шлем", "Кожаный шлем с очками", "Рыцарский шлем с синим пером", "Остроконечный капюшон следопыта", "Золотой венец паладина", "Открытый шлем тёмного рыцаря", "Бордовая шляпа волшебника"], slot: "token_headgear", bone: "head", category: "head_cover", width: 155, height: 150, y: -80 },
+  { atlas: "telfaren_headgear", names: ["Тюрбан Тел'фарена", "Куфия кочевника Ликериана", "Шишак стража Гильденфорта", "Бронзовый шлем Южных Ветров", "Гномий шлем Драккенхольма", "Капюшон Оазиса Жизни", "Шляпа капитана Харроуделла", "Венец мага Четырёх Ветров"], slot: "token_headgear", bone: "head", category: "head_cover", width: 158, height: 162, y: -76 },
   { atlas: "jewels_fantasy", names: ["Золотой обруч с рубином", "Лунная диадема с сапфиром", "Бронзовый лавровый венок", "Венок лозы с янтарём", "Кожаная повязка с волком", "Медный обруч с бирюзой", "Жемчужная тиара", "Железный обруч с аметистом"], slot: "token_circlet", bone: "head", category: "face", width: 119, height: 40, y: -100 },
   { atlas: "swords_fantasy", names: ["Короткий железный меч", "Стальной длинный меч", "Двуручный тяжёлый меч", "Сабля с золотой гардой", "Серебряная рапира", "Широкий фальшион", "Катана с оплёткой", "Рунический листовидный клинок"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 37, height: 125, y: -37 },
+  { atlas: "artalon_weapons", names: ["Сабля Тел'фарена", "Меч «Рок Гор»", "Копьё Южных Ветров", "Клевец Драккенхольма", "Ятаган Ликериана", "Посох Четырёх Ветров", "Джамбия кочевника", "Абордажная сабля Харроуделла"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 42, height: 135, y: -42 },
   { atlas: "work_clothes", names: ["Детская льняная рубаха", "Детский синий жилет", "Туника подмастерья", "Красная туника подростка", "Мантия короля", "Меховой жилет вождя", "Плащ охотника", "Фартук рыбака", "Рубаха земледельца", "Фартук пекаря", "Фартук кузнеца", "Фартук каменотёса", "Фартук гончара", "Жилет ткача", "Одеяние жреца", "Мантия знахаря"], slot: "token_torso", bone: "chest", category: "torso", width: 132, height: 95 },
   { atlas: "work_tools", names: ["Кирка", "Удочка", "Тесак", "Молоток", "Плетёная корзина", "Мешок семян", "Коса", "Сноп пшеницы", "Пекарская лопата", "Щипцы с заготовкой", "Кузнечные меха", "Кувшин", "Игла и нитки", "Ткацкий станок", "Скребок кожевника", "Скрученная шкура", "Метла", "Деревянный посох", "Сигнальный рог", "Штандарт", "Кадило", "Ступка с травами", "Младенец в пелёнках", "Лопата"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 55, height: 100, y: -25 },
   { atlas: "work_stations", names: ["Наковальня", "Бочка с водой", "Гончарный круг", "Печь", "Жернов", "Тесто", "Очаг", "Миска с хлебом", "Полевые цветы", "Корзина с уловом", "Ведро руды", "Связка досок", "Связка брёвен", "Корзина рассады", "Кирпичи", "Рама со шкурой", "Раскрытый свиток", "Подарок", "Носилки", "Могильная насыпь", "Маленький кувшин", "Вязанка хвороста", "Монеты", "Яблоко"], slot: "token_main", bone: "token_weapon", category: "weapon_main", width: 65, height: 60 },
@@ -56,6 +63,7 @@ const groups: { atlas: AtlasName; names: string[]; slot: string; bone: string; c
   { atlas: "beards_extra", names: ["Тёмная аккуратная борода", "Рыжая округлая борода", "Светлая бородка и усы", "Каштановая заострённая борода", "Седая раздвоенная борода", "Тёмная борода по челюсти", "Каштановые усы подковой", "Седые опущенные усы"], slot: "token_beard", bone: "head", category: "beard", width: 92, height: 60, x: 7, y: -10 },
   { atlas: "brows_extra", names: ["Тёмные прямые брови", "Тонкие дуги", "Обеспокоенные каштановые", "Рыжие пушистые", "Серебристые строгие", "Светлые озорные", "Тёмные скептические", "Каштановые нахмуренные"], slot: "token_brows", bone: "head", category: "face", width: 67, height: 16, x: 10, y: -87 },
   { atlas: "noses_extra", names: ["Нос пуговкой", "Округлый широкий нос", "Короткий угловатый нос", "Длинный тонкий нос", "Нос с широкой переносицей", "Курносый нос", "Римский нос", "Маленький треугольный нос"], slot: "token_nose", bone: "head", category: "face", width: 14, height: 20, x: 14, y: -46 },
+  { atlas: "telfaren_noses", names: ["Орлиный нос Тел'фарена", "Прямой благородный нос", "Нос с горбинкой", "Изящный южный нос", "Широкий нос воина Арталона", "Короткий нос кочевника", "Точёный длинный нос", "Мягкий нос Оазиса"], slot: "token_nose", bone: "head", category: "face", width: 14, height: 20, x: 14, y: -46 },
   { atlas: "face_plus", names: ["Фиолетовые любопытные", "Бирюзовые миндалевидные", "Серые серьёзные", "Тёмный прищур", "Карие с ресницами", "Зелёные круглые", "Синие смеющиеся", "Янтарные встревоженные", "Тонкие изогнутые брови", "Прямые чёрные брови", "Густые светлые брови", "Дугообразные рыжие брови", "Сердитый прищур с бровями", "Приподнятые каштановые брови", "Мягкие серебристые брови", "Кустистые седые брови", "Спокойный рот", "Усмешка", "Радостная улыбка", "Недовольный рот", "Печальный рот", "Удивлённый рот", "Стиснутые зубы", "Смех с языком"], slot: "token_eyes", bone: "head", category: "eyes", width: 65, height: 25, x: 10, y: -66 },
 ];
 export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((name, index) => ({
@@ -92,8 +100,8 @@ for (const [index, name, slot, width, height, x, y] of [
   [30, "Родинка на щеке", "token_mole", 4, 4, 29, -38], [31, "Три родинки", "token_mole", 11, 12, -19, -43],
 ] as const) TOKEN_MODULES.push({ id: `face_extra_${index}`, name, atlas: "face_extra", index, slot, bone: "head", category: slot === "token_eyes" ? "eyes" : "face", width, height, x, y });
 function amend(id: string, patch: Partial<TokenModule>) { Object.assign(TOKEN_MODULES.find(m => m.id === id)!, patch); }
-for (const atlas of ["lips_fantasy", "lips_more_fantasy"] as const) {
-  const widths = atlas === "lips_fantasy" ? [23, 22, 25, 18, 26, 17, 23, 12] : [28, 23, 26, 24, 20, 15, 24, 25];
+for (const atlas of ["lips_fantasy", "lips_more_fantasy", "telfaren_lips"] as const) {
+  const widths = atlas === "lips_fantasy" ? [23, 22, 25, 18, 26, 17, 23, 12] : atlas === "lips_more_fantasy" ? [28, 23, 26, 24, 20, 15, 24, 25] : [24, 25, 25, 23, 22, 22, 26, 22];
   widths.forEach((width, index) => {
     const [, , w, h] = atlasData[atlas].rects[index];
     amend(`${atlas}_${index}`, { width, height: width * h / w });
@@ -113,6 +121,13 @@ for (const [atlas, heights, grips] of [
 for (const [index, height] of [100, 135, 168, 130, 140, 125, 145, 138].entries()) {
   const [, , w, h] = atlasData.swords_fantasy.rects[index];
   amend(`swords_fantasy_${index}`, { width: height * w / h, height, y: 20 - height / 2 });
+}
+for (const [index, height] of [132, 165, 175, 135, 148, 168, 92, 128].entries()) {
+  const [, , w, h] = atlasData.artalon_weapons.rects[index];
+  const width = height * w / h;
+  const id = `artalon_weapons_${index}`, art = TOKEN_WEAPON_ART[id];
+  const mirror = tokenWeaponArtMirrored(id), grip = mirror ? 1 - art.grip[0] : art.grip[0];
+  amend(id, { width, height, mirror, x: 55 + (.5 - grip) * width, y: 20 - height / 2 });
 }
 amend("helmets_fantasy_3", { width: 202, height: 180, x: -22, y: -94 });
 amend("helmets_fantasy_4", { width: 158, height: 172, x: 2, y: -78 });
@@ -182,6 +197,14 @@ amend("helmets_4", { height: 180, width: 163, y: -86 });
 amend("helmets_5", { height: 171, width: 169, y: -75 });
 amend("helmets_6", { height: 125, width: 175, y: -119 });
 amend("helmets_7", { height: 118, width: 178, x: -4, y: -121 });
+// Width, centre and top edge on the head; the height keeps the painted proportions.
+for (const [atlas, places] of [
+  ["telfaren_hair", [[160,-4,-162], [178,-2,-162], [152,2,-160], [166,-6,-162], [162,-8,-184], [172,0,-166], [158,0,-162], [176,-2,-162]]],
+  ["telfaren_headgear", [[166,-2,-164], [172,-4,-160], [158,-2,-200], [164,-7,-162], [160,-5,-162], [178,-8,-166], [214,-2,-178], [170,-6.5,-182]]],
+] as const) places.forEach(([width, x, top], index) => {
+  const [, , w, h] = atlasData[atlas].rects[index], height = Math.round(width * h / w);
+  amend(`${atlas}_${index}`, { width, height, x, y: top + height / 2 });
+});
 
 // Mouth openings, rather than the atlas rectangle, determine the jaw placement.
 amend("extras_0", { x: 12, y: -30 });

@@ -56,6 +56,14 @@ export const TOKEN_WEAPON_ART: Record<string, TokenWeaponArt> = {
   axes_more_fantasy_7: { kind:"axe", grip:[.4965,.78], edge:[.86,.3] },
   work_tools_2: { kind:"blade", grip:[.25,.8], edge:[.82,.3] },
   work_tools_14: { kind:"blade", grip:[.4,.8], edge:[.8,.2] },
+  artalon_weapons_0: { kind:"blade", grip:[.42,.85], edge:[.85,.3] },
+  artalon_weapons_1: { kind:"balanced", grip:[.5,.84] },
+  artalon_weapons_2: { kind:"point", grip:[.2242,.78] },
+  artalon_weapons_3: { kind:"axe", grip:[.422,.82], edge:[.9,.24] },
+  artalon_weapons_4: { kind:"blade", grip:[.4832,.85], edge:[.82,.3] },
+  artalon_weapons_5: { kind:"point", grip:[.4704,.78] },
+  artalon_weapons_6: { kind:"blade", grip:[.3349,.82], edge:[.8,.3] },
+  artalon_weapons_7: { kind:"blade", grip:[.32,.84], edge:[.85,.3] },
 };
 
 export function tokenWeaponArtMirrored(id: string): boolean {

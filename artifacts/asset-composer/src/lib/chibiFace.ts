@@ -105,11 +105,12 @@ export function applyTokenFace(visuals: EvaluatedVisual[], entity: Entity, items
       eyes.occlusionMasks = [...(eyes.occlusionMasks ?? []), mask(eyes, "eyelids", multiply(eyes.worldMatrix, translation(b.minX, b.minY)), w, h, `<path d="M0 0H${w}V${cut}H0Z M0 ${h-cut}H${w}V${h}H0Z" fill="black"/>`)];
     }
   }
-  if (hat?.itemId?.startsWith("token_item_helmets_fantasy_") && !includeCoveredBody) {
+  const southern = ({ token_item_telfaren_headgear_6: 182, token_item_telfaren_headgear_7: 176 } as Record<string, number>)[hat?.itemId ?? ""];
+  if (hat && (southern || hat.itemId?.startsWith("token_item_helmets_fantasy_")) && !includeCoveredBody) {
     // Hide only the crown behind the cap. The mask is in anatomical head space,
     // safely above the brow line, so plumes/brims cannot cut eyes or cheeks.
     const matrix = multiply(headMatrix, translation(-200, -300));
-    const crownHeight = hat.itemId === "token_item_helmets_fantasy_0" ? 190 : 172;
+    const crownHeight = southern ? southern : hat.itemId === "token_item_helmets_fantasy_0" ? 190 : 172;
     for (const v of visuals.filter(v => v.anatomicalBody && v.boneId === "head")) {
       v.occlusionMasks = [...(v.occlusionMasks ?? []), mask(v, "cap-crown", matrix, 400, 500, `<rect width="400" height="${crownHeight}" fill="black"/>`)];
     }
