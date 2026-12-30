@@ -1,0 +1,17 @@
+{"time":"2026-10-27T16:43:50.640Z","type":"long-task","lastAction":"boot","duration":312}
+{"time":"2026-10-27T16:43:54.575Z","type":"long-task","lastAction":"boot","duration":299}
+{"time":"2026-10-27T16:43:54.578Z","type":"long-task","lastAction":"boot","duration":3195}
+{"time":"2026-10-27T16:48:01.235Z","type":"long-task","lastAction":"pointerup:span","duration":1339}
+{"time":"2026-10-27T16:48:03.177Z","type":"long-task","lastAction":"pointerup:canvas","duration":1116}
+{"time":"2026-10-27T16:48:20.973Z","type":"long-task","lastAction":"pointerdown:drawing-canvas","duration":1115}
+{"time":"2026-10-27T16:48:37.895Z","type":"main-thread-unresponsive","lastAction":"pointerup:drawing-canvas","duration":4862}
+{"time":"2026-10-27T16:48:38.035Z","type":"recovered","lastAction":"pointerdown:drawing-canvas","duration":5010}
+{"time":"2026-10-27T16:48:42.876Z","type":"main-thread-unresponsive","lastAction":"pointerup:drawing-canvas","duration":4805}
+{"time":"2026-10-27T16:48:43.477Z","type":"recovered","lastAction":"pointerdown:button","duration":5402}
+{"time":"2026-10-27T16:48:45.731Z","type":"long-task","lastAction":"pointerup:drawing-canvas","duration":1100}
+{"time":"2026-10-27T16:48:45.734Z","type":"long-task","lastAction":"pointerup:drawing-canvas","duration":1231}
+{"time":"2026-10-27T16:48:45.736Z","type":"long-task","lastAction":"pointerup:drawing-canvas","duration":2891}
+{"time":"2026-10-27T16:48:45.741Z","type":"long-task","lastAction":"pointerup:drawing-canvas","duration":11813}
+{"time":"2026-10-27T16:48:45.742Z","type":"long-task","lastAction":"pointerup:drawing-canvas","duration":7698}
+{"time":"2026-10-27T16:50:30.952Z","type":"long-task","lastAction":"pointerup:drawing-canvas","duration":2776}
+{"time":"2026-10-27T16:52:49.377Z","type":"long-task","lastAction":"boot","duration":374}

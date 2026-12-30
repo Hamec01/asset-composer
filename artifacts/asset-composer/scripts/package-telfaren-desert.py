@@ -125,6 +125,27 @@ def unmatte_cell(cell_rgb, mode):
     return Image.fromarray(np.dstack((clean.clip(0, 255).round().astype('uint8'), alpha_u8)), mode='RGBA')
 
 
+# The sheets are bright yellow, the ground of Tel'faren (telfaren-ground-v1/ground_bone_sand) is not: what is made of sand takes its colour.
+# key: (mean colour, share of the drawn opacity)
+TONES = {
+    'dune_crescent': ((198, 156, 115), 1.0), 'dune_ridge_s': ((198, 156, 115), 1.0), 'dune_mound': ((198, 156, 115), 1.0), 'dune_twin_wave': ((198, 156, 115), 1.0),
+    'sand_ripples': ((191, 150, 111), 0.45), 'sand_cracked_clay': ((178, 138, 102), 0.85), 'sand_pebbles': ((186, 146, 108), 0.9), 'sand_dry_grass': ((180, 143, 96), 1.0),
+}
+
+
+def tone(key, image):
+    if key not in TONES:
+        return image
+    target, opacity = TONES[key]
+    a = np.asarray(image.convert('RGBA')).astype(float)
+    light = a[..., :3] @ np.array([.299, .587, .114])
+    share = 1 + (light / light[a[..., 3] > 200].mean() - 1) * 1.15
+    # Pale crests, cool shade.
+    a[..., :3] = np.array(target, float) * share[..., None] * (1 - np.clip(1 - share, 0, 1)[..., None] * np.array([0, .06, -.10]))
+    a[..., 3] *= opacity
+    return Image.fromarray(a.clip(0, 255).round().astype('uint8'), 'RGBA')
+
+
 def main():
     GAME_PACK.mkdir(parents=True, exist_ok=True)
     COMPOSER_PACK.mkdir(parents=True, exist_ok=True)
@@ -147,6 +168,7 @@ def main():
             pad = 8
             padded = Image.new('RGBA', (cropped.width + pad * 2, cropped.height + pad * 2), (0, 0, 0, 0))
             padded.paste(cropped, (pad, pad))
+            padded = tone(key, padded)
 
             fname = f'{key}.png'
             out_game = GAME_PACK / fname
