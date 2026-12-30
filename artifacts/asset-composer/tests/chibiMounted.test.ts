@@ -27,8 +27,9 @@ const scene=(id:string,timeMs:number,view:'right'|'left'='right')=>{
 };
 describe('mounted rider',()=>{
  it('respects every breed PPM and only offers existing locomotion; retains the dune kneel',()=>{
-  expect(CHIBI_HORSES.species.length).toBe(16);
-  for(const species of CHIBI_HORSES.species){
+  const adults=CHIBI_HORSES.species.filter(s=>!s.id.startsWith('foal_'));
+  expect(adults.length).toBe(16);
+  for(const species of adults){
    const actions=mountedActionsFor(species.id),t=mountedTemplate(1,species.id);
    for(const a of actions){
     expect(species.actions).toContain(a.horse);

@@ -1,3 +1,4 @@
+import { tokenGirth } from "./chibiGirth";
 import type { Entity, Item, Matrix2D, Template } from "@/domain/types";
 import { TOKEN_MODULES, tokenClips, tokenEntity, tokenTemplate } from "@/data/chibiTokenPack";
 import { tokenWeaponAnimationName } from "@/data/chibiTokenAnimations";
@@ -124,6 +125,7 @@ export function buildRigLookSheet(request: RigLookRequest, items: Item[], resour
     mouthSvg:mouths.svg,mouthWidth:mouths.width,mouthHeight:mouths.height,mouths:mouths.frames,
     slots: Object.fromEntries(original.slots.filter(s => s.itemId).map(s => [s.slotId, s.itemId!.replace("token_item_", "")])),
     skin, sex: original.appearance?.sex ?? "male", age: original.appearance?.tokenAge ?? "adult", name: original.name, id: request.id,
+    girth: tokenGirth(original.appearance), stature: original.appearance?.stature ?? 1,
   };
 }
 
@@ -138,7 +140,7 @@ export function buildRigManifest(items: Item[], resources: VisualResources, look
     modules: Object.fromEntries(Object.entries(allModules).filter(([, m]) => atlases.includes(m.atlas))),
     bodies: bodies(items, resources),
     ages: Object.fromEntries(RIG_AGES.map(age => [age, `animations-${age}.json`])),
-    looks: looks.map(l => ({ id: l.id, name: l.name, age: l.age, sex: l.sex, skin: l.skin, slots: l.slots, sheet: `looks/${l.id}.png`, sheetSize: [l.width, l.height], heads: l.heads,mouthSheet:`looks/${l.id}-mouths.png`,mouthSheetSize:[l.mouthWidth,l.mouthHeight],mouths:l.mouths })),
+    looks: looks.map(l => ({ id: l.id, name: l.name, age: l.age, sex: l.sex, skin: l.skin, ...(l.girth ? { girth: l.girth } : {}), ...(l.stature !== 1 ? { stature: l.stature } : {}), slots: l.slots, sheet: `looks/${l.id}.png`, sheetSize: [l.width, l.height], heads: l.heads,mouthSheet:`looks/${l.id}-mouths.png`,mouthSheetSize:[l.mouthWidth,l.mouthHeight],mouths:l.mouths })),
   };
 }
 

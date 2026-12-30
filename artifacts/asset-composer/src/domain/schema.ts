@@ -380,6 +380,7 @@ export const EntitySchema = z.object({
     slimness: z.number().min(0).max(1),
     muscle: z.number().min(0).max(1),
     fat: z.number().min(0).max(1),
+    stature: z.number().min(.7).max(1.2).optional(),
     nose: z.enum(["none", "button", "small", "straight", "pointed", "rounded", "broad", "upturned", "aquiline", "soft_round", "delicate_bridge", "roman", "flat_wide", "heart_tip", "long_bridge", "painted_nose"]),
     noseArtwork: z.object({content:VisualContentSchema,bounds:z.object({minX:z.number().finite(),minY:z.number().finite(),maxX:z.number().finite(),maxY:z.number().finite()})}).optional(),
     freckles: z.boolean(),

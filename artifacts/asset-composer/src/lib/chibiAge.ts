@@ -12,7 +12,7 @@ export function tokenAgeRestPose(bone: Bone, appearance?: CharacterAppearance, t
   const pose = { ...bone.restPose };
   if (!tokenRig) return pose;
   const age = appearance?.tokenAge ?? 'adult';
-  const size = age === 'child' ? .7 : age === 'teen' ? .86 : 1;
+  const size = (age === 'child' ? .7 : age === 'teen' ? .86 : 1) * (appearance?.stature ?? 1);
   if (bone.id === 'root') { pose.scaleX *= size; pose.scaleY *= size; }
   if (bone.id === 'chest' && age === 'child') { pose.scaleX *= .9; pose.scaleY *= .78; }
   if (bone.id === 'head' && age === 'child') { pose.scaleX *= 1.3; pose.scaleY *= 1.42; pose.ty -= 8; }

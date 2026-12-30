@@ -38,6 +38,7 @@ import type { BoneTransformMap } from "./animationRuntime";
 import { applyPaletteToSvg } from "./svgUtils";
 import { parseMetrics } from "./svgMetrics";
 import { appearanceItemAllowed, appearancePresetAllowed } from "./appearanceCompatibility";
+import { tokenGirthWidth } from "./chibiGirth";
 import { getAnimationContext, setAnimationContext, meshDeformAt, boneAttachmentAt } from "./animationContext";
 import { skinVertices, renderSkinMesh } from "./skinning";
 import { createGarmentMesh } from "./garmentMesh";
@@ -875,7 +876,8 @@ export function evaluateScene(
 
       const wb = skeleton.bones.get(part.boneId);
       const boneM: Matrix2D = wb ? worldBoneToMatrix(wb) : identity();
-      const localM = translation(part.localX, part.localY);
+      const girthM: Matrix2D = part.id === "token_body" ? [tokenGirthWidth(entity.appearance), 0, 0, 1, 0, 0] : identity();
+      const localM = multiply(girthM, translation(part.localX, part.localY));
       const worldM = multiply(boneM, localM);
 
       const localBounds = makeLocalBounds(part.naturalWidth, part.naturalHeight);
@@ -1031,8 +1033,11 @@ export function evaluateScene(
           const partBinding = binding ?? resolveItemPartBinding(entity, template, skeleton, item, slotAssign, slotDef, part, fitProfiles);
           const handPart = heldItem ? bodyParts.find(body => body.boneId === partBinding.boneId) : undefined;
           const palm = handPart?.gripSocket ?? handPart?.grip;
+          // Painted clothes narrow and widen together with the painted body.
+          const clothed = template.skeletonFamily === "chibi_token_v1" && slotAssign.slotId === "token_torso"
+            ? multiply(partBinding.parentMatrix, [tokenGirthWidth(entity.appearance), 0, 0, 1, 0, 0]) : partBinding.parentMatrix;
           const worldM = multiply(
-            palm ? multiply(partBinding.parentMatrix, translation(palm.x, palm.y)) : partBinding.parentMatrix,
+            palm ? multiply(partBinding.parentMatrix, translation(palm.x, palm.y)) : clothed,
             multiply(
               partBinding.anchorMatrix,
               multiply(

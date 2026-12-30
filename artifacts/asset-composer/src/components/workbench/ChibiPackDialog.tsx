@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { TOKEN_ANIMATIONS, canonicalTokenAnimationName, tokenWeaponAnimationName, tokenAnimationTaskMatches as tokenTaskMatches } from "@/data/chibiTokenAnimations";
 import { TOKEN_TASKS, tokenAction } from "@/data/chibiWorkAnimations";
+import { tokenGirth } from "@/lib/chibiGirth";
 import { TOKEN_AGES, tokenAgeAllowsBeard, type TokenAge } from "@/lib/chibiAge";
 import { DEFAULT_TOKEN_FIT, TOKEN_MODULES, TOKEN_PACK_PATH, TOKEN_SKINS, addTokenToProject, loadTokenAssets, tokenClips, tokenEntity, tokenItems, tokenPreviewAssets, tokenTemplate, tokenFitFromOverride, type TokenFit } from "@/data/chibiTokenPack";
 import { isTokenTwoHanded } from "@/lib/chibiEquipment";
@@ -49,7 +50,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
   const [zoom, setZoom] = useState(1.15);
   const [face, setFace] = useState({ ...DEFAULT_TOKEN_FACE });
   const [sex, setSex] = useState<TokenSex>("male");
-  const [age, setAge] = useState<TokenAge>("adult"), [task, setTask] = useState("all");
+  const [age, setAge] = useState<TokenAge>("adult"), [task, setTask] = useState("all"), [girth, setGirth] = useState(0), [stature, setStature] = useState(1);
   useEffect(() => {
     if (!open) return;
     const p = useStore.getState().project, current = p.entities.find(e => e.id === p.activeEntityId && e.templateId.startsWith("chibi_token_skin_"));
@@ -57,7 +58,7 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
     if (current) {
       const currentSex = current.appearance?.sex ?? "male";
       setFitSlot(currentSex === "female" ? "token_hair" : "token_beard");
-      setSex(currentSex); setAge(current.appearance?.tokenAge ?? "adult"); setTask("all"); setName(current.name); setSkin(Number(current.templateId.split("_").at(-1))); setFace({ ...(current.appearance?.tokenFace ?? DEFAULT_TOKEN_FACE) });
+      setGirth(tokenGirth(current.appearance)); setStature(current.appearance?.stature ?? 1); setSex(currentSex); setAge(current.appearance?.tokenAge ?? "adult"); setTask("all"); setName(current.name); setSkin(Number(current.templateId.split("_").at(-1))); setFace({ ...(current.appearance?.tokenFace ?? DEFAULT_TOKEN_FACE) });
       setSelected(tokenSelectionForSex(Object.fromEntries(current.slots.map(s => [s.slotId, s.itemId?.replace("token_item_", "") ?? ""])), currentSex));
       setFits(Object.fromEntries(current.slots.flatMap(s => {
         const m = TOKEN_MODULES.find(m => `token_item_${m.id}` === s.itemId);
@@ -83,8 +84,10 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
       }
     }
     next.appearance!.tokenFace = face;
+    next.appearance!.slimness = Math.max(0, -girth); next.appearance!.fat = Math.max(0, girth);
+    if (stature !== 1) next.appearance!.stature = stature;
     return next;
-  }, [name, skin, selected, clipName, fits, face, sex, age, customItems, editing]);
+  }, [girth, stature, name, skin, selected, clipName, fits, face, sex, age, customItems, editing]);
   const clip = clips.find(c => c.name === clipName)!;
   useEffect(() => {
     if (!open || !playing) return;
@@ -192,6 +195,10 @@ export function ChibiPackDialog({ open, onClose }: { open: boolean; onClose: () 
     </section><section className="chibi-pack-options">
       <label className="field-label token-options-wide">Имя персонажа<input value={name} onChange={e => setName(e.target.value)} maxLength={100} /></label>
       <label className="field-label token-options-wide">Пол<select value={sex} onChange={e => chooseSex(e.target.value as TokenSex)}><option value="male">Мужской</option><option value="female">Женский</option></select></label>
+      <label className="field-label token-options-wide">Полнота · {girth === 0 ? "как нарисовано" : girth < 0 ? `худоба ${Math.round(-girth * 100)} %` : `полнота ${Math.round(girth * 100)} %`}<input aria-label="Полнота" type="range" min={-1} max={1} step={.05} value={girth} onChange={e => setGirth(Number(e.target.value))} /></label>
+      <label className="field-label token-options-wide">Рост · {Math.round(stature * 100)} %<input aria-label="Рост" type="range" min={.7} max={1.2} step={.01} value={stature} onChange={e => setStature(Number(e.target.value))} /></label>
+      <div className="dialog-actions token-options-wide">{([["Обычный", 0, 1], ["Худой", -.8, 1], ["Полный", .7, 1], ["Гном", .6, .8], ["Высший эльф", -.4, 1.07]] as const).map(([label, wide, high]) =>
+        <button key={label} type="button" className="action-secondary" onClick={() => { setGirth(wide); setStature(high); }}>{label}</button>)}</div>
       <VariantPicker label="Возраст" value={age} onChange={v => chooseAge(v as TokenAge)} options={TOKEN_AGES.map(a => ({ value: a.value, label: a.label }))} />
       <p className="context-note">Ребёнок — меньше корпус и крупнее голова; подросток — промежуточные пропорции. Все клипы доступны каждому возрасту. Детям и подросткам бороды не предлагаются.</p>
       <div className="token-options-wide token-random"><button type="button" className="action-primary" onClick={randomizeAppearance}><Shuffle size={18} />Случайная внешность</button><p className="context-note">Кожа, форма головы, глаза, брови, волосы и черты лица. Без одежды, головных уборов и предметов. Результат сохраняется после применения.</p></div>

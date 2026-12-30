@@ -263,6 +263,8 @@ export interface CharacterAppearance {
   slimness: number;
   muscle: number;
   fat: number;
+  /** Height of a painted chibi against an ordinary one of its age, .7 to 1.2. */
+  stature?: number;
   nose: "none" | "button" | "small" | "straight" | "pointed" | "rounded" | "broad" | "upturned" | "aquiline" | "soft_round" | "delicate_bridge" | "roman" | "flat_wide" | "heart_tip" | "long_bridge" | "painted_nose";
   noseArtwork?: {content: VisualContent; bounds: AABB};
   freckles: boolean;
