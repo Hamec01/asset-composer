@@ -9,8 +9,9 @@ import { resolveClipPose } from "../src/lib/animationRuntime";
 import type { Project } from "../src/domain/types";
 import {TOKEN_RANGED_ANIMATIONS} from '../src/data/tokenRangedAnimations';
 import {TOKEN_FACE_ANIMATIONS} from '../src/data/tokenFaceAnimations';
+import {ARTALON_SKILL_ANIMATIONS} from '../src/data/artalonSkillAnimations';
 
-const addedClips=TOKEN_RANGED_ANIMATIONS.length+TOKEN_FACE_ANIMATIONS.length+1; // New equipment, faces and the distinct staff walk.
+const addedClips=TOKEN_RANGED_ANIMATIONS.length+TOKEN_FACE_ANIMATIONS.length+ARTALON_SKILL_ANIMATIONS.length+1; // New equipment, faces, Artalon skill clips and the distinct staff walk.
 
 it("removes 84 repeated motions, including tempo copies, but retains meaningful controls",()=>{
   expect(TOKEN_LEGACY_ANIMATIONS).toHaveLength(194+addedClips);

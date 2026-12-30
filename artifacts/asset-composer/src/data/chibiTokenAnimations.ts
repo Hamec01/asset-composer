@@ -1,5 +1,6 @@
 import { TOKEN_RANGED_ANIMATIONS, bowHand } from "./tokenRangedAnimations";
 import { TOKEN_FACE_ANIMATIONS } from './tokenFaceAnimations';
+import { ARTALON_SKILL_ANIMATIONS } from "./artalonSkillAnimations";
 import { RANGED_HAND_REST } from "../lib/rangedAttachment";
 import type { AnimationClip, BoneTransform } from "@/domain/types";
 import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
@@ -139,6 +140,7 @@ generatedAnimations.push(...createTokenWorkAnimations(clip, generatedAnimations)
 generatedAnimations.push(...createTokenWeaponCombat(clip));
 generatedAnimations.push(...TOKEN_RANGED_ANIMATIONS);
 generatedAnimations.push(...TOKEN_FACE_ANIMATIONS);
+generatedAnimations.push(...ARTALON_SKILL_ANIMATIONS);
 const staffWalk=structuredClone(generatedAnimations.find(c=>c.name==='walk_with_staff')!);
 Object.assign(staffWalk,{id:'token__staff_walk',name:'staff_walk',label:'Посох · ходьба с опорой'});
 for(const track of staffWalk.layers.flatMap(l=>l.tracks).filter(t=>t.boneId==='token_weapon'))for(const k of track.keyframes)k.transform.tx+=35;
@@ -166,13 +168,14 @@ export function tokenWeaponAnimationName(itemId: string): string | null {
   const key=itemId.replace(/^token_item_/, "");
   const tool=({work_tools_0:'mine',work_tools_3:'hammer_strike',work_tools_14:'scrape_hide',weapons_6:'shield_block'} as Record<string,string>)[key];
   if(tool)return canonicalTokenAnimationName(tool);
-  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key] ?? SOUTHERN_WEAPON_ANIMATIONS[key];
+  const name = ({materials_crossbow:"crossbow_shoot_reload",materials_long_bow:"longbow_shoot",materials_dagger:TOKEN_WEAPON_ANIMATIONS.swords_fantasy_0,materials_staff:"staff_walk",materials_wand:"wand_cast",materials_sickle:"sickle_harvest",materials_drum:"drum_play",materials_bound_shield:"shield_block",materials_metal_shield:"shield_block",artalon_tower_shield:"shield_block",artalon_round_shield:"shield_block",drakkenholm_tower_shield:"shield_block",harrowdell_shield:"shield_block",artalon_spear:"spear_shield_thrust",artalon_officer_spear:"spear_shield_thrust"} as Record<string,string>)[key] ?? TOKEN_WEAPON_ANIMATIONS[key] ?? SOUTHERN_WEAPON_ANIMATIONS[key];
   return name ? canonicalTokenAnimationName(name) : null;
 }
 export const tokenAnimationTaskMatches = (name: string, task: string) =>
   [name, ...Object.keys(TOKEN_ANIMATION_ALIASES).filter(alias => TOKEN_ANIMATION_ALIASES[alias] === name)].some(n => tokenTaskMatches(n, task));
 
 export function tokenRecommendedItem(name: string): string | null {
+  if (name.startsWith("artalon_")) return "artalon_spear";
   const equipment=({crossbow_shoot_reload:'materials_crossbow',longbow_shoot:'materials_long_bow',drum_play:'materials_drum',wand_cast:'materials_wand',sickle_harvest:'materials_sickle',staff_walk:'materials_staff'} as Record<string,string>)[name];
   if(equipment)return equipment;
   const combat = TOKEN_WEAPON_COMBAT.find(c => c.name === name);

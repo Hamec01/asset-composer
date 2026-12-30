@@ -3809,5 +3809,161 @@
         83
       ]
     ]
+  },
+  "artalon_tower_shield": {
+    "file": "artalon_tower_shield.png",
+    "width": 319,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        311,
+        512
+      ]
+    ]
+  },
+  "artalon_tower_shield_back": {
+    "file": "artalon_tower_shield_back.png",
+    "width": 302,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        294,
+        512
+      ]
+    ]
+  },
+  "artalon_spear": {
+    "file": "artalon_spear.png",
+    "width": 175,
+    "height": 776,
+    "rects": [
+      [
+        4,
+        4,
+        167,
+        768
+      ]
+    ]
+  },
+  "artalon_cuirass": {
+    "file": "artalon_cuirass.png",
+    "width": 473,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        465,
+        512
+      ]
+    ]
+  },
+  "artalon_helm": {
+    "file": "artalon_helm.png",
+    "width": 437,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        429,
+        512
+      ]
+    ]
+  },
+  "artalon_round_shield": {
+    "file": "artalon_round_shield.png",
+    "width": 519,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        511,
+        512
+      ]
+    ]
+  },
+  "artalon_officer_cuirass": {
+    "file": "artalon_officer_cuirass.png",
+    "width": 514,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        506,
+        512
+      ]
+    ]
+  },
+  "artalon_officer_spear": {
+    "file": "artalon_officer_spear.png",
+    "width": 178,
+    "height": 776,
+    "rects": [
+      [
+        4,
+        4,
+        170,
+        768
+      ]
+    ]
+  },
+  "artalon_officer_helm": {
+    "file": "artalon_officer_helm.png",
+    "width": 361,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        353,
+        512
+      ]
+    ]
+  },
+  "drakkenholm_tower_shield": {
+    "file": "drakkenholm_tower_shield.png",
+    "width": 321,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        313,
+        512
+      ]
+    ]
+  },
+  "drakkenholm_mask_helm": {
+    "file": "drakkenholm_mask_helm.png",
+    "width": 430,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        422,
+        512
+      ]
+    ]
+  },
+  "harrowdell_shield": {
+    "file": "harrowdell_shield.png",
+    "width": 367,
+    "height": 520,
+    "rects": [
+      [
+        4,
+        4,
+        359,
+        512
+      ]
+    ]
   }
 }

@@ -1,6 +1,7 @@
 import { rangedParts } from "./tokenRangedEquipment";
 import paintedMouths from '../../public/asset-packs/chibi-tokens-v1/mouths-v1.json';
 import materialsEquipment from "../../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
+import artalonEquipment from "../../public/asset-packs/chibi-tokens-v1/artalon-equipment-v1.json";
 import atlasData from "../../public/asset-packs/chibi-tokens-v1/atlases.json";
 import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategory, LicenseMeta, Project, Template, VisualAsset, VisualContent } from "@/domain/types";
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
@@ -71,6 +72,7 @@ export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((nam
   width: g.width, height: g.height, x: g.x ?? 0, y: g.y ?? 0,
 })));
 TOKEN_MODULES.push(...materialsEquipment as TokenModule[]);
+TOKEN_MODULES.push(...artalonEquipment as TokenModule[]);
 TOKEN_MODULES.push(...paintedMouths as TokenModule[]);
 // Each arsenal sprite has its own atlas and motion. Keep painted proportions.
 for (const [atlas, name, height] of [

@@ -253,10 +253,11 @@ export function createTokenWorkAnimations(factory: Factory, existing: AnimationC
   });
 }
 export function tokenAction(name: string) { return TOKEN_WORK_ACTIONS.find(a => a.name === name); }
-export function isTokenCombat(name: string) { return !!tokenAction(name)?.combat || /attack|block|chop/.test(name); }
+const COMBAT_EXTRA = /attack|block|chop|^artalon_|^spear_shield_|^(knockdown|lying|get_up)$/;
+export function isTokenCombat(name: string) { return !!tokenAction(name)?.combat || COMBAT_EXTRA.test(name); }
 export function tokenTaskMatches(name: string, task: string) {
   if (task === 'all') return true;
   const entry = tokenAction(name);
   if (entry) return entry.task === task;
-  return task === 'military' ? /attack|block/.test(name) : task === 'building' ? /chop|plough/.test(name) : task === 'hero';
+  return task === 'military' ? /attack|block|^artalon_|^spear_shield_|^(knockdown|lying|get_up)$/.test(name) : task === 'building' ? /chop|plough/.test(name) : task === 'hero';
 }

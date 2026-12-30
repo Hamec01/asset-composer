@@ -64,6 +64,12 @@ export const TOKEN_WEAPON_ART: Record<string, TokenWeaponArt> = {
   artalon_weapons_5: { kind:"point", grip:[.4704,.78] },
   artalon_weapons_6: { kind:"blade", grip:[.3349,.82], edge:[.8,.3] },
   artalon_weapons_7: { kind:"blade", grip:[.32,.84], edge:[.85,.3] },
+  artalon_spear: { kind:"point", grip:[.2914,.6] },
+  artalon_officer_spear: { kind:"point", grip:[.2949,.6] },
+  artalon_tower_shield: { kind:"balanced", grip:[.5,.5] },
+  artalon_round_shield: { kind:"balanced", grip:[.5,.5] },
+  drakkenholm_tower_shield: { kind:"balanced", grip:[.5,.5] },
+  harrowdell_shield: { kind:"balanced", grip:[.5,.5] },
 };
 
 export function tokenWeaponArtMirrored(id: string): boolean {
