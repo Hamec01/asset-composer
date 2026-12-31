@@ -1,3 +1,4 @@
+import { tokenItemsForSkin } from "@/data/chibiTokenPack";
 import { rangedAttachmentSvg, rangedAttachmentBounds } from "./rangedAttachment";
 import { contentOf, getVisualResources, type VisualResources } from "./visualContent";
 import { tokenSlotVisible } from "./chibiEquipment";
@@ -791,7 +792,7 @@ export function evaluateScene(
   fitProfiles: ItemFitProfile[] = [],
   options: { includeCoveredBody?: boolean; resources?:VisualResources } = {},
 ): EvaluatedScene {
-  const effectiveItems = refreshCanonicalBuiltInTypedItems(items);
+  const effectiveItems = tokenItemsForSkin(refreshCanonicalBuiltInTypedItems(items), entity);
   const coveredBodyBoneIds = getCoveredBodyBoneIds(entity, template, effectiveItems);
   const tokenHeadShape = template.skeletonFamily === "chibi_token_v1" && entity.slots.some(s => s.slotId === "token_headshape" && s.itemId && effectiveItems.some(i => i.id === s.itemId));
   const tokenHeadAssignment = tokenHeadShape ? entity.slots.find(s => s.slotId === "token_headshape") : undefined;

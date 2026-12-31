@@ -7,16 +7,16 @@ import {animatedMouthPose,paintedMouthContent} from '@/data/chibiMouths';
 export const DEFAULT_TOKEN_FACE: NonNullable<CharacterAppearance["tokenFace"]> = { emotion: "auto", blink: true, mouthMotion: true,showMouth:true,mouthPose:'auto' };
 export const TOKEN_EMOTIONS = [{ value: "auto", label: "По анимации" }, { value: "neutral", label: "Спокойствие" }, { value: "happy", label: "Радость" }, { value: "angry", label: "Злость" }, { value: "sad", label: "Грусть" }, { value: "surprised", label: "Удивление" },{value:'pain',label:'Боль'},{value:'disgust',label:'Неприязнь'}] as const;
 
-/** Mouth sockets measured inside the transparent opening of each original atlas crop. */
+/** Mouth sockets measured inside the transparent opening of each atlas crop (the seated ones: beards-seated-v1.json). */
 export const TOKEN_BEARD_MOUTHS: Record<string, { x: number; y: number; w: number; h: number }> = {
   extras_0: { x: .5, y: .515, w: .35, h: .20 },
-  extras_1: { x: .5, y: .279, w: .22, h: .095 },
-  extras_2: { x: .5, y: .25, w: .23, h: .085 },
-  beards_extra_0: { x: .615, y: .533, w: .31, h: .16 },
-  beards_extra_1: { x: .608, y: .519, w: .30, h: .15 },
-  beards_extra_2: { x: .58, y: .49, w: .28, h: .11 },
-  beards_extra_3: { x: .602, y: .43, w: .29, h: .12 },
-  beards_extra_4: { x: .61, y: .52, w: .30, h: .14 },
+  extras_1: { x: 0.539, y: 0.279, w: 0.223, h: 0.095 },
+  extras_2: { x: 0.538, y: 0.250, w: 0.233, h: 0.085 },
+  beards_extra_0: { x: 0.589, y: 0.533, w: 0.330, h: 0.160 },
+  beards_extra_1: { x: 0.586, y: 0.519, w: 0.319, h: 0.150 },
+  beards_extra_2: { x: 0.587, y: 0.494, w: 0.290, h: 0.111 },
+  beards_extra_3: { x: 0.580, y: 0.433, w: 0.306, h: 0.121 },
+  beards_extra_4: { x: 0.569, y: 0.525, w: 0.326, h: 0.141 },
 };
 
 export function tokenExpressionAt(entity: Entity, context?: AnimationContext) {

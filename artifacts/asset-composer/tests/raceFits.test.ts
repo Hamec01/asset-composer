@@ -28,6 +28,14 @@ describe("race parts on their heads", () => {
     for (const id of ["elf_hair_0", "elf_hair_extra_2", "elf_hair_male_1", "dwarf_hair_3"]) expect(parts(id).map(p => p.zOffset)).toEqual([0, -220]);
     expect(items.find(i => i.id === "token_item_elf_mouths_0")!.allowedSlots).toEqual(["token_mouth"]);
   });
+  it("paints a dwarf's nose in the skin of the head it sits on", () => {
+    const items = tokenItems(), drawn = (skin: number, head: string) => {
+      const e = tokenEntity("нос", skin, { token_headshape: head, token_nose: "dwarf_noses_1" }, "idle", {}, "male", "adult"), t = tokenTemplate(skin), clips = tokenClips(t.id);
+      return JSON.stringify(evaluateExportScene(e, t, clips, items, [], { key: "n", clip: clips.find(c => c.name === "idle")!, frame: 0, timeMs: 0 }, undefined, { assets: tokenPreviewAssets(), documents: [] }).visuals.find(v => v.slotId === "token_nose")!.content);
+    };
+    const looks = [0, 1, 2, 3].map(n => drawn(n, `dwarf_heads_${n}`)); expect(new Set(looks).size).toBe(4);
+    expect(drawn(0, "dwarf_heads_2")).toBe(looks[2]); expect(drawn(0, "heads_13")).toBe(looks[3]);
+  });
   it.skipIf(!process.env.RACE_SHEET)("draws the sheet asked for", () => {
     const asked = JSON.parse(readFileSync(process.env.RACE_SHEET!, "utf8")); const assets = tokenPreviewAssets();
     const used = new Set<string>(asked.cells.flatMap((c: any) => Object.values(c.slots).map((id: any) => TOKEN_MODULES.find(m => m.id === id)?.atlas)));

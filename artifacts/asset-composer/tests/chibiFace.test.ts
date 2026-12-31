@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { tokenEntity, tokenTemplate, tokenClips, tokenItems, tokenPreviewAssets } from "../src/data/chibiTokenPack";
+import { tokenEntity, tokenTemplate, tokenClips, tokenItems, tokenPreviewAssets, TOKEN_MODULES } from "../src/data/chibiTokenPack";
 import { Resvg } from "@resvg/resvg-js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -46,8 +46,8 @@ describe("chibi facial fitting and animation", () => {
       const e = subject(); e.appearance!.view = view;
       e.slots.find(s => s.slotId === "token_beard")!.attachmentOverride = { offsetX: 8, offsetY: -5, scaleX: 1.12, scaleY: .9, rotation: 8 };
       const scene = render(e), beard = scene.visuals.find(v => v.slotId === "token_beard")!, mouth = scene.visuals.find(v => v.slotId === "token_mouth")!;
-      const socket = TOKEN_BEARD_MOUTHS.beards_extra_0;
-      const expected = transformPoint(beard.worldMatrix, 94 * socket.x, 50 * socket.y);
+      const socket = TOKEN_BEARD_MOUTHS.beards_extra_0, module = TOKEN_MODULES.find(m => m.id === "beards_extra_0")!;
+      const expected = transformPoint(beard.worldMatrix, module.width * socket.x, module.height * socket.y);
       const actual = transformPoint(mouth.worldMatrix, 27 / 2, 8 / 2);
       expect(actual.x).toBeCloseTo(expected.x); expect(actual.y).toBeCloseTo(expected.y);
       expect(mouth.zIndex).toBeLessThan(beard.zIndex);

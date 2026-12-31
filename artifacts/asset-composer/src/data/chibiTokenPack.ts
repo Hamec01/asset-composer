@@ -2,6 +2,7 @@ import { rangedParts } from "./tokenRangedEquipment";
 import paintedMouths from '../../public/asset-packs/chibi-tokens-v1/mouths-v1.json';
 import materialsEquipment from "../../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
 import artalonEquipment from "../../public/asset-packs/chibi-tokens-v1/artalon-equipment-v1.json";
+import seatedBeards from "../../public/asset-packs/chibi-tokens-v1/beards-seated-v1.json";
 import raceModules from "../../public/asset-packs/chibi-tokens-v1/races-v1.json";
 import atlasData from "../../public/asset-packs/chibi-tokens-v1/atlases.json";
 import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategory, LicenseMeta, Project, Template, VisualAsset, VisualContent } from "@/domain/types";
@@ -27,6 +28,10 @@ export interface TokenModule {
   category: ItemCategory; width: number; height: number; x: number; y: number;
   mirror?: boolean;
   sex?: "male" | "female";
+  /** Painted in all four skins: the piece for skin n is index + 4 * n (warm, light, dark, olive). */
+  skins?: boolean;
+  /** Counted from the depth of the slot: a big nose lies over the moustache. */
+  depth?: number;
   /** More pieces of the same atlas on the same bone: hair behind the body, an ear above the hair. Depth counts from the slot. */
   layers?: { index: number; width: number; height: number; x: number; y: number; depth: number }[];
 }
@@ -227,6 +232,8 @@ amend("beards_extra_4", { x: 2, y: -30 });
 amend("beards_extra_5", { width: 94, height: 42, x: 1, y: -28 });
 amend("beards_extra_6", { y: -33 });
 amend("beards_extra_7", { y: -33 });
+// The same beards drawn from the ear to the far cheek (scripts/races/build_faces.py).
+for (const [id, seat] of Object.entries(seatedBeards)) amend(id, seat as Partial<TokenModule>);
 for (const m of TOKEN_MODULES.filter(m => m.slot === "token_scar")) Object.assign(m, { x: -22, y: -32, width: 21, height: 25 });
 for (const m of TOKEN_MODULES) {
   m.sex = m.slot === "token_beard" ? "male" : tokenModuleSex(m.id);
@@ -286,7 +293,7 @@ export function tokenItems(): Item[] {
     paletteChannels: [], hasOwnAnimation: false, animationClipId: null, anchorRules: {}, svgLayers: [], coordinateMode: "bone_local",
     parts: [{ id: `part_${m.id}`, boneId: m.bone, content: tokenRegion(m.atlas, m.index, m.width, m.height, m.mirror),
       metrics: { viewBoxX: 0, viewBoxY: 0, viewBoxWidth: m.width, viewBoxHeight: m.height, visualMinX: 0, visualMinY: 0, visualWidth: m.width, visualHeight: m.height },
-      pivot: { x: 0, y: 0, preset: "custom" }, localTransform: { x: m.x - m.width / 2, y: m.y - m.height / 2, rotation: 0, scaleX: 1, scaleY: 1 }, coordinateMode: "bone_local", zOffset: 0 }],
+      pivot: { x: 0, y: 0, preset: "custom" }, localTransform: { x: m.x - m.width / 2, y: m.y - m.height / 2, rotation: 0, scaleX: 1, scaleY: 1 }, coordinateMode: "bone_local", zOffset: m.depth ?? 0 }],
     licenseMeta: { ...TOKEN_LICENSE }, tags: ["чиби", "токен", "chibi-tokens-v1", m.atlas,
       ...(tokenWeaponAnimationName(m.id) ? [`token-weapon-animation:${tokenWeaponAnimationName(m.id)}`] : []),
       ...(["helmets_1", "helmets_5"].includes(m.id) ? ["token-closed-headgear"] : [])],
@@ -299,6 +306,19 @@ export function tokenItems(): Item[] {
     if(m.id==='materials_drum')item.parts!.push({id:'drum-striking-hand',boneId:'token_draw',content:{kind:'raster',assetId:'token_atlas_ranged_hand_open'},metrics:{viewBoxX:0,viewBoxY:0,viewBoxWidth:128,viewBoxHeight:128,visualMinX:0,visualMinY:0,visualWidth:128,visualHeight:128},pivot:{x:0,y:0,preset:'custom'},localTransform:{x:-14.49,y:-16.1,rotation:0,scaleX:.23,scaleY:.23},coordinateMode:'bone_local',zOffset:10,visibleInClips:['drum_play']});
   }
   return items;
+}
+/** Pieces of the face painted with their skin (TokenModule.skins) take the colour of the head they sit on. */
+export function tokenItemsForSkin(items: Item[], entity: Entity): Item[] {
+  if (!entity.templateId.startsWith("chibi_token_skin_")) return items;
+  const worn = new Set(entity.slots.map(s => s.itemId)), modules = TOKEN_MODULES.filter(m => m.skins && worn.has(`token_item_${m.id}`));
+  if (!modules.length) return items;
+  const head = entity.slots.find(s => s.slotId === "token_headshape")?.itemId?.match(/^token_item_(heads|elf_heads|dwarf_heads)_(\d+)$/);
+  const skin = !head ? Number(entity.templateId.split("_").at(-1)) : head[1] === "heads" ? Math.floor(Number(head[2]) / 4) : Number(head[2]);
+  return items.map(item => {
+    const m = modules.find(m => item.id === `token_item_${m.id}`), part = item.parts?.[0];
+    if (!m || !part || part.editorDocumentId || part.source) return item;
+    return { ...item, parts: [{ ...part, content: tokenRegion(m.atlas, m.index + 4 * skin, m.width, m.height, m.mirror) }, ...item.parts!.slice(1)] };
+  });
 }
 export function tokenClips(templateId: string, includeLegacyAliases = false): AnimationClip[] {
   return (includeLegacyAliases ? TOKEN_LEGACY_ANIMATIONS : TOKEN_ANIMATIONS).map(c => ({ ...structuredClone(c), id: `${templateId}__${c.name}`, templateId }));
