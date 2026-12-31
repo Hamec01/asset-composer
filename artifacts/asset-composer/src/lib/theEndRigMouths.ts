@@ -28,14 +28,17 @@ export function buildRigMouthSheet(original:Entity,hats:string[],items:Item[],re
   const local=(v:typeof mouth)=>({...v,worldMatrix:multiply(head,v.worldMatrix) as Matrix2D,occlusionMasks:v.occlusionMasks?.map(mask=>({...mask,worldMatrix:multiply(head,mask.worldMatrix) as Matrix2D}))});
   const placed=local(mouth);
   const occluders=scene.visuals.filter(v=>v!==mouth&&v.zIndex>mouth.zIndex&&(v.boneId==='head'||v.slotId&&headSlots.has(v.slotId))).map(local);
-  placed.occlusionMasks=[...(placed.occlusionMasks??[]),...occluders];
-  const bounds=transformAABB(placed.worldMatrix,placed.localBounds),x=bounds.minX-2,y=bounds.minY-2,w=bounds.maxX-bounds.minX+4,h=bounds.maxY-bounds.minY+4;
+  const bounds=transformAABB(placed.worldMatrix,placed.localBounds);
+  // A layer that lies wholly beside the mouth hides nothing, and one above the edge of the sheet stops the renderer.
+  const over=occluders.filter(v=>{const o=transformAABB(v.worldMatrix,v.localBounds);return o.minX<bounds.maxX&&o.maxX>bounds.minX&&o.minY<bounds.maxY&&o.maxY>bounds.minY;});
+  placed.occlusionMasks=[...(placed.occlusionMasks??[]),...over];
+  const x=bounds.minX-2,y=bounds.minY-2,w=bounds.maxX-bounds.minX+4,h=bounds.maxY-bounds.minY+4;
   const cx=col*cellW,cy=row*cellH;
   art.push(`<svg x="${cx}" y="${cy}" width="${cellW}" height="${cellH}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none">${visualSvg(placed,3,registry)}</svg>`);
   frames[hat+'/'+state.key]={rect:[cx,cy,cellW,cellH],local:[1,0,0,1,x,y],size:[w,h]};
  }
  const legacy:Record<string,string>={neutral:'neutral:rest',happy:'happy:rest',angry:'angry:clench',sad:'sad:rest',surprised:'surprised:surprise',pain:'pain:pain',disgust:'disgust:disgust',blink:'neutral:rest'};
  for(const hat of hats)for(const [key,state] of Object.entries(legacy))if(frames[hat+'/'+state])frames[hat+'/'+key]=frames[hat+'/'+state];
- const width=columns*cellW,height=Math.max(6,hats.length)*cellH; // A low sheet loses the poses from the lower rows of the painted atlas.
+ const width=columns*cellW,height=Math.max(8,hats.length)*cellH; // A low sheet loses the poses from the lower rows of the painted atlas; at 6 rows one of them stopped the renderer.
  return {frames,width,height,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${registry.definitions()}${art.join('')}</svg>`};
 }

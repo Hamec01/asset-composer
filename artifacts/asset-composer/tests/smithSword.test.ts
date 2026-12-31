@@ -39,6 +39,12 @@ describe("a sword of parts", () => {
     expect(item.allowedSlots).toEqual(["token_main"]); expect(item.tags).toContain("user_drawn"); expect(tokenWeaponAnimationName(item.id)).toBe(tokenWeaponAnimationName("weapons_2"));
   });
   it("takes new parts from the pack by themselves", () => {
-    expect(swordParts({ assets: [{ id: "blade_viking", file: "blade_viking.png", category: "blade" }, { id: "anvil", file: "anvil.png", category: "forge" }] })).toEqual([{ id: "viking", kind: "blade", name: "viking", file: "blade_viking.png" }]);
+    expect(swordParts({ assets: [{ id: "blade_newest", file: "blade_newest.png", category: "blade" }, { id: "blade_viking", file: "blade_viking.png", category: "blade" }, { id: "blade_knife", file: "blade_knife.png", category: "blade" }, { id: "anvil", file: "anvil.png", category: "forge" }] })).toEqual([
+      { id: "knife", kind: "blade", name: "Нож", file: "blade_knife.png", cm: 22, unique: false }, { id: "viking", kind: "blade", name: "Северный", file: "blade_viking.png", cm: 78, unique: false },
+      { id: "newest", kind: "blade", name: "newest", file: "blade_newest.png", cm: 0, unique: false, unknown: true }]);
+  });
+  it("strikes by the length of the blade as the game does", () => {
+    const of = (blade: string) => { const b = swordBlow({ ...DEFAULT_SWORD, blade }); return [+b.reach.toFixed(2), +b.harm.toFixed(2), +b.seconds.toFixed(2), b.twoHanded]; };
+    expect(of("arming")).toEqual([1.9, 1, .98, false]); expect(of("knife")).toEqual([1.2, .66, .67, false]); expect(of("great_plain")).toEqual([2.23, 1.71, 1.42, true]);
   });
 });

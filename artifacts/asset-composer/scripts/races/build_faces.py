@@ -141,7 +141,7 @@ SEATED = {
  "beards_extra_2": dict(atlas="beards_extra", index=2, size=(73, 64), at=(6, -28), was=(-30, 9, 42), now=(-46, 12, 60)),
  "beards_extra_3": dict(atlas="beards_extra", index=3, size=(94, 64), at=(3, -25), was=(-42, 10, 48), now=(-47, 12, 61)),
  "beards_extra_4": dict(atlas="beards_extra", index=4, size=(94, 54), at=(2, -30), was=(-43, 11, 46), now=(-47, 12, 61)),
- "beards_extra_5": dict(atlas="beards_extra", index=5, size=(94, 42), at=(1, -28), was=(-44, 7.5, 46), now=(-47, 12, 61)),
+ "beards_extra_5": dict(atlas="beards_extra", index=5, size=(94, 45.5), at=(1, -26.25), was=(-44, 7.5, 46), now=(-47, 12, 61)),
 }
 cells = []
 for key, h in SEATED.items():

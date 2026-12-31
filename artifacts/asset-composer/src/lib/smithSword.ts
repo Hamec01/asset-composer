@@ -1,39 +1,44 @@
 import type { Item, Project, VisualAsset } from "@/domain/types";
 import { TOKEN_LICENSE } from "@/data/chibiTokenPack";
+import { SMITH_PARTS } from "./smithParts";
 
 /**
  * A sword put together of a blade, a guard and a hilt (smith-v1), sized and coloured part by part.
  * Sheet, joints and limits repeat the game's own (engine: SmithSwords.cs, SmithPictures.cs): what is made here can be forged there.
  */
 export const SMITH_PATH = `${import.meta.env.BASE_URL}asset-packs/smith-v1/`;
-export const SWORD_SHEET = { width: 560, height: 1400, joint: 1140, shrunk: 2, sleeve: 44 } as const;
+export const SWORD_SHEET = { width: 580, height: 1500, joint: 1140, shrunk: 2, sleeve: 44 } as const;
 const POINTS_PER_UNIT = 6.7, HAND_AT = 1250, HAND_UNDER = 8.3;
 export const SWORD_ITEM_PREFIX = "smith_sword_", SWORD_ANIMATION = "iron_sword_attack_slash";
 const DESIGN_TAG = "smith-design:";
 
 export type SwordPartKind = "blade" | "guard" | "hilt";
-export interface SwordPart { id: string; kind: SwordPartKind; name: string; file: string }
+/** Unique: closed at a smith's in the game until it is learned. Unknown: the game has no row for it yet and will not take it. */
+export interface SwordPart { id: string; kind: SwordPartKind; name: string; file: string; cm: number; unique: boolean; unknown?: boolean }
 /** Notches from 0 to 4, the middle one as the part is drawn. A colour of null: as painted. */
 export interface SwordDesign { blade: string; guard: string; hilt: string; length: number; width: number; guardSize: number; tier: number; colors: Record<SwordPartKind, string | null> }
 export const NOTCHES = 5, MIDDLE = 2;
 export const DEFAULT_SWORD: SwordDesign = { blade: "arming", guard: "bar", hilt: "leather_brown", length: MIDDLE, width: MIDDLE, guardSize: MIDDLE, tier: 2, colors: { blade: null, guard: null, hilt: null } };
-const names: Record<string, string> = {
-  blade_arming: "Прямой", blade_sabre: "Сабля", blade_falchion: "Фальшион", blade_flame: "Пламенеющий",
-  guard_bar: "Прямая", guard_sabre_bow: "С дужкой", guard_dragon: "Дракон",
-  hilt_leather_brown: "Кожа", hilt_sabre_bent: "Изогнутая", hilt_scale: "Чешуя",
-};
+const rows = Object.keys(SMITH_PARTS), order = (id: string, kind: SwordPartKind) => { const at = rows.indexOf(`${kind}_${id}`); return at < 0 ? rows.length : at; };
 /** The parts the pack holds; a new part of the artist's comes by itself. */
 export function swordParts(manifest: { assets?: { id: string; file: string; category?: string; name?: string }[] }): SwordPart[] {
   return (manifest.assets ?? []).flatMap(a => a.category === "blade" || a.category === "guard" || a.category === "hilt"
-    ? [{ id: a.id.slice(a.category.length + 1), kind: a.category as SwordPartKind, name: names[a.id] ?? a.name ?? a.id.slice(a.category.length + 1).replaceAll("_", " "), file: a.file }] : []);
+    ? [{ id: a.id.slice(a.category.length + 1), kind: a.category as SwordPartKind, name: SMITH_PARTS[a.id]?.[0] ?? a.name ?? a.id.slice(a.category.length + 1).replaceAll("_", " "), file: a.file, cm: SMITH_PARTS[a.id]?.[1] ?? 0, unique: SMITH_PARTS[a.id]?.[2] ?? false, ...(SMITH_PARTS[a.id] ? {} : { unknown: true }) }] : [])
+    .sort((a, b) => order(a.id, a.kind) - order(b.id, b.kind));
 }
 
 // ---------- The numbers, the same as the game's ----------
 const share = (notch: number) => (notch - MIDDLE) / MIDDLE;
 export const swordStretch = (d: SwordDesign) => ({ longer: 1 + .15 * share(d.length), wider: 1 + .2 * share(d.width), guard: 1 + .25 * share(d.guardSize) });
+/** What the length of the blade alone makes of the ordinary sword's blow (engine: SmithSwords.Blade). */
+export function bladeBlow(cm: number) {
+  const short = Math.max(0, 70 - cm), long = Math.max(0, cm - 80), twoHanded = cm >= 105;
+  return { reach: 1 + (long * .0095 - short * .0145) / 1.9, harm: (1 + long * .004 - short * .007) * (twoHanded ? 1.5 : 1), time: (1 + long * .004 - short * .0066) * (twoHanded ? 1.27 : 1), twoHanded };
+}
 export function swordBlow(d: SwordDesign) {
-  return { reach: 1.9 + .2 * share(d.length), harm: 1 + .12 * share(d.width), block: .5 + .08 * share(d.guardSize),
-    seconds: .984 * (1 + .08 * share(d.length)) * (1 + .1 * share(d.width)) * (1 + .03 * share(d.guardSize)) };
+  const blade = bladeBlow(SMITH_PARTS[`blade_${d.blade}`]?.[1] ?? 70);
+  return { reach: (1.9 + .2 * share(d.length)) * blade.reach, harm: (1 + .12 * share(d.width)) * blade.harm, block: .5 + .08 * share(d.guardSize), twoHanded: blade.twoHanded,
+    seconds: .984 * blade.time * (1 + .08 * share(d.length)) * (1 + .1 * share(d.width)) * (1 + .03 * share(d.guardSize)) };
 }
 /** How well it is forged, the game's own steps (engine: SmithGoods): harm of the blow and price go by it. */
 export const SWORD_TIERS = ["Грубый", "Обычный", "Добротный", "Отличный", "Мастерский", "Шедевр"] as const;

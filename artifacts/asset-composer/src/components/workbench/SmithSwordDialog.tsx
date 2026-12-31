@@ -114,6 +114,7 @@ export function SmithSwordDialog({ open, onClose }: { open: boolean; onClose: ()
         <span className={sign(now.reach - plain.reach)}>Достаёт {number(now.reach, 1)} м</span>
         <span className={sign(percent)}>Урон {percent > 0 ? "+" : ""}{percent} %</span>
         <span className={sign(plain.seconds - now.seconds)}>Удар {number(now.seconds, 2)} с</span>
+        {now.twoHanded && <span>Две руки</span>}
         <span className={sign(now.block - plain.block)}>Блок {Math.round(now.block * 100)} %</span>
       </div>
       <div className="dialog-actions"><button type="button" className="action-secondary" onClick={() => { setTime(0); setPlaying(p => !p); }}>{playing ? "Остановить удар" : "Показать удар"}</button><span className="context-note">Цвет на удар не влияет.</span></div>
@@ -121,7 +122,8 @@ export function SmithSwordDialog({ open, onClose }: { open: boolean; onClose: ()
       <label className="field-label">Меч<select value={editing ?? ""} onChange={e => pick(e.target.value)}><option value="">Новый меч</option>{saved.map(i => <option key={i.id} value={i.id}>{i.name}</option>)}</select></label>
       <label className="field-label">Название<input value={name} maxLength={100} onChange={e => setName(e.target.value)} /></label>
       {PARTS.map(({ kind, title, sliders }) => <div key={kind} className="smith-sword-part"><h3>{title}</h3>
-        <div className="field-label"><select aria-label={title} value={design[kind]} onChange={e => set({ [kind]: e.target.value })}>{parts.filter(p => p.kind === kind).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></div>
+        <div className="field-label"><select aria-label={title} value={design[kind]} onChange={e => set({ [kind]: e.target.value })}>{([["Обычные", false], ["Особые", true]] as const).map(([label, unique]) => <optgroup key={label} label={label}>
+          {parts.filter(p => p.kind === kind && p.unique === unique).map(p => <option key={p.id} value={p.id}>{p.name}{kind === "blade" && p.cm ? `, ${p.cm} см` : ""}{p.unknown ? " (в игре ещё нет)" : ""}</option>)}</optgroup>)}</select></div>
         {sliders.map(s => <label key={s.key} className="smith-sword-slider"><span>{s.label}</span><small>{s.less}</small><input type="range" aria-label={`${title}: ${s.label.toLowerCase()}`} min={0} max={NOTCHES - 1} step={1} value={design[s.key]} onChange={e => set({ [s.key]: Number(e.target.value) })} /><small>{s.more}</small></label>)}
         <div className="smith-sword-colors" role="group" aria-label={`${title}: цвет`}>
           <button type="button" title="Как нарисовано" aria-label="Как нарисовано" aria-pressed={!design.colors[kind]} onClick={() => paint(kind, null)}>✕</button>
