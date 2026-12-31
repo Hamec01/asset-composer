@@ -24,6 +24,12 @@ describe("a sword of parts", () => {
     expect(large.y).toBeLessThan(plain.y); expect(small.y).toBeGreaterThan(plain.y); expect(large.width).toBeGreaterThan(plain.width); expect(small.width).toBeLessThan(plain.width);
     expect(large.y + large.height).toBe(plain.y + plain.height); expect(large.x).toBeGreaterThanOrEqual(0); expect(large.x + large.width).toBeLessThanOrEqual(SWORD_SHEET.width / 2);
   });
+  it("goes to a blade twice as long and wide and to a guard of a third, and the old notches mean what they meant", () => {
+    const of = (d: Partial<typeof DEFAULT_SWORD>) => visibleBox(composeSword(parts, { ...DEFAULT_SWORD, ...d })), plain = of({}), long = of({ length: 9, width: 9 }), small = of({ guardSize: -3, guardDepth: -3 });
+    expect((SWORD_SHEET.joint / 2 - long.y) / (SWORD_SHEET.joint / 2 - plain.y)).toBeCloseTo(2, 1); expect(small.width / plain.width).toBeCloseTo(.3, 1); expect(small.y).toBe(plain.y);
+    expect(swordWord({ ...DEFAULT_SWORD, length: 9, width: 9, guardSize: -3, guardDepth: -2 })).toBe("arming-bar-leather_brown-99cb"); expect(swordWord({ ...DEFAULT_SWORD, guardDepth: 4 })).toBe("arming-bar-leather_brown-2224");
+    expect(swordBlow({ ...DEFAULT_SWORD, guardDepth: -3 })).toEqual(swordBlow(DEFAULT_SWORD)); expect(swordBlow({ ...DEFAULT_SWORD, guardSize: -3 }).block).toBeCloseTo(.3, 5);
+  });
   it("paints grey metal and coloured winding, keeps gold, dark lines and cover", () => {
     const blade = box(4, 1, 0, 0, 4, 1, grey); blade.data.set([210, 160, 50, 255], 4); blade.data.set([10, 10, 10, 255], 8); blade.data[15] = 90;
     const done = paintPart(blade, "blade", "#b8693f").data;

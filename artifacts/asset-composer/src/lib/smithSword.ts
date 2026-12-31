@@ -7,18 +7,19 @@ import { SMITH_PARTS } from "./smithParts";
  * Sheet, joints and limits repeat the game's own (engine: SmithSwords.cs, SmithPictures.cs): what is made here can be forged there.
  */
 export const SMITH_PATH = `${import.meta.env.BASE_URL}asset-packs/smith-v1/`;
-export const SWORD_SHEET = { width: 580, height: 1500, joint: 1140, shrunk: 2, sleeve: 44 } as const;
-const POINTS_PER_UNIT = 6.7, HAND_AT = 1250, HAND_UNDER = 8.3;
+export const SWORD_SHEET = { width: 640, height: 2300, joint: 1940, shrunk: 2, sleeve: 44 } as const;
+const POINTS_PER_UNIT = 6.7, HAND_AT = SWORD_SHEET.joint + 110, HAND_UNDER = 8.3;
 export const SWORD_ITEM_PREFIX = "smith_sword_", SWORD_ANIMATION = "iron_sword_attack_slash";
 const DESIGN_TAG = "smith-design:";
 
 export type SwordPartKind = "blade" | "guard" | "hilt";
 /** Unique: closed at a smith's in the game until it is learned. Unknown: the game has no row for it yet and will not take it. */
 export interface SwordPart { id: string; kind: SwordPartKind; name: string; file: string; cm: number; unique: boolean; unknown?: boolean }
-/** Notches from 0 to 4, the middle one as the part is drawn. A colour of null: as painted. */
-export interface SwordDesign { blade: string; guard: string; hilt: string; length: number; width: number; guardSize: number; tier: number; colors: Record<SwordPartKind, string | null> }
-export const NOTCHES = 5, MIDDLE = 2;
-export const DEFAULT_SWORD: SwordDesign = { blade: "arming", guard: "bar", hilt: "leather_brown", length: MIDDLE, width: MIDDLE, guardSize: MIDDLE, tier: 2, colors: { blade: null, guard: null, hilt: null } };
+/** Notches: 2 as the part is drawn, how far each goes is in NOTCH_RANGE; guardDepth is the breadth of the guard along the sword. A colour of null: as painted. */
+export interface SwordDesign { blade: string; guard: string; hilt: string; length: number; width: number; guardSize: number; guardDepth: number; tier: number; colors: Record<SwordPartKind, string | null> }
+export const MIDDLE = 2;
+export const NOTCH_RANGE = { length: [0, 9], width: [0, 9], guardSize: [-3, 4], guardDepth: [-3, 4] } as const satisfies Record<string, readonly [number, number]>;
+export const DEFAULT_SWORD: SwordDesign = { blade: "arming", guard: "bar", hilt: "leather_brown", length: MIDDLE, width: MIDDLE, guardSize: MIDDLE, guardDepth: MIDDLE, tier: 2, colors: { blade: null, guard: null, hilt: null } };
 const rows = Object.keys(SMITH_PARTS), order = (id: string, kind: SwordPartKind) => { const at = rows.indexOf(`${kind}_${id}`); return at < 0 ? rows.length : at; };
 /** The parts the pack holds; a new part of the artist's comes by itself. */
 export function swordParts(manifest: { assets?: { id: string; file: string; category?: string; name?: string }[] }): SwordPart[] {
@@ -29,7 +30,11 @@ export function swordParts(manifest: { assets?: { id: string; file: string; cate
 
 // ---------- The numbers, the same as the game's ----------
 const share = (notch: number) => (notch - MIDDLE) / MIDDLE;
-export const swordStretch = (d: SwordDesign) => ({ longer: 1 + .15 * share(d.length), wider: 1 + .2 * share(d.width), guard: 1 + .25 * share(d.guardSize) });
+const guardShare = (notch: number) => notch >= 0 ? 1 + .25 * share(notch) : .75 + .15 * notch;
+/** In the picture: a blade up to twice as long and as wide, a guard down to a third. */
+export const swordStretch = (d: SwordDesign) => ({ longer: d.length <= 4 ? 1 + .15 * share(d.length) : 1.15 + .17 * (d.length - 4), wider: d.width <= 4 ? 1 + .2 * share(d.width) : 1.2 + .16 * (d.width - 4), guard: guardShare(d.guardSize), deeper: guardShare(d.guardDepth) });
+/** One sign for a notch: 0 to 9, and a, b, c for one, two, three below 0. */
+const sign = (notch: number) => notch < 0 ? "abc"[-1 - notch] : String(notch);
 /** What the length of the blade alone makes of the ordinary sword's blow (engine: SmithSwords.Blade). */
 export function bladeBlow(cm: number) {
   const short = Math.max(0, 70 - cm), long = Math.max(0, cm - 80), twoHanded = cm >= 105;
@@ -44,7 +49,7 @@ export function swordBlow(d: SwordDesign) {
 export const SWORD_TIERS = ["Грубый", "Обычный", "Добротный", "Отличный", "Мастерский", "Шедевр"] as const;
 /** The word the game knows the sword by: "sabre-bar-scale-402-c5f84b4_x_x"; notches in the middle and parts as painted are left out (engine: SmithSwords.Paint). */
 export function swordWord(d: SwordDesign) {
-  const fit = `${d.length}${d.width}${d.guardSize}`;
+  const fit = [d.length, d.width, d.guardSize, ...(d.guardDepth === MIDDLE ? [] : [d.guardDepth])].map(sign).join("");
   const paint = (["blade", "guard", "hilt"] as const).map(kind => d.colors[kind]?.slice(1).toLowerCase() ?? "x").join("_");
   return `${d.blade}-${d.guard}-${d.hilt}${fit === "222" ? "" : `-${fit}`}${paint === "x_x_x" ? "" : `-c${paint}`}`;
 }
@@ -99,8 +104,9 @@ export function composeSword(parts: Record<SwordPartKind, Pixels>, design: Sword
   }
   lay(parts.hilt, 120, 0, x => x, y => y);
   lay(parts.blade, 160, 1100, x => x / k.wider, y => y < 0 ? y / k.longer : y);
-  // The sleeve in the middle of the guard hides both joints and is never stretched.
-  lay(parts.guard, 240, 160, x => Math.abs(x) <= sleeve ? x : Math.sign(x) * (sleeve + (Math.abs(x) - sleeve) / k.guard), y => y);
+  // The sleeve in the middle of the guard hides both joints: a larger guard leaves it as drawn, a smaller one is made smaller whole.
+  const middling = sleeve * Math.min(1, k.guard / .75);
+  lay(parts.guard, 240, 160, x => Math.sign(x) * (Math.abs(x) <= middling ? Math.abs(x) * sleeve / middling : sleeve + (Math.abs(x) - middling) / k.guard), y => y / k.deeper);
   const w = W / shrunk, h = H / shrunk, data = new Uint8ClampedArray(w * h * 4);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     let r = 0, g = 0, b = 0, a = 0;

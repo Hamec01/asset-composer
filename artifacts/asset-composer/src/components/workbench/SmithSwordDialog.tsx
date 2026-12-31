@@ -4,7 +4,7 @@ import { tokenClips, tokenEntity, tokenItems, tokenPreviewAssets, tokenTemplate 
 import { canonicalTokenAnimationName } from "@/data/chibiTokenAnimations";
 import { triggerDownload } from "@/lib/download";
 import { composeFrameSvg, evaluateExportScene } from "@/lib/exportFrames";
-import { DEFAULT_SWORD, MIDDLE, NOTCHES, SMITH_PATH, SWORD_ANIMATION, SWORD_ITEM_PREFIX, SWORD_SHEET, SWORD_TIERS, composeSword, designOf, paintPart, putSword, swordBlow, swordItem, swordParts, swordStretch, swordWord, visibleBox,
+import { DEFAULT_SWORD, MIDDLE, NOTCH_RANGE, SMITH_PATH, SWORD_ANIMATION, SWORD_ITEM_PREFIX, SWORD_SHEET, SWORD_TIERS, composeSword, designOf, paintPart, putSword, swordBlow, swordItem, swordParts, swordStretch, swordWord, visibleBox,
   type Crop, type Pixels, type SwordDesign, type SwordPart, type SwordPartKind } from "@/lib/smithSword";
 import { studioCommit } from "@/lib/studioActions";
 import { nativeHost, sendSwordToGame } from "@/lib/theEndBridge";
@@ -13,9 +13,9 @@ import type { VisualAsset } from "@/domain/types";
 
 const METALS: [string, string][] = [["Чернёная сталь", "#4c4f57"], ["Медь", "#b8693f"], ["Бронза", "#a8834a"], ["Золото", "#d2a540"], ["Серебро", "#c3cbd6"], ["Синяя сталь", "#5f84b4"], ["Зелёный металл", "#5f9a78"], ["Красный металл", "#a8433b"]];
 const WINDINGS: [string, string][] = [["Чёрная", "#3a3633"], ["Тёмное дерево", "#5b3b26"], ["Светлая кожа", "#b48a58"], ["Красная", "#8e2f2a"], ["Синяя", "#33507f"], ["Зелёная", "#3f6a45"], ["Белая", "#cfc6b4"], ["Пурпурная", "#66407a"]];
-const PARTS: { kind: SwordPartKind; title: string; sliders: { key: "length" | "width" | "guardSize"; label: string; less: string; more: string }[] }[] = [
+const PARTS: { kind: SwordPartKind; title: string; sliders: { key: keyof typeof NOTCH_RANGE; label: string; less: string; more: string }[] }[] = [
   { kind: "blade", title: "Клинок", sliders: [{ key: "length", label: "Длина", less: "короче", more: "длиннее" }, { key: "width", label: "Ширина", less: "уже", more: "шире" }] },
-  { kind: "guard", title: "Гарда", sliders: [{ key: "guardSize", label: "Размер", less: "меньше", more: "больше" }] },
+  { kind: "guard", title: "Гарда", sliders: [{ key: "guardSize", label: "Длина", less: "короче", more: "длиннее" }, { key: "guardDepth", label: "Ширина", less: "уже", more: "шире" }] },
   { kind: "hilt", title: "Рукоять", sliders: [] },
 ];
 async function readPixels(file: string): Promise<Pixels> {
@@ -58,10 +58,10 @@ export function SmithSwordDialog({ open, onClose }: { open: boolean; onClose: ()
     })().catch(e => { if (!gone) setError(e instanceof Error ? e.message : "Не удалось собрать меч."); });
     return () => { gone = true; };
   }, [open, parts, design]);
-  // The big picture lies on its side with room for its longest blade and widest guard, so that what is pulled is seen to grow.
+  // The big picture lies on its side with room for a long blade, so that what is pulled is seen to grow; only a still longer one is shown smaller.
   useEffect(() => {
     const canvas = big.current; if (!canvas || !shown) return; const { sword, box } = shown, joint = SWORD_SHEET.joint / SWORD_SHEET.shrunk, margin = 12;
-    const most = Math.round((joint - box.y) / swordStretch(design).longer * swordStretch({ ...design, length: NOTCHES - 1 }).longer), below = box.y + box.height - joint;
+    const most = Math.round((joint - box.y) / swordStretch(design).longer * swordStretch({ ...design, length: Math.max(4, design.length) }).longer), below = box.y + box.height - joint;
     canvas.width = most + below + margin * 2; canvas.height = sword.width; const context = canvas.getContext("2d")!; context.translate(margin + below, canvas.height / 2); context.rotate(Math.PI / 2);
     context.drawImage(cropped(sword, { x: 0, y: 0, width: sword.width, height: sword.height }), -sword.width / 2, -joint);
   }, [shown, design]);
@@ -79,7 +79,8 @@ export function SmithSwordDialog({ open, onClose }: { open: boolean; onClose: ()
   const svg = useMemo(() => {
     if (!open || !chibi || !preview || !shown) return "";
     const scene = evaluateExportScene(chibi, template, clips, preview, [], { key: "smith-sword", clip, frame: time * clip.fps / 1000, timeMs: time }, undefined, { assets: { ...tokenPreviewAssets(), smith_sword_preview: shown.asset }, documents: [] });
-    return composeFrameSvg(scene, { x: -150, y: -260, size: 340 }, 340);
+    // A very long sword needs more room to swing in.
+    const size = 340 * Math.max(1, shown.box.height / 440); return composeFrameSvg(scene, { x: 20 - size / 2, y: 80 - size, size }, 340);
   }, [open, chibi, preview, shown, template, clips, clip, time]);
 
   const set = (patch: Partial<SwordDesign>) => { setNotice(""); setDesign(old => ({ ...old, ...patch })); };
@@ -124,14 +125,14 @@ export function SmithSwordDialog({ open, onClose }: { open: boolean; onClose: ()
       {PARTS.map(({ kind, title, sliders }) => <div key={kind} className="smith-sword-part"><h3>{title}</h3>
         <div className="field-label"><select aria-label={title} value={design[kind]} onChange={e => set({ [kind]: e.target.value })}>{([["Обычные", false], ["Особые", true]] as const).map(([label, unique]) => <optgroup key={label} label={label}>
           {parts.filter(p => p.kind === kind && p.unique === unique).map(p => <option key={p.id} value={p.id}>{p.name}{kind === "blade" && p.cm ? `, ${p.cm} см` : ""}{p.unknown ? " (в игре ещё нет)" : ""}</option>)}</optgroup>)}</select></div>
-        {sliders.map(s => <label key={s.key} className="smith-sword-slider"><span>{s.label}</span><small>{s.less}</small><input type="range" aria-label={`${title}: ${s.label.toLowerCase()}`} min={0} max={NOTCHES - 1} step={1} value={design[s.key]} onChange={e => set({ [s.key]: Number(e.target.value) })} /><small>{s.more}</small></label>)}
+        {sliders.map(s => <label key={s.key} className="smith-sword-slider"><span>{s.label}</span><small>{s.less}</small><input type="range" aria-label={`${title}: ${s.label.toLowerCase()}`} min={NOTCH_RANGE[s.key][0]} max={NOTCH_RANGE[s.key][1]} step={1} value={design[s.key]} onChange={e => set({ [s.key]: Number(e.target.value) })} /><small>{s.more}</small></label>)}
         <div className="smith-sword-colors" role="group" aria-label={`${title}: цвет`}>
           <button type="button" title="Как нарисовано" aria-label="Как нарисовано" aria-pressed={!design.colors[kind]} onClick={() => paint(kind, null)}>✕</button>
           {(kind === "hilt" ? WINDINGS : METALS).map(([label, color]) => <button key={color} type="button" title={label} aria-label={label} aria-pressed={design.colors[kind] === color} style={{ background: color }} onClick={() => paint(kind, color)} />)}
           <input type="color" title="Свой цвет" aria-label={`${title}: свой цвет`} value={design.colors[kind] ?? "#9a9a9a"} onChange={e => paint(kind, e.target.value)} />
         </div>
       </div>)}
-      <div className="dialog-actions"><button type="button" className="action-secondary" onClick={() => set({ length: MIDDLE, width: MIDDLE, guardSize: MIDDLE, colors: DEFAULT_SWORD.colors })}>Вернуть размеры и цвета</button></div>
+      <div className="dialog-actions"><button type="button" className="action-secondary" onClick={() => set({ length: MIDDLE, width: MIDDLE, guardSize: MIDDLE, guardDepth: MIDDLE, colors: DEFAULT_SWORD.colors })}>Вернуть размеры и цвета</button></div>
     
       <div className="smith-sword-part"><h3>В игру</h3>
         <label className="field-label">Качество ковки<select value={design.tier} onChange={e => set({ tier: Number(e.target.value) })}>{SWORD_TIERS.map((t, i) => <option key={t} value={i}>{t}</option>)}</select></label>
