@@ -1,6 +1,7 @@
 """Cuts the race parts (elves, dwarves, skeletons) out of their uncut pictures and seats them on the heads.
 
-python scripts/races/build_races.py <folder with *_raw.png>
+python scripts/races/build_races.py [folder with *_raw.png; its own raw/ when left out]
+base/ holds the sheets and places as first cut: every run starts from them, so it can be repeated without harm.
 Hair has two layers: the front lies over the face, the back hangs behind the body. Ears are never part of the hair:
 each head carries its own ear above the hair, so its colour is always that of the skin.
 All places are in units of the head bone (x to the right, y down), as in races-v1.json.
@@ -12,10 +13,10 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import label
 
-RAW = Path(sys.argv[1]); PACK = Path(__file__).resolve().parents[2] / "public/asset-packs/chibi-tokens-v1"
+HERE = Path(__file__).resolve().parent; RAW = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "raw"; BASE = HERE / "base"; PACK = Path(__file__).resolve().parents[2] / "public/asset-packs/chibi-tokens-v1"
 PX = 2.0  # pixels for one unit
-atlases = json.loads((PACK / "atlases.json").read_text(encoding="utf8"))
-modules = json.loads((PACK / "races-v1.json").read_text(encoding="utf8")); by = {m["id"]: m for m in modules}
+atlases = json.loads((PACK / "atlases.json").read_text(encoding="utf8")) | json.loads((BASE / "atlases.json").read_text(encoding="utf8"))
+modules = json.loads((BASE / "races-v1.json").read_text(encoding="utf8")); by = {m["id"]: m for m in modules}
 
 
 def raw(name, box=None):
@@ -69,7 +70,7 @@ EARS = {"elf_heads": [(0, 126), (30, 133), (60, 141), (90, 151), (106, 162), (11
         "dwarf_heads": [(0, 118), (12, 132), (30, 131), (46, 139), (58, 154), (62, 172), (66, 192), (67, 212), (63, 222), (48, 230), (30, 224), (18, 204), (0, 172)]}
 earAt = {}
 for name, points in EARS.items():
-    sheet = cv2.cvtColor(cv2.imread(str(PACK / f"{name}.png"), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA); rects = atlases[name]["rects"][:4]; first = rects[0]; cells = []
+    sheet = cv2.cvtColor(cv2.imread(str(BASE / f"{name}.png"), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA); rects = atlases[name]["rects"][:4]; first = rects[0]; cells = []
     sheet = sheet[:max(r[1] + r[3] for r in rects) + 16]; grown = np.zeros((sheet.shape[0] + 260, sheet.shape[1], 4), np.uint8); grown[:sheet.shape[0]] = sheet; at = 16
     for i, (x, y, w, h) in enumerate(rects):
         m = by[f"{name}_{i}"]; s = np.array([w / first[2], h / first[3]]); pts = np.array(points) * s; im = sheet[y:y + h, x:x + w].copy()

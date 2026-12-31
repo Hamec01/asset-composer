@@ -90,7 +90,7 @@ def two(a, b, seats):
 
 
 # Elf's violet eyes: the source has one eye only, the far one is its narrower mirror picture. The rest of the sheet stays.
-sheet = cv2.cvtColor(cv2.imread(str(PACK / "elf_eyes.png"), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32); one = matte(raw("elf_eyes", (1128, 112, 1312, 232))); cells = []
+sheet = cv2.cvtColor(cv2.imread(str(BASE / "elf_eyes.png"), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32); one = matte(raw("elf_eyes", (1128, 112, 1312, 232))); cells = []
 if by["elf_eyes_3"]["index"] == 3 and len(atlases["elf_eyes"]["rects"]) == 4:
     for i in range(3):
         x, y, w, h = atlases["elf_eyes"]["rects"][i]; m = by[f"elf_eyes_{i}"]; im = sheet[y:y + h, x:x + w]; cells.append((draw(im, linear(m["x"] - m["width"] / 2, 0, m["width"] / w), linear(m["y"] - m["height"] / 2, 0, m["height"] / h), -60, -130, 90, 0), -60, -130))
