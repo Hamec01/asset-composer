@@ -866,9 +866,11 @@ export function evaluateScene(
 
   // ── 2. Template body layers ────────────────────────────────────────────────
   if (template.boneParts && template.boneParts.length > 0) {
+    const tokenSkeletonBody = template.skeletonFamily === "chibi_token_v1" && entity.slots.some(s => s.slotId === "token_torso" && s.itemId?.startsWith("token_item_skeleton_bodies_"));
     // Stage 3: per-bone SVG parts
     for (const part of bodyParts) {
       if (tokenHeadShape && part.id === "token_head") continue;
+      if (tokenSkeletonBody && part.id === "token_body") continue;
       if (entity.visuals?.some(visual => visual.bodyPartId === part.id && (visual.bodyView ?? "front") === (entity.appearance?.view && entity.appearance.view !== "front" ? "side" : "front"))) continue;
       if (!options.includeCoveredBody && coveredBodyBoneIds.has(part.boneId)) continue;
       // Spine-style slot: an attachment key swaps the drawing, not the bone binding.

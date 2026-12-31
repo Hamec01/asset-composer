@@ -7,7 +7,7 @@ export function tokenSeatedPalms(entity: Entity, clipName?: string): BonePart[] 
   if (!SEATED_TOKEN_ACTIONS.includes(clipName ?? '')) return [];
   const torso = entity.slots.find(s => s.slotId === 'token_torso')?.itemId ?? '';
   const skin = Number(entity.templateId.split('_').at(-1));
-  const palette = /clothes_[456]$/.test(torso) ? 'steel' : /clothes_1$/.test(torso) ? 'leather' : ['warm','light','dark','olive'][skin] ?? 'warm';
+  const palette = /item_skeleton_bodies_\d$/.test(torso) ? 'bone' : /item_clothes_[456]$/.test(torso) ? 'steel' : /item_clothes_1$/.test(torso) ? 'leather' : ['warm','light','dark','olive'][skin] ?? 'warm';
   return ['main', 'off'].map((side, i) => ({
     id: 'token_palm_' + side, boneId: 'token_palm_' + side,
     content: { kind: 'raster', assetId: 'token_atlas_seated_palm_' + palette },

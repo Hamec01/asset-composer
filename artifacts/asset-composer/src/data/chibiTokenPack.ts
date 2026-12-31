@@ -2,6 +2,7 @@ import { rangedParts } from "./tokenRangedEquipment";
 import paintedMouths from '../../public/asset-packs/chibi-tokens-v1/mouths-v1.json';
 import materialsEquipment from "../../public/asset-packs/chibi-tokens-v1/materials-equipment-v1.json";
 import artalonEquipment from "../../public/asset-packs/chibi-tokens-v1/artalon-equipment-v1.json";
+import raceModules from "../../public/asset-packs/chibi-tokens-v1/races-v1.json";
 import atlasData from "../../public/asset-packs/chibi-tokens-v1/atlases.json";
 import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategory, LicenseMeta, Project, Template, VisualAsset, VisualContent } from "@/domain/types";
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
@@ -26,6 +27,8 @@ export interface TokenModule {
   category: ItemCategory; width: number; height: number; x: number; y: number;
   mirror?: boolean;
   sex?: "male" | "female";
+  /** More pieces of the same atlas on the same bone: hair behind the body, an ear above the hair. Depth counts from the slot. */
+  layers?: { index: number; width: number; height: number; x: number; y: number; depth: number }[];
 }
 const groups: { atlas: AtlasName; names: string[]; slot: string; bone: string; category: ItemCategory; width: number; height: number; x?: number; y?: number }[] = [
   { atlas: "lips_fantasy", names: ["Розовая мягкая улыбка", "Терракотовые спокойные губы", "Лукавая усмешка", "Приоткрытые розовые губы", "Открытая добрая улыбка", "Надутые губки", "Тревожные губы", "Округлённые удивлённые губы"], slot: "token_mouth", bone: "head", category: "face", width: 23, height: 10, x: 12, y: -29 },
@@ -73,6 +76,7 @@ export const TOKEN_MODULES: TokenModule[] = groups.flatMap(g => g.names.map((nam
 })));
 TOKEN_MODULES.push(...materialsEquipment as TokenModule[]);
 TOKEN_MODULES.push(...artalonEquipment as TokenModule[]);
+TOKEN_MODULES.push(...raceModules as TokenModule[]);
 TOKEN_MODULES.push(...paintedMouths as TokenModule[]);
 // Each arsenal sprite has its own atlas and motion. Keep painted proportions.
 for (const [atlas, name, height] of [
@@ -289,6 +293,9 @@ export function tokenItems(): Item[] {
   }));
   for(const item of items){
     const m=TOKEN_MODULES.find(m=>item.id===`token_item_${m.id}`)!;item.parts=rangedParts(item,m)??item.parts;
+    m.layers?.forEach((l,i)=>item.parts!.push({...item.parts![0],id:`part_${m.id}_layer_${i}`,content:tokenRegion(m.atlas,l.index,l.width,l.height,m.mirror),
+      metrics:{viewBoxX:0,viewBoxY:0,viewBoxWidth:l.width,viewBoxHeight:l.height,visualMinX:0,visualMinY:0,visualWidth:l.width,visualHeight:l.height},
+      localTransform:{x:l.x-l.width/2,y:l.y-l.height/2,rotation:0,scaleX:1,scaleY:1},zOffset:l.depth}));
     if(m.id==='materials_drum')item.parts!.push({id:'drum-striking-hand',boneId:'token_draw',content:{kind:'raster',assetId:'token_atlas_ranged_hand_open'},metrics:{viewBoxX:0,viewBoxY:0,viewBoxWidth:128,viewBoxHeight:128,visualMinX:0,visualMinY:0,visualWidth:128,visualHeight:128},pivot:{x:0,y:0,preset:'custom'},localTransform:{x:-14.49,y:-16.1,rotation:0,scaleX:.23,scaleY:.23},coordinateMode:'bone_local',zOffset:10,visibleInClips:['drum_play']});
   }
   return items;
