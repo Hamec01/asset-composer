@@ -2,6 +2,7 @@ import type {AnimationClip, Bone, BoneTransform, Entity, Project, Template, Visu
 import {tokenClips, tokenEntity, tokenItems, tokenPreviewAssets, tokenTemplate, TOKEN_MODULES} from './chibiTokenPack';
 import {CHIBI_HORSES, horsePreviewAssets, horseTemplate} from './chibiHorses';
 import {TOKEN_WEAPON_ART, tokenWeaponArtPoint} from './chibiWeaponArt';
+import {HAND_LIMIT, LUNGE_LIMIT, held} from './weaponReach';
 
 const BEAST='horse_common_bay_tack';
 const N:BoneTransform={tx:0,ty:0,rotation:0,scaleX:1,scaleY:1};
@@ -42,7 +43,12 @@ export function mountedActionsFor(beast=BEAST):MountedAction[]{
 function motion(a:MountedAction,beast=BEAST){const m=CHIBI_HORSES.animations.find(m=>m.beast===beast&&m.action===a.horse);if(!m?.registration?.length)throw new Error('Нет покадровой посадки: '+beast+' '+a.horse);return m;}
 function mix(a:number,b:number,t:number){return a+(b-a)*t;}
 function phase(f:number,values:number[]){let i=0;while(i<PHASE.length-2&&f>PHASE[i+1])i++;const t=Math.max(0,Math.min(1,(f-PHASE[i])/(PHASE[i+1]-PHASE[i])));return mix(values[i],values[i+1],t*t*(3-2*t));}
-function gripAt(a:MountedAction,f:number):Key {return [0,1,2,3].map(i=>phase(f,a.grips!.map(g=>g[i]??1))) as unknown as Key;}
+function drawnGrip(a:MountedAction,f:number):Key {return [0,1,2,3].map(i=>phase(f,a.grips!.map(g=>g[i]??1))) as unknown as Key;}
+/** The middle of a rider's body, at the height of the weapon bone. */
+const BODY_Y=-63;
+export const mountedHandLimit=(a:MountedAction)=>a.id==='spear'||a.kind==='lance'?LUNGE_LIMIT:HAND_LIMIT;
+/** The fist on the handle, by the same law as on foot (weaponReach.ts): held in every frame, not only in the drawn ones. */
+export function gripAt(a:MountedAction,f:number):Key {const [x,y,angle,scale]=drawnGrip(a,f),[hx,hy]=held(x,y-BODY_Y,mountedHandLimit(a));return [hx,hy+BODY_Y,angle,scale];}
 function rotate(x:number,y:number,degrees:number){const r=degrees*Math.PI/180;return [x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)] as const;}
 /** Pack anchors mark the rear cantle, not the hollow where the rider sits. */
 export function mountedSeatFit(beast=BEAST){const unit=100/CHIBI_HORSES.species.find(s=>s.id===beast)!.pixelsPerMetre;return {tx:18*unit,ty:14*unit};}
@@ -112,7 +118,8 @@ export function mountedTemplate(skin=1,beast=BEAST):Template {
   ...['rein','weapon'].map((role,i)=>({id:'mounted_'+role+'_hand',boneId:'mount_'+role+'_hand',content:{kind:'raster' as const,assetId:'mounted_hand_leather'},naturalWidth:38,naturalHeight:38,localX:0,localY:0,zOffset:-599+i})));
  t.previewWidth=680;t.previewHeight=650;return t;
 }
-export function mountedClips(skin=1,beast=BEAST):AnimationClip[]{
+/** `before`: as they were made before the fist was held to the body and the axes were put into it; saved projects are known by them. */
+export function mountedClips(skin=1,beast=BEAST,before=false):AnimationClip[]{
  return mountedActionsFor(beast).map(a=>{
   const m=motion(a,beast),durationMs=a.duration??m.durationMs,ts=sampleTimes(a,beast),tracks:Record<string,{timeMs:number;easing:'linear';transform:BoneTransform}[]>={};
   const add=(id:string,timeMs:number,p:Pose)=>{(tracks[id]??=[]).push({timeMs,easing:'linear',transform:{...N,...p}});};
@@ -126,9 +133,9 @@ export function mountedClips(skin=1,beast=BEAST):AnimationClip[]{
    add('head',time,{rotation:p.head});
    const hp=handPoint(a,f);add('mount_rein_hand',time,{tx:hp[0],ty:hp[1],rotation:-45,scaleX:a.kind==='bow'?0:1,scaleY:a.kind==='bow'?0:1});
    if(a.grips){
-    const g=gripAt(a,f),mod=TOKEN_MODULES.find(m=>m.id===a.weapon)!,art=TOKEN_WEAPON_ART[mod.id];
+    const g=before?drawnGrip(a,f):gripAt(a,f),mod=TOKEN_MODULES.find(m=>m.id===a.weapon)!,art=TOKEN_WEAPON_ART[mod.id];
     const ap=art?tokenWeaponArtPoint(mod.id,art.grip):[.5,.85];
-    const gx=mod.x-mod.width/2+ap[0]*mod.width,gy=mod.y-mod.height/2+ap[1]*mod.height;
+    const gx=(before&&mod.id.startsWith('axes_')?55:0)+mod.x-mod.width/2+ap[0]*mod.width,gy=mod.y-mod.height/2+ap[1]*mod.height;
     const [rx,ry]=rotate(gx*g[3]!,gy*g[3]!,g[2]);
     add('token_weapon',time,{tx:g[0]-10-rx,ty:g[1]+63-ry,rotation:g[2],scaleX:g[3],scaleY:g[3]});
     add('mount_weapon_hand',time,{tx:gx,ty:gy,rotation:-50,scaleX:1/g[3]!,scaleY:1/g[3]!});
@@ -150,6 +157,19 @@ export function mountedEntity(actionId='run',skin=1,view:'right'|'left'='right',
  e.id=mountedClipId(actionId,skin,beast)+'__'+view;e.name+=' · '+CHIBI_HORSES.species.find(s=>s.id===beast)!.name;e.templateId=mountedTemplateId(skin,beast);e.activeAnimationClipId=mountedClipId(actionId,skin,beast);e.appearance!.view=view;return e;
 }
 export function mountedAssets(beast=BEAST):Record<string,VisualAsset>{return {...tokenPreviewAssets(),...horsePreviewAssets(beast),mounted_hand_leather:{id:'mounted_hand_leather',name:'Готовая ладонь в кожаной перчатке',width:128,height:128,mimeType:'image/png',dataUri:import.meta.env.BASE_URL+'asset-packs/chibi-hands-v1/grip_leather_right.png'}};}
+const HELD=['token_weapon','mount_weapon_hand'];
+/** Riders saved before the law take the way of the hand from the pack again; one changed by its author stays. */
+export function holdMountedRiders(p:Project){
+ for(const beast of new Set(p.animationClips.map(c=>/^chibi_token_skin_mounted_(.+)_1__mounted_/.exec(c.id)?.[1]).filter((b):b is string=>!!b&&CHIBI_HORSES.species.some(s=>s.id===b)))){
+  const before=mountedClips(1,beast,true),now=mountedClips(1,beast);
+  for(const old of p.animationClips){
+   const i=now.findIndex(c=>c.id===old.id&&c.name===old.name);if(i<0||!mountedActionsFor(beast)[i].grips)continue;
+   const own=old.layers.flatMap(l=>l.tracks).filter(t=>HELD.includes(t.boneId)),was=before[i].layers[0].tracks,is=now[i].layers[0].tracks;
+   const same=own.length===HELD.length&&own.every(t=>{const w=was.find(x=>x.boneId===t.boneId)!.keyframes;return t.keyframes.length===w.length&&t.keyframes.every((k,n)=>Math.abs(k.timeMs-w[n].timeMs)<.01&&(['tx','ty','rotation','scaleX','scaleY'] as const).every(key=>Math.abs(k.transform[key]-w[n].transform[key])<.01));});
+   if(same)for(const t of own)t.keyframes=structuredClone(is.find(x=>x.boneId===t.boneId)!.keyframes);
+  }
+ }
+}
 export function addMountedRiders(p:Project,assets:Record<string,VisualAsset>,beast=BEAST){
  p.assets??={};for(const [id,a] of Object.entries(assets))p.assets[id]??=a;
  const t=mountedTemplate(1,beast);if(!p.templates.some(x=>x.id===t.id))p.templates.push(t);

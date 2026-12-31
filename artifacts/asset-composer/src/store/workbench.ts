@@ -10,11 +10,12 @@ interface WorkbenchState {
   helpTopic: string | null;
   settingsOpen: boolean;
   chibiPackOpen: boolean;
+  smithSwordOpen: boolean;
   libraryCategory: AssetCategory | "all";
   /** What the library is searched by; a menu entry may set it. */
   libraryQuery: string;
 }
 export const useWorkbench = create<WorkbenchState>(() => ({
   screen: "library", activeAsset: null, workspace: "appearance", contexts: {},
-  createCategory: null, helpTopic: null, settingsOpen: false, chibiPackOpen: false, libraryCategory: "all", libraryQuery: "",
+  createCategory: null, helpTopic: null, settingsOpen: false, chibiPackOpen: false, smithSwordOpen: false, libraryCategory: "all", libraryQuery: "",
 }));

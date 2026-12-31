@@ -113,7 +113,7 @@ it("audits every weapon crop and points primary blades away from the face in bot
       const string = point(v.worldMatrix,m.width,m.height,tokenWeaponArtPoint(id,art.string));
       expect((grip.x-string.x)*direction,id+facing).toBeGreaterThan(0);
     }
-    if(id.startsWith("axes_")) expect(grip.x*direction,id).toBeCloseTo(140,2);
+    if(id.startsWith("axes_")) expect(grip.x*direction,id).toBeCloseTo(85,2);
   }
 });
 

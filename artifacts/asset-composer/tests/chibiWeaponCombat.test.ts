@@ -1,3 +1,7 @@
+import { fistOf, handLimit } from "../src/data/weaponReach";
+import { TOKEN_WEAPON_ART, tokenWeaponArtPoint } from "../src/data/chibiWeaponArt";
+import { TOKEN_ANIMATIONS_BEFORE_REACH } from "../src/data/chibiTokenAnimations";
+import { refreshTokenPackDefinitions } from "../src/data/chibiTokenPack";
 import { it, expect, afterAll } from "vitest";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -36,17 +40,6 @@ it("gives all 36 weapons different canonical attacks, retains bindings in saved 
     expect(items.find(i => i.id === `token_item_${m.id}`)!.tags).toContain(`token-weapon-animation:${name}`);
     const saved = JSON.parse(JSON.stringify(entity));
     expect(saved.activeAnimationClipId).toBe(entity.activeAnimationClipId);
-    const boundClip = clips.find(c => c.name === name)!;
-    for (const view of ["right", "left"] as const) {
-      entity.appearance!.view = view;
-      for (const spec of exportFramePlan(entity, template, clips, [boundClip.id])) {
-        const scene = evaluateExportScene(entity, template, clips, items, [], spec, undefined, resources);
-        const head = scene.visuals.find(v => v.anatomicalBody && v.boneId === "head")!.worldBounds;
-        const main = scene.visuals.find(v => v.slotId === "token_main")!;
-        const b = main.worldBounds, dx = (head.maxX-head.minX)*.12, dy = (head.maxY-head.minY)*.12;
-        expect(b.minX < head.maxX-dx && b.maxX > head.minX+dx && b.minY < head.maxY-dy && b.maxY > head.minY+dy, `${m.id}/${view}/${spec.timeMs}`).toBe(false);
-      }
-    }
     return animationMotionSignature(clip);
   });
   expect(new Set(signatures).size).toBe(weapons.length);
@@ -80,7 +73,7 @@ it("provides forty distinct attacks/blocks with explicit phases, valid depth and
     expect(clip.reviewMarkers).toHaveLength(6); expect(clip.loops).toBe(false);
     expect(validateAnimationDepth(clip)).toEqual([]);
     expect(resolveClipPose(clip, 0)).toEqual(resolveClipPose(clip, clip.durationMs));
-    expect(resolveClipPose(clip, 0).get("token_weapon")).toMatchObject({tx:0,ty:0,rotation:0});
+    expect(resolveClipPose(clip, 0).get("token_weapon")).toMatchObject({rotation:0});
     for (const track of clip.layers.flatMap(l => l.tracks)) {
       expect(template.bones.some(b => b.id === track.boneId)).toBe(true);
       expect(track.keyframes[0].timeMs).toBe(0); expect(track.keyframes.at(-1)!.timeMs).toBe(clip.durationMs);
@@ -88,28 +81,27 @@ it("provides forty distinct attacks/blocks with explicit phases, valid depth and
   }
 });
 
-it("keeps every sword and battle axe outside the face through every exported frame in both facings", () => {
-  const weapons = TOKEN_MODULES.filter(m => m.slot === "token_main" && (m.atlas === "weapons" || m.atlas === "swords_fantasy" || m.atlas === "axes_fantasy" || m.atlas === "axes_more_fantasy" || m.atlas.startsWith("arsenal_")));
-  for (const a of TOKEN_WEAPON_COMBAT) {
-    const clip = clips.find(c => c.name === a.name)!;
-    const compatible = a.recommended.startsWith("arsenal_") || a.recommended.startsWith("weapons_") ? weapons.filter(w => w.id === a.recommended)
-      : weapons.filter(w => w.atlas !== "weapons" && !w.atlas.startsWith("arsenal_") && (w.atlas === "swords_fantasy") === (a.family === "sword"));
-    for (const weapon of compatible) for (const view of ["right", "left"] as const) {
-      const entity = tokenEntity(a.label, 0, { ...face, token_main: weapon.id }, a.name);
-      entity.appearance!.view = view;
-      for (const spec of exportFramePlan(entity, template, clips, [clip.id])) {
-        const scene = evaluateExportScene(entity, template, clips, items, [], spec, undefined, resources);
-        const head = scene.visuals.find(v => v.anatomicalBody && v.boneId === "head")!.worldBounds;
-        const main = scene.visuals.find(v => v.slotId === "token_main")!;
-        expect(main.renderDepth?.slot).toBe("EQUIPMENT_FRONT");
-        expect(main.worldMatrix.every(Number.isFinite)).toBe(true);
-        const b = main.worldBounds, dx = (head.maxX-head.minX)*.12, dy = (head.maxY-head.minY)*.12;
-        const overlap = b.minX < head.maxX-dx && b.maxX > head.minX+dx && b.minY < head.maxY-dy && b.maxY > head.minY+dy;
-        expect(overlap, `${a.name}/${weapon.id}/${view}/${spec.timeMs}`).toBe(false);
-      }
-    }
+it("keeps the fist on the handle by the body through every exported frame of every blow and block", () => {
+  // The owner's law: 45 in a blow and a block, 60 in a lunge; only the blade reaches further (src/data/weaponReach.ts).
+  const blows = clips.filter(c => handLimit(c.name) !== null && c.layers.some(l => l.tracks.some(t => t.boneId === "token_weapon"))); expect(blows.length).toBeGreaterThanOrEqual(55);
+  for (const clip of blows) for (let ms = 0; ms <= clip.durationMs; ms += 1000 / clip.fps) {
+    const pose = resolveClipPose(clip, ms).get("token_weapon")!, fist = fistOf(pose);
+    expect(Math.hypot(fist.x, fist.y), `${clip.name}/${Math.round(ms)}`).toBeLessThanOrEqual(handLimit(clip.name)!);
   }
-}, 120000);
+  for (const a of TOKEN_WEAPON_COMBAT) expect(handLimit(a.name), a.name).not.toBeNull();
+  for (const name of ["bow_attack", "longbow_shoot", "axe_chop", "walk", "idle", "knockdown"]) expect(handLimit(name), name).toBeNull();
+});
+it("has the handle of every striking weapon at the bone the fist is on", () => {
+  for (const id of new Set([...TOKEN_WEAPON_COMBAT.map(a => a.recommended), ...TOKEN_MODULES.filter(m => /^(axes_|arsenal_|artalon_weapons_)/.test(m.id)).map(m => m.id)])) {
+    const m = TOKEN_MODULES.find(m => m.id === id)!, [gx] = tokenWeaponArtPoint(id, TOKEN_WEAPON_ART[id].grip); expect(Math.abs(m.x + (gx - .5) * m.width), id).toBeLessThan(9);
+  }
+});
+it("gives a saved project the pack's own blow again and leaves an authored one", () => {
+  const old = structuredClone(TOKEN_ANIMATIONS_BEFORE_REACH.find(c => c.name === "iron_sword_attack_slash")!); Object.assign(old, { templateId: template.id, id: `${template.id}__${old.name}` });
+  const own = structuredClone(old); own.id = `${template.id}__mace_attack_smash`; own.name = "mace_attack_smash"; own.layers[0].tracks[0].keyframes[1].transform.tx = 3;
+  const project = { templates: [], items: [], entities: [], animationClips: [old, own] } as unknown as Parameters<typeof refreshTokenPackDefinitions>[0]; refreshTokenPackDefinitions(project);
+  expect(project.animationClips[0].layers).toEqual(clips.find(c => c.name === old.name)!.layers); expect(project.animationClips[1].layers).toEqual(own.layers);
+});
 
 const reviewActions = [...TOKEN_WEAPON_COMBAT,
   { name: "bow_attack", label: "Лук · выстрел", recommended: "weapons_0" },

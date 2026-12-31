@@ -3,7 +3,7 @@ import {beforeAll,describe,expect,it} from 'vitest';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {Resvg} from '@resvg/resvg-js';
-import {MOUNTED_ACTIONS,mountedActionsFor,mountedTemplate,mountedClips,mountedEntity,mountedAssets,mountedRegistration,mountedResponse,addMountedRiders} from '../src/data/chibiMounted';
+import {holdMountedRiders, mountedHandLimit, MOUNTED_ACTIONS,mountedActionsFor,mountedTemplate,mountedClips,mountedEntity,mountedAssets,mountedRegistration,mountedResponse,addMountedRiders} from '../src/data/chibiMounted';
 import {CHIBI_HORSES} from '../src/data/chibiHorses';
 import {tokenItems} from '../src/data/chibiTokenPack';
 import {evaluateExportScene,composeFrameSvg,exportCamera} from '../src/lib/exportFrames';
@@ -72,6 +72,21 @@ describe('mounted rider',()=>{
   expect(bow.layers.flatMap(l=>l.tracks).some(t=>t.boneId==='token_draw')).toBe(true);
   expect(scene('bow',bow.durationMs*.58).skeleton.bones.get('mount_rein_hand')!.scaleX).toBe(0);
   expect(template.bones.some(b=>b.id==='knee_l')).toBe(false);
+ });
+  it('keeps the fist on the handle by the body in every frame, 45 in a blow and a block and 60 in a lunge',()=>{
+  for(const a of MOUNTED_ACTIONS.filter(a=>a.grips)){
+   const c=clips.find(c=>c.name==='mounted_'+a.id)!,most=a.id==='spear'||a.id==='lance'?60:45;expect(mountedHandLimit(a),a.id).toBe(most);
+   for(let ms=0;ms<=c.durationMs;ms+=1000/48){
+    const bones=scene(a.id,ms).skeleton.bones,root=bones.get('root')!,hand=bones.get('mount_weapon_hand')!;
+    const r=root.rotation*Math.PI/180,x=root.x+63*Math.sin(r),y=root.y-63*Math.cos(r);
+    expect(Math.hypot(hand.x-x,hand.y-y),a.id+' '+ms).toBeLessThanOrEqual(most+1);
+   }
+  }
+ });
+ it('gives a saved rider the pack\'s own hand again and leaves one changed by its author',()=>{
+  const old=mountedClips(1,undefined,true),p={animationClips:structuredClone(old)} as unknown as Parameters<typeof holdMountedRiders>[0],i=clips.findIndex(c=>c.name==='mounted_axe'),j=clips.findIndex(c=>c.name==='mounted_sword');
+  p.animationClips[j].layers[0].tracks.find(t=>t.boneId==='token_weapon')!.keyframes[3].transform.tx+=5;const own=structuredClone(p.animationClips[j]);
+  expect(p.animationClips[i]).not.toEqual(clips[i]);holdMountedRiders(p);expect(p.animationClips[i]).toEqual(clips[i]);expect(p.animationClips[j]).toEqual(own);
  });
  it('round-trips the native project and adds without duplicates or replacing authored definitions',()=>{
   const p=structuredClone(useStore.getState().project);addMountedRiders(p,assets);

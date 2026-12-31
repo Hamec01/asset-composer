@@ -15,6 +15,7 @@ import { clearProjectSessions, getRecentProjectFolderPath } from "@/lib/projectS
 import { saveLocalCopy, saveProjectFile } from "@/lib/projectPersistence";
 import { isTypingTarget } from "@/hooks/useEditorShortcuts";
 import { ChibiPackDialog } from "./ChibiPackDialog";
+import { SmithSwordDialog } from "./SmithSwordDialog";
 import { importArtwork } from "@/lib/artworkImport";
 import { addTreePack } from "@/data/treePack";
 import { loadPaintedResourcePack } from "@/data/paintedResourcePack";
@@ -80,14 +81,14 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "F1") { e.preventDefault(); useWorkbench.setState({ helpTopic: ui.chibiPackOpen ? "chibi-pack" : editor.isExportOpen ? "export" : editor.isImportWizardOpen ? "draw" : editor.isWizardOpen ? ui.createCategory === "equipment" ? "equipment" : ui.createCategory === "environment" ? "environment" : ui.createCategory === "artwork" ? "draw" : "appearance" : dashboard ? "start" : ui.workspace }); return; }
-      if (isTypingTarget(e.target) || e.repeat || editor.isWizardOpen || editor.isImportWizardOpen || editor.isExportOpen || ui.chibiPackOpen || ui.helpTopic) return;
+      if (isTypingTarget(e.target) || e.repeat || editor.isWizardOpen || editor.isImportWizardOpen || editor.isExportOpen || ui.chibiPackOpen || ui.smithSwordOpen || ui.helpTopic) return;
       if ((e.ctrlKey || e.metaKey) && !e.altKey) {
         if (e.code === "KeyN" || e.key.toLowerCase() === "n") { e.preventDefault(); beginCreation(); }
         if (e.code === "KeyS" || e.key.toLowerCase() === "s") { e.preventDefault(); void saveProjectFile(); }
       }
     };
     window.addEventListener("keydown", handler); return () => window.removeEventListener("keydown", handler);
-  }, [dashboard, ui.workspace, ui.helpTopic, ui.createCategory, ui.chibiPackOpen, editor.isWizardOpen, editor.isImportWizardOpen, editor.isExportOpen]);
+  }, [dashboard, ui.workspace, ui.helpTopic, ui.createCategory, ui.chibiPackOpen, ui.smithSwordOpen, editor.isWizardOpen, editor.isImportWizardOpen, editor.isExportOpen]);
   const categories: { id: AssetCategory; name: string; icon: typeof UserRound }[] = [
     { id: "character", name: "Персонажи", icon: UserRound }, { id: "equipment", name: "Экипировка", icon: Sword },
     { id: "environment", name: "Окружение", icon: Trees }, { id: "artwork", name: "Рисунки", icon: Paintbrush },
@@ -196,6 +197,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
           </details>
           <details><summary><Sword size={18}/><span>Предметы</span></summary>
             <button onClick={() => showLibrary('equipment')}><LibraryBig size={18}/><span>Библиотека предметов</span></button>
+            <button title="Клинок, гарда и рукоять: размер и цвет каждой детали" onClick={() => useWorkbench.setState({ smithSwordOpen: true })}><Sword size={18}/><span>Меч из деталей</span></button>
           <button disabled={settlementUpgradesBusy} title="Добавить улучшения и шесть экипируемых орудий чиби" onClick={async()=>{setSettlementUpgradesBusy(true);try{const edit=await loadSettlementUpgrades();studioCommit('Добавить улучшения поселения',edit);showLibrary('environment');}catch(e){window.alert(e instanceof Error?e.message:'Не удалось загрузить улучшения');}finally{setSettlementUpgradesBusy(false);}}}><Home size={18}/><span>{settlementUpgradesBusy?'Загрузка улучшений…':'Улучшения и предметы'}</span></button>
           </details>
           <details><summary><Paintbrush size={18}/><span>Иконки</span></summary>
@@ -217,6 +219,7 @@ export function WorkbenchShell({ children, dashboard = false }: { children: Reac
     <Dialog open={buildingReview} onOpenChange={setBuildingReview}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Лагерь · проверка входа</DialogTitle><DialogDescription>Дверь, проход под крышей и обход здания. Тестовая сцена редактора, не изменение игры.</DialogDescription><iframe title="Взаимодействие чиби со зданием" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/forestry-buildings-v1/interaction.html`}/></DialogContent></Dialog>
     <Dialog open={handGallery} onOpenChange={setHandGallery}><DialogContent className="max-w-6xl h-[90vh] flex flex-col"><DialogTitle>Ладони и жесты чиби</DialogTitle><DialogDescription>Восемь жестов, четыре цвета кожи, тканевая и кожаная перчатки, стальная рукавица. Показаны оба направления.</DialogDescription><iframe title="Спрайты ладоней чиби" className="w-full flex-1 border-0" src={`${import.meta.env.BASE_URL}asset-packs/chibi-hands-v1/index.html`}/></DialogContent></Dialog>
     <ChibiPackDialog open={ui.chibiPackOpen} onClose={() => useWorkbench.setState({ chibiPackOpen: false })} />
+    <SmithSwordDialog open={ui.smithSwordOpen} onClose={() => useWorkbench.setState({ smithSwordOpen: false })} />
     <ImportDialog />
     {target ? <ExportDialog entityId={target.id} objectName={ui.activeAsset?.kind === "item" && !project.editorMeta.spriteEditorDocuments.some(d => d.studioEntityId === target.id) ? project.items.find(i => i.id === ui.activeAsset?.id)?.name : undefined} /> : <Dialog open={editor.isExportOpen} onOpenChange={v => { if (!v) useStore.getState().closeExport(); }}><DialogContent><DialogTitle>Что можно экспортировать?</DialogTitle><DialogDescription>Экспорт создаёт изображения и данные выбранного объекта. Сохранение проекта доступно для всех рисунков.</DialogDescription><p>{ui.activeAsset?.kind === "item" ? "Наденьте предмет на персонажа в разделе «Подгонка к персонажу». Экспорт будет содержать персонажа с этим предметом. Для объекта окружения можно создать собственный скелет." : "Откройте персонажа либо создайте скелет рисунка в разделе «Скелет». Достаточно одной корневой кости для экспорта неподвижного рисунка."}</p><div className="dialog-actions"><button className="action-primary" onClick={() => { useStore.getState().closeExport(); if (ui.activeAsset) switchWorkspace(ui.activeAsset.kind === "item" && !project.items.find(i => i.id === ui.activeAsset?.id)?.tags.some(t => t.startsWith("world_")) ? "fit" : "rig"); else showLibrary(); }}>Перейти к объекту</button><button className="action-secondary" onClick={() => { void saveProjectFile(); }}>Сохранить проект</button><button onClick={() => useWorkbench.setState({ helpTopic: "export" })}>Инструкция по экспорту</button></div></DialogContent></Dialog>}
     <Dialog open={ui.settingsOpen} onOpenChange={v => { useWorkbench.setState({ settingsOpen: v }); setConfirmClear(false); }}><DialogContent><DialogTitle>Настройки проекта</DialogTitle><DialogDescription>Хранилище, переносимые файлы и общие настройки.</DialogDescription>

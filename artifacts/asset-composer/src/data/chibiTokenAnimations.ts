@@ -6,6 +6,7 @@ import type { AnimationClip, BoneTransform } from "@/domain/types";
 import { createTokenWorkAnimations, tokenAction, tokenTaskMatches } from "./chibiWorkAnimations";
 import { deduplicateAnimations } from "../lib/animationDuplicates";
 import { createTokenWeaponCombat, TOKEN_WEAPON_COMBAT, TOKEN_WEAPON_ANIMATIONS, SOUTHERN_WEAPON_ANIMATIONS } from "./chibiWeaponCombat";
+import { withinReach } from "./weaponReach";
 import { tokenNockedArrowPose } from "./chibiWeaponArt";
 
 type Pose = Partial<BoneTransform>;
@@ -150,8 +151,10 @@ for(const c of generatedAnimations.filter(c=>['bow_attack','bow_aim_shoot','full
 }
 
 /** Legacy definitions only recognize saved projects and document removed aliases. */
-export const TOKEN_LEGACY_ANIMATIONS = generatedAnimations;
-const deduplicated = deduplicateAnimations(generatedAnimations);
+export const TOKEN_LEGACY_ANIMATIONS = generatedAnimations.map(withinReach);
+/** The same as they were before the fist was held to the body: saved projects are known by them. */
+export const TOKEN_ANIMATIONS_BEFORE_REACH = generatedAnimations;
+const deduplicated = deduplicateAnimations(TOKEN_LEGACY_ANIMATIONS);
 const sharedLabels: Record<string,string> = {
   axe_block:"Оружие · боковой блок", sword_block_high:"Оружие · верхний блок", sword_block_low:"Оружие · нижний блок",
   mine:"Работа инструментом · удары", gather:"Наклоняется и собирает", pick_flowers:"Наклоняется и поднимает",
@@ -165,6 +168,7 @@ export const TOKEN_ANIMATIONS = deduplicated.unique.map(c=>({...c,label:sharedLa
 export const TOKEN_ANIMATION_ALIASES: Record<string, string> = { ...deduplicated.aliases, forge_work: "anvil_hammer", forge_craft: "anvil_hammer" };
 export const canonicalTokenAnimationName = (name: string) => TOKEN_ANIMATION_ALIASES[name] ?? name;
 export function tokenWeaponAnimationName(itemId: string): string | null {
+  if (itemId.startsWith("smith_sword_")) return canonicalTokenAnimationName("iron_sword_attack_slash"); // A sword put together of parts.
   const key=itemId.replace(/^token_item_/, "");
   const tool=({work_tools_0:'mine',work_tools_3:'hammer_strike',work_tools_14:'scrape_hide',weapons_6:'shield_block'} as Record<string,string>)[key];
   if(tool)return canonicalTokenAnimationName(tool);

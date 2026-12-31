@@ -9,7 +9,7 @@ export interface TokenWeaponCombat {
 }
 const guard: WeaponPose = [0, 0, 0];
 // tx/ty are offsets of the existing floating weapon bone, not invented hands.
-// Large windups travel outside the oversized chibi head before the blade turns.
+// They tell the way of the hand; how far it goes from the body is held by weaponReach.ts.
 export const TOKEN_WEAPON_COMBAT: TokenWeaponCombat[] = [
   { name: "iron_sword_attack_slash", label: "Меч · боковая рубка", family: "sword", duration: 900, recommended: "weapons_2", phases: [guard, [85,-15,10], [125,-35,-20], [135,20,95], [75,50,140], guard] },
   { name: "great_sword_attack_crash", label: "Двуручный меч · тяжёлое рассечение", family: "sword", duration: 1480, recommended: "weapons_3", phases: [guard, [125,-35,-25], [160,-80,-60], [130,15,85], [90,80,150], guard] },

@@ -9,7 +9,7 @@ import type { AnimationClip, AttachmentOverride, Bone, Entity, Item, ItemCategor
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
 import { tokenModuleSex } from "@/lib/chibiGender";
 import { tokenAgeAllowsBeard, type TokenAge } from "@/lib/chibiAge";
-import { TOKEN_ANIMATIONS, TOKEN_LEGACY_ANIMATIONS, TOKEN_ANIMATION_ALIASES, canonicalTokenAnimationName, tokenWeaponAnimationName } from "./chibiTokenAnimations";
+import { TOKEN_ANIMATIONS, TOKEN_ANIMATIONS_BEFORE_REACH, TOKEN_LEGACY_ANIMATIONS, TOKEN_ANIMATION_ALIASES, canonicalTokenAnimationName, tokenWeaponAnimationName } from "./chibiTokenAnimations";
 import { animationMotionSignature } from "@/lib/animationDuplicates";
 import { tokenDefaultBeardFit, automaticTokenBeardOverride } from "./chibiBeardFits";
 import { TOKEN_WEAPON_ART, TOKEN_BOW_METRICS, tokenWeaponArtMirrored } from "./chibiWeaponArt";
@@ -95,7 +95,7 @@ for (const [atlas, name, height] of [
   const [, , w, h] = atlasData[atlas].rects[0], width = height * w / h;
   const art = TOKEN_WEAPON_ART[`${atlas}_0`];
   TOKEN_MODULES.push({ id: `${atlas}_0`, name, atlas, index: 0, slot: "token_main", bone: "token_weapon",
-    category: "weapon_main", width, height, x: 55 + (.5 - art.grip[0]) * width, y: 20 - height / 2 });
+    category: "weapon_main", width, height, x: (.5 - art.grip[0]) * width, y: 20 - height / 2 });
 }
 for (const [index, name, slot, w, h, x, y] of [
   [8, "Нос крючком", "token_nose", 14, 20, 14, -46], [9, "Прямой нос", "token_nose", 14, 20, 14, -46],
@@ -119,14 +119,14 @@ for (const atlas of ["lips_fantasy", "lips_more_fantasy", "telfaren_lips"] as co
   });
 }
 // Grip axes measured at 78% of the original silhouette, independently of the
-// asymmetric axe head. Preserve blade proportions and leave room beside the skull.
+// asymmetric axe head. The handle is at the weapon bone, where the fist is: how far it goes is the law of weaponReach.ts, not a shift of the picture.
 for (const [atlas, heights, grips] of [
   ["axes_fantasy", [118, 123, 128, 138, 123, 145, 128, 145], [.1749,.2937,.5195,.5,.4219,.2353,.1653,.5016]],
   ["axes_more_fantasy", [173, 178, 140, 145, 153, 135, 145, 170], [.2139,.5142,.4582,.4982,.3857,.4583,.3594,.4965]],
 ] as const) heights.forEach((height, index) => {
   const [, , w, h] = atlasData[atlas].rects[index], width = height*w/h;
   const id = `${atlas}_${index}`, mirror = tokenWeaponArtMirrored(id), grip = mirror ? 1-grips[index] : grips[index];
-  amend(id, { width, height, mirror, x: 55 + (.5-grip)*width, y: 20-height/2 });
+  amend(id, { width, height, mirror, x: (.5-grip)*width, y: 20-height/2 });
 });
 // Preserve each new blade's proportions; long grips belong to larger weapons.
 for (const [index, height] of [100, 135, 168, 130, 140, 125, 145, 138].entries()) {
@@ -138,8 +138,9 @@ for (const [index, height] of [132, 165, 175, 135, 148, 168, 92, 128].entries())
   const width = height * w / h;
   const id = `artalon_weapons_${index}`, art = TOKEN_WEAPON_ART[id];
   const mirror = tokenWeaponArtMirrored(id), grip = mirror ? 1 - art.grip[0] : art.grip[0];
-  amend(id, { width, height, mirror, x: 55 + (.5 - grip) * width, y: 20 - height / 2 });
+  amend(id, { width, height, mirror, x: (.5 - grip) * width, y: 20 - height / 2 });
 }
+amend("weapons_4", { x: 13.5 });
 amend("helmets_fantasy_3", { width: 202, height: 180, x: -22, y: -94 });
 amend("helmets_fantasy_4", { width: 158, height: 172, x: 2, y: -78 });
 amend("helmets_fantasy_6", { y: -114 });
@@ -368,6 +369,13 @@ export function refreshTokenPackDefinitions(p: Project) {
         track.keyframes = structuredClone(source.keyframes);
     }
   }
+  // Blows saved before the fist was held to the body (weaponReach.ts) take the pack's own again; an authored change of one stays.
+  p.animationClips = p.animationClips.map(old => {
+    if (old.skeletonFamily !== "chibi_token_v1" || !old.templateId || old.id !== `${old.templateId}__${old.name}`) return old;
+    const before = TOKEN_ANIMATIONS_BEFORE_REACH.find(c => c.name === old.name), now = TOKEN_LEGACY_ANIMATIONS.find(c => c.name === old.name);
+    if (!before || !now || old.durationMs !== before.durationMs || animationMotionSignature(before) === animationMotionSignature(now) || animationMotionSignature(old) !== animationMotionSignature(before)) return old;
+    return { ...old, layers: structuredClone(now.layers) };
+  });
   deduplicateTokenProjectAnimations(p);
   for (const e of p.entities.filter(e => e.templateId.startsWith("chibi_token_skin_"))) {
     e.slots = enforceTokenEquipment(e.slots, "token_main");

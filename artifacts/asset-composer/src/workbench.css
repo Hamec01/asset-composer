@@ -125,3 +125,19 @@ button:focus-visible, input:focus-visible,select:focus-visible,summary:focus-vis
 .art-studio-layout.controls-hidden .studio-content>.studio-layers,
 .art-studio-layout.controls-hidden .studio-content>.studio-properties,
 .art-studio-layout.controls-hidden .studio-preview-pane { display:none; }
+
+/* A sword of parts: the big picture, the chibi striking with it, sliders of five notches. */
+.smith-sword-stage { display: grid; grid-template-rows: 1fr 1.2fr; gap: 10px; flex: 1; min-height: 240px; }
+.smith-sword-stage>div { background: #26282b; border: 1px solid #45403a; border-radius: 12px; overflow: hidden; min-width: 0; min-height: 0; position: relative; }
+.smith-sword-stage canvas, .smith-sword-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.smith-sword-numbers { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.smith-sword-numbers .better { color: #96dc78; } .smith-sword-numbers .worse { color: #ff8269; }
+.smith-sword-part { display: grid; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.smith-sword-part h3 { font-size: 14px; font-weight: 600; }
+.smith-sword-slider { display: grid; grid-template-columns: 64px 62px 1fr 62px; gap: 8px; align-items: center; font-size: 13px; }
+.smith-sword-slider small { color: #a0aec2; }
+.smith-sword-colors { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.smith-sword-colors button { width: 28px; height: 28px; border-radius: 6px; border: 1px solid #5a5247; }
+.smith-sword-colors button[aria-pressed="true"] { outline: 2px solid #f5bb52; outline-offset: 1px; }
+.smith-sword-colors input[type="color"] { width: 40px; height: 28px; padding: 0; background: none; border: 1px solid #5a5247; border-radius: 6px; }
+@media (max-width: 700px) { .smith-sword-stage { min-height: 260px; } }

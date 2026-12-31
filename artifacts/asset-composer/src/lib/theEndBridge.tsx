@@ -63,6 +63,14 @@ async function deliverNative(source: ExportedSource, data: ArrayBuffer): Promise
   return result.message;
 }
 
+/** A sword of parts goes to the open world as a thing: the game draws it itself from the same parts, so only its word is sent. */
+export async function sendSwordToGame(sword: { id: string; name: string; parts: string; tier: number }): Promise<string> {
+  const response = await fetch("/__theend/sword", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sword) });
+  const result = await response.json() as { ok: boolean; message: string };
+  if (!response.ok || !result.ok) throw new Error(result.message || `Редактор не принял меч (${response.status}).`);
+  return result.message;
+}
+
 /** What the editor may know about the open Composer project and the recent ones (read only). */
 function projectState() {
   const project = useStore.getState().project;

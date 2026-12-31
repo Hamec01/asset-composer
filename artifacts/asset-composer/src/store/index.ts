@@ -1,6 +1,7 @@
 import { setVisualResources } from "@/lib/visualContent";
 import { enforceTokenEquipment } from "@/lib/chibiEquipment";
 import { refreshTokenPackDefinitions } from "@/data/chibiTokenPack";
+import { holdMountedRiders } from "@/data/chibiMounted";
 import { parseMetrics } from "@/lib/svgMetrics";
 import { vectorSource } from "@/lib/visualContent";
 import { create } from "zustand";
@@ -1578,7 +1579,7 @@ export const useStore = create<AppStore>()(
     loadProject: (raw: unknown) => {
       animController.pause();
       const migrated = resetTransientProjectUiState(parseProjectSnapshot(raw) as Project);
-      refreshTokenPackDefinitions(migrated);
+      refreshTokenPackDefinitions(migrated); holdMountedRiders(migrated);
       for (const entity of migrated.entities) {
         if (!entity.templateId.startsWith("biped_profile_reference_")) continue;
         const template = migrated.templates.find(candidate => candidate.id === entity.templateId);
